@@ -159,6 +159,34 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
+    }
+    .case-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+    .banner-count-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--primary-dark);
+    }
+    .banner-count-wrap input {
+      width: 56px;
+      padding: 4px;
+      font-size: 1rem;
+      font-weight: bold;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 4px;
     }
     .case-card:hover { border-color: var(--primary); background: #f0f7fc; }
     .case-card.selected { border: 2px solid var(--primary); background: #e6f2fb; }
@@ -317,9 +345,9 @@
         </select>
       </div>
 
-      <!-- 当月の支援回数入力 -->
-      <div class="support-count-box">
-        <label class="field-label" style="color:var(--primary-dark);">当月の支援回数<span class="req">*</span></label>
+      <!-- 当月の支援回数入力（新規相談時のみ表示。継続・保留・終結は各ケースバナー内で入力） -->
+      <div id="newSupportCountBox" class="support-count-box">
+        <label class="field-label" style="color:var(--primary-dark);">当月の支援回数（新規）<span class="req">*</span></label>
         <div class="support-count-row">
           <input type="number" id="supportCountInput" min="1" max="99" value="1">
           <span style="font-weight:bold;">回</span>
@@ -328,7 +356,7 @@
           </span>
         </div>
       </div>
-
+      
       <!-- 継続・保留・終結時のケース呼び出しエリア -->
       <div id="existingCaseArea" class="hidden" style="border-top:1px solid var(--border); padding-top:14px; margin-top:8px;">
         <label class="field-label">既存ケースの呼び出し<span class="req">*</span></label>
@@ -716,6 +744,7 @@
   document.getElementById('categorySelect').addEventListener('change', (e) => {
     const cat = e.target.value;
     const isExisting = cat !== '新規';
+    document.getElementById('newSupportCountBox').classList.toggle('hidden', isExisting);
     document.getElementById('existingCaseArea').classList.toggle('hidden', !isExisting);
     document.getElementById('holdSection').classList.toggle('hidden', cat !== '保留・見守り');
     document.getElementById('closeSection').classList.toggle('hidden', cat !== '終結');
@@ -725,7 +754,7 @@
       resetCaseFormFields();
     }
   });
-
+  
   document.getElementById('routeSelect').addEventListener('change', e => {
     document.getElementById('routeOtherBox').classList.toggle('show', e.target.value === '16.その他');
   });
@@ -794,18 +823,32 @@
               ${c.memo ? `<br>メモ: ${escapeHtml(c.memo)}` : ''}
             </div>
           </div>
-          <span style="color:var(--primary); font-weight:bold; font-size:0.85rem;">${isClosed ? '復活選択 ＞' : '選択 ＞'}</span>
+          <div class="case-banner-actions">
+            <label class="banner-count-wrap" onclick="event.stopPropagation()">
+              <span>当月支援</span>
+              <input type="number" class="banner-support-input" min="1" max="99" value="1">
+              <span>回</span>
+            </label>
+            <span style="color:var(--primary); font-weight:bold; font-size:0.85rem;">${isClosed ? '復活選択 ＞' : '選択 ＞'}</span>
+          </div>
         </div>
       `;
     }).join('');
 
+    const selectCard = (card) => {
+      container.querySelectorAll('.case-card').forEach(el => el.classList.remove('selected'));
+      card.classList.add('selected');
+      const target = appState.loadedCases.find(x => x.caseNo === card.dataset.caseno);
+      if (target) applyCaseToForm(target);
+    };
+
     container.querySelectorAll('.case-card').forEach(card => {
-      card.addEventListener('click', () => {
-        container.querySelectorAll('.case-card').forEach(el => el.classList.remove('selected'));
-        card.classList.add('selected');
-        const target = appState.loadedCases.find(x => x.caseNo === card.dataset.caseno);
-        if (target) applyCaseToForm(target);
-      });
+      card.addEventListener('click', () => selectCard(card));
+      const numInput = card.querySelector('.banner-support-input');
+      if (numInput) {
+        numInput.addEventListener('focus', () => selectCard(card));
+        numInput.addEventListener('input', () => selectCard(card));
+      }
     });
   }
 
@@ -851,7 +894,13 @@
     const ward = document.getElementById('wardSelect').value;
     const district = document.getElementById('districtSelect').value;
     const caseNo = document.getElementById('selectedCaseNo').value;
-    const supportCount = Math.max(1, Number(document.getElementById('supportCountInput').value || 1));
+    let rawCount = document.getElementById('supportCountInput').value;
+    if (category !== '新規') {
+      const selectedCard = document.querySelector('#caseListContainer .case-card.selected');
+      const bannerInput = selectedCard ? selectedCard.querySelector('.banner-support-input') : null;
+      if (bannerInput) rawCount = bannerInput.value;
+    }
+    const supportCount = Math.max(1, Number(rawCount || 1));
     const route = document.getElementById('routeSelect').value;
     const age = document.getElementById('ageSelect').value;
 
