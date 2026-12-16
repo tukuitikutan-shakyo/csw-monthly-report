@@ -9,6 +9,7 @@
       --primary: #1b6ca8;
       --primary-dark: #134e7a;
       --accent: #2e8b57;
+      --accent-dark: #226b42;
       --bg: #f4f7f9;
       --card: #ffffff;
       --border: #d0d7de;
@@ -37,15 +38,8 @@
       z-index: 100;
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
-    header h1 {
-      margin: 0;
-      font-size: 1.1rem;
-    }
-    .container {
-      max-width: 960px;
-      margin: 20px auto;
-      padding: 0 14px 60px;
-    }
+    header h1 { margin: 0; font-size: 1.1rem; }
+    .container { max-width: 960px; margin: 20px auto; padding: 0 14px 60px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -60,12 +54,7 @@
       border-left: 4px solid var(--primary);
       padding-left: 10px;
     }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn {
       flex: 1;
       min-width: 120px;
@@ -78,31 +67,12 @@
       color: var(--text);
       transition: 0.15s;
     }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-    .form-group {
-      margin-bottom: 14px;
-    }
-    label.field-label {
-      display: block;
-      font-weight: bold;
-      font-size: 0.9rem;
-      margin-bottom: 5px;
-    }
-    .req {
-      color: var(--danger);
-      font-size: 0.8rem;
-      margin-left: 4px;
-    }
-    select, input[type="text"], input[type="password"], input[type="month"], input[type="number"] {
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .form-group { margin-bottom: 14px; }
+    label.field-label { display: block; font-weight: bold; font-size: 0.9rem; margin-bottom: 5px; }
+    .req { color: var(--danger); font-size: 0.8rem; margin-left: 4px; }
+    select, input[type="text"], input[type="password"], input[type="month"], input[type="datetime-local"], input[type="number"] {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -110,11 +80,7 @@
       font-size: 1rem;
       background: #fff;
     }
-    .check-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 8px;
-    }
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
     .check-item {
       display: flex;
       align-items: center;
@@ -127,24 +93,9 @@
       font-size: 0.88rem;
       user-select: none;
     }
-    .check-item:has(input:checked) {
-      background: #e6f2fb;
-      border-color: var(--primary);
-      font-weight: bold;
-    }
-    .check-item input {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--primary);
-      flex-shrink: 0;
-    }
-    .other-box {
-      margin-top: 8px;
-      padding: 10px;
-      background: var(--warn-bg);
-      border-radius: 6px;
-      display: none;
-    }
+    .check-item:has(input:checked) { background: #e6f2fb; border-color: var(--primary); font-weight: bold; }
+    .check-item input { width: 17px; height: 17px; accent-color: var(--primary); flex-shrink: 0; }
+    .other-box { margin-top: 8px; padding: 10px; background: var(--warn-bg); border-radius: 6px; display: none; }
     .other-box.show { display: block; }
     .btn {
       display: inline-flex;
@@ -161,16 +112,11 @@
     }
     .btn-primary { background: var(--primary); color: #fff; width: 100%; }
     .btn-primary:hover { background: var(--primary-dark); }
-    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; width: 100%; }
+    .btn-accent:hover { background: var(--accent-dark); }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .case-list {
-      display: grid;
-      gap: 8px;
-      max-height: 280px;
-      overflow-y: auto;
-      margin-top: 10px;
-    }
+    .case-list { display: grid; gap: 8px; max-height: 280px; overflow-y: auto; margin-top: 10px; }
     .case-card {
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -184,18 +130,9 @@
     }
     .case-card:hover { border-color: var(--primary); background: #f0f7fc; }
     .case-card.selected { border: 2px solid var(--primary); background: #e6f2fb; }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      font-size: 0.78rem;
-      border-radius: 12px;
-      background: #eaeef2;
-      color: var(--text);
-      font-weight: bold;
-    }
+    .badge { display: inline-block; padding: 2px 8px; font-size: 0.78rem; border-radius: 12px; background: #eaeef2; color: var(--text); font-weight: bold; }
     .badge-warn { background: #fff3cd; color: #856404; }
     .hidden { display: none !important; }
-    /* モーダル */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -206,14 +143,7 @@
       z-index: 999;
       padding: 16px;
     }
-    .modal {
-      background: #fff;
-      border-radius: 12px;
-      max-width: 440px;
-      width: 100%;
-      padding: 24px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
+    .modal { background: #fff; border-radius: 12px; max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
     .case-no-display {
       font-size: 1.5rem;
       font-weight: bold;
@@ -247,14 +177,8 @@
       margin-bottom: 10px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .notice {
-      font-size: 0.85rem;
-      color: var(--muted);
-      background: #f6f8fa;
-      padding: 8px 12px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
+    .notice { font-size: 0.85rem; color: var(--muted); background: #f6f8fa; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; }
+    .btn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -277,7 +201,7 @@
   </div>
 </div>
 
-<!-- 登録完了モーダル（ケース番号表示） -->
+<!-- 登録完了モーダル -->
 <div id="resultModal" class="modal-backdrop hidden">
   <div class="modal">
     <h2 style="margin-top:0; color:var(--accent);">登録完了</h2>
@@ -300,18 +224,27 @@
   <div class="tabs">
     <button class="tab-btn active" data-tab="caseFormTab">① 個別支援 入力</button>
     <button class="tab-btn" data-tab="meetingTab">② 会議数 入力</button>
-    <button class="tab-btn" data-tab="reportTab">③ 集計表更新</button>
+    <button class="tab-btn" data-tab="reportTab">③ 月報・集計表出力</button>
   </div>
 
   <!-- タブ1：個別支援入力 -->
   <div id="caseFormTab">
     <div class="card">
-      <h2>1. 区分・対象地区の選択</h2>
+      <h2>1. 登録日時・区分・対象地区の選択</h2>
       <div class="grid-2">
         <div class="form-group">
-          <label class="field-label">対象年月<span class="req">*</span></label>
-          <input type="month" id="targetYm">
+          <label class="field-label">登録日時（日付・時間）<span class="req">*</span></label>
+          <input type="datetime-local" id="regDateTime">
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:3px;">※新規時はこの日時がケース番号の数字になります</div>
         </div>
+        <div class="form-group">
+          <label class="field-label">集計対象年月<span class="req">*</span></label>
+          <input type="month" id="targetYm">
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:3px;">※登録日時に連動（別月計上時は変更可）</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
         <div class="form-group">
           <label class="field-label">支援区分<span class="req">*</span></label>
           <select id="categorySelect">
@@ -321,9 +254,6 @@
             <option value="終結">終結（既存ケース呼び出し）</option>
           </select>
         </div>
-      </div>
-
-      <div class="grid-2">
         <div class="form-group">
           <label class="field-label">行政区<span class="req">*</span></label>
           <select id="wardSelect">
@@ -333,12 +263,13 @@
             <option value="南区">南区（7地区）</option>
           </select>
         </div>
-        <div class="form-group">
-          <label class="field-label">担当地区<span class="req">*</span></label>
-          <select id="districtSelect" disabled>
-            <option value="">-- 先に区を選択 --</option>
-          </select>
-        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">担当地区<span class="req">*</span></label>
+        <select id="districtSelect" disabled>
+          <option value="">-- 先に区を選択 --</option>
+        </select>
       </div>
 
       <!-- 継続・保留・終結時のケース呼び出しエリア -->
@@ -354,7 +285,7 @@
       </div>
     </div>
 
-    <!-- 保留理由（保留・見守り選択時） -->
+    <!-- 保留理由 -->
     <div id="holdSection" class="card hidden">
       <h2>保留・見守り 理由</h2>
       <div class="form-group">
@@ -367,7 +298,7 @@
       </div>
     </div>
 
-    <!-- 終結理由（終結選択時） -->
+    <!-- 終結理由 -->
     <div id="closeSection" class="card hidden">
       <h2>終結 理由・繋ぎ先</h2>
       <div class="form-group">
@@ -388,7 +319,7 @@
       </div>
     </div>
 
-    <!-- 属性・分類入力エリア（新規・継続時に必須、保留・終結でも参照・更新可能） -->
+    <!-- 属性・分類入力エリア -->
     <div id="classificationArea">
       <div class="card">
         <h2>2. 基本属性（相談経路・関係機関・年齢・識別メモ）</h2>
@@ -474,22 +405,56 @@
     </div>
   </div>
 
-  <!-- タブ3：集計表更新 -->
+  <!-- タブ3：年度・月指定の月報出力 -->
   <div id="reportTab" class="hidden">
     <div class="card">
-      <h2>月次集計シートの手動再計算</h2>
-      <p class="notice">通常はデータ登録時に自動更新されますが、スプレッドシート側を直接修正した場合や過去月を確認したい場合はこちらから再集計できます。</p>
-      <div class="form-group">
-        <label class="field-label">集計対象年月</label>
-        <input type="month" id="reportYm">
+      <h2>年度・月を指定して月報を出力</h2>
+      <p class="notice">出力したい「年度（4月〜翌3月）」と「月」を選択してください。年度累計はその年度の4月から指定月までの合算値で自動計算されます。</p>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="field-label">対象年度<span class="req">*</span></label>
+          <select id="reportFiscalYear"></select>
+        </div>
+        <div class="form-group">
+          <label class="field-label">対象月<span class="req">*</span></label>
+          <select id="reportMonthSelect">
+            <option value="4">4月</option>
+            <option value="5">5月</option>
+            <option value="6">6月</option>
+            <option value="7">7月</option>
+            <option value="8">8月</option>
+            <option value="9">9月</option>
+            <option value="10">10月</option>
+            <option value="11">11月</option>
+            <option value="12">12月</option>
+            <option value="1">1月</option>
+            <option value="2">2月</option>
+            <option value="3">3月</option>
+          </select>
+        </div>
       </div>
-      <button type="button" id="runReportBtn" class="btn btn-accent" style="width:100%;">指定年月の集計表（緑・中央・南・全体）を再生成</button>
+
+      <div class="form-group">
+        <label class="field-label">Excel出力対象シート</label>
+        <select id="exportSheetSelect">
+          <option value="ALL">全集計シート一括（緑区・中央区・南区・全体・元データ）</option>
+          <option value="集計_緑区">緑区 集計表のみ（集計_緑区）</option>
+          <option value="集計_中央区">中央区 集計表のみ（集計_中央区）</option>
+          <option value="集計_南区">南区 集計表のみ（集計_南区）</option>
+          <option value="集計_全体">相模原市全体 集計表のみ（集計_全体）</option>
+        </select>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="runReportBtn" class="btn btn-outline">スプレッドシート集計表を更新</button>
+        <button type="button" id="downloadExcelBtn" class="btn btn-accent">Excel (.xlsx) をダウンロード</button>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
-  // ご提示いただいたGASウェブアプリURL
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbzWcHT8XFklIp4GMoKmR2SapXyMMpJJq-zUQUWHrgzboq3NM7P33nswdWFtd3j1UYmU6w/exec';
 
   let appState = {
@@ -499,14 +464,58 @@
     loadedCases: []
   };
 
-  // 初期年月セット
-  const now = new Date();
-  const defaultYm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-  document.getElementById('targetYm').value = defaultYm;
-  document.getElementById('meetingYm').value = defaultYm;
-  document.getElementById('reportYm').value = defaultYm;
+  // 現在日時の初期セット関数
+  function setDefaultDateTimes() {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const hh = String(now.getHours()).padStart(2, '0');
+    const min = String(now.getMinutes()).padStart(2, '0');
 
-  // GAS通信ヘルパー（CORSプリフライト回避のため text/plain で送信）
+    document.getElementById('regDateTime').value = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+    document.getElementById('targetYm').value = `${yyyy}-${mm}`;
+    document.getElementById('meetingYm').value = `${yyyy}-${mm}`;
+  }
+
+  // 年度・月プルダウンの初期化
+  function initFiscalYearOptions() {
+    const now = new Date();
+    const curYear = now.getFullYear();
+    const curMonth = now.getMonth() + 1;
+    const curFy = curMonth >= 4 ? curYear : curYear - 1;
+
+    const fySel = document.getElementById('reportFiscalYear');
+    fySel.innerHTML = '';
+    for (let fy = curFy - 2; fy <= curFy + 1; fy++) {
+      const reiwa = fy - 2018;
+      const opt = document.createElement('option');
+      opt.value = String(fy);
+      opt.textContent = `令和${reiwa}年度（${fy}年度）`;
+      if (fy === curFy) opt.selected = true;
+      fySel.appendChild(opt);
+    }
+    document.getElementById('reportMonthSelect').value = String(curMonth);
+  }
+
+  // 年度 + 月 から YYYY-MM を算出
+  function getSelectedReportYm() {
+    const fy = Number(document.getElementById('reportFiscalYear').value);
+    const m = Number(document.getElementById('reportMonthSelect').value);
+    const calYear = m >= 4 ? fy : fy + 1;
+    return `${calYear}-${String(m).padStart(2, '0')}`;
+  }
+
+  setDefaultDateTimes();
+  initFiscalYearOptions();
+
+  // 登録日時が変更されたら集計対象年月も自動連動
+  document.getElementById('regDateTime').addEventListener('change', (e) => {
+    if (e.target.value && e.target.value.length >= 7) {
+      document.getElementById('targetYm').value = e.target.value.slice(0, 7);
+    }
+  });
+
   async function callGas(payload) {
     payload.passcode = appState.passcode;
     const res = await fetch(GAS_URL, {
@@ -522,7 +531,6 @@
     document.getElementById('loading').classList.toggle('hidden', !show);
   }
 
-  // 認証処理
   async function verifyAndInit(pass) {
     setLoading(true, '認証・マスタ読込中...');
     try {
@@ -549,9 +557,7 @@
     }
   }
 
-  if (appState.passcode) {
-    verifyAndInit(appState.passcode);
-  }
+  if (appState.passcode) verifyAndInit(appState.passcode);
 
   document.getElementById('loginBtn').addEventListener('click', () => {
     const val = document.getElementById('passcodeInput').value.trim();
@@ -565,10 +571,8 @@
     location.reload();
   });
 
-  // フォーム選択肢の動的生成
   function initFormOptions() {
     const { targetIssues, situations, routes, ages, holdReasons, closeReasons, closeDestinations } = appState.items;
-
     fillSelect('routeSelect', routes, '-- 選択してください --');
     fillSelect('agencySelect', routes, '-- なし / 選択 --');
     fillSelect('ageSelect', ages, '-- 年齢を選択 --');
@@ -603,7 +607,6 @@
     });
   }
 
-  // タブ切替
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -614,7 +617,6 @@
     });
   });
 
-  // 区・地区連動
   document.getElementById('wardSelect').addEventListener('change', async (e) => {
     const ward = e.target.value;
     const distSel = document.getElementById('districtSelect');
@@ -632,21 +634,16 @@
 
   document.getElementById('districtSelect').addEventListener('change', maybeLoadCases);
 
-  // 区分切替（新規 vs 継続・保留・終結）
   document.getElementById('categorySelect').addEventListener('change', (e) => {
     const cat = e.target.value;
     const isExisting = cat !== '新規';
     document.getElementById('existingCaseArea').classList.toggle('hidden', !isExisting);
     document.getElementById('holdSection').classList.toggle('hidden', cat !== '保留・見守り');
     document.getElementById('closeSection').classList.toggle('hidden', cat !== '終結');
-    if (isExisting) {
-      maybeLoadCases();
-    } else {
-      resetCaseFormFields();
-    }
+    if (isExisting) maybeLoadCases();
+    else resetCaseFormFields();
   });
 
-  // 「その他」表示連動
   document.getElementById('routeSelect').addEventListener('change', e => {
     document.getElementById('routeOtherBox').classList.toggle('show', e.target.value === '16.その他');
   });
@@ -666,7 +663,6 @@
     document.getElementById('closeDestOtherBox').classList.toggle('show', e.target.value === '7.その他');
   });
 
-  // 継続ケース一覧読込
   async function maybeLoadCases() {
     const cat = document.getElementById('categorySelect').value;
     if (cat === '新規') return;
@@ -753,10 +749,11 @@
     document.querySelectorAll('.targetCheck, .situationCheck').forEach(chk => chk.checked = false);
     document.querySelectorAll('.other-box').forEach(b => b.classList.remove('show'));
     document.querySelectorAll('.other-box input').forEach(i => i.value = '');
+    setDefaultDateTimes();
   }
 
-  // 相談ケース送信
   document.getElementById('submitCaseBtn').addEventListener('click', async () => {
+    const regDateTime = document.getElementById('regDateTime').value;
     const targetYm = document.getElementById('targetYm').value;
     const category = document.getElementById('categorySelect').value;
     const ward = document.getElementById('wardSelect').value;
@@ -765,8 +762,8 @@
     const route = document.getElementById('routeSelect').value;
     const age = document.getElementById('ageSelect').value;
 
-    if (!targetYm || !ward || !district) {
-      alert('対象年月・行政区・担当地区を選択してください。');
+    if (!regDateTime || !targetYm || !ward || !district) {
+      alert('登録日時・対象年月・行政区・担当地区を入力してください。');
       return;
     }
     if (category !== '新規' && !caseNo) {
@@ -784,7 +781,7 @@
     const payload = {
       action: 'submitCase',
       data: {
-        targetYm, category, caseNo, ward, district,
+        regDateTime, targetYm, category, caseNo, ward, district,
         targetIssues,
         targetOtherText: document.getElementById('targetOtherText').value.trim(),
         situations,
@@ -831,7 +828,6 @@
     document.getElementById('resultModal').classList.add('hidden');
   });
 
-  // 会議数登録
   document.getElementById('submitMeetingBtn').addEventListener('click', async () => {
     const targetYm = document.getElementById('meetingYm').value;
     const ward = document.getElementById('meetingWard').value;
@@ -842,8 +838,21 @@
     setLoading(true, '会議数を登録中...');
     try {
       const res = await callGas({ action: 'submitMeeting', data: { targetYm, ward, teamCount, gsvCount } });
+      if (res.status === 'ok') alert('会議数を登録し、集計表を更新しました。');
+      else alert('エラー: ' + res.message);
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // 年度・月指定での集計表更新
+  document.getElementById('runReportBtn').addEventListener('click', async () => {
+    const targetYm = getSelectedReportYm();
+    setLoading(true, `${targetYm} の集計表を生成中...`);
+    try {
+      const res = await callGas({ action: 'runReport', targetYm });
       if (res.status === 'ok') {
-        alert('会議数を登録し、集計表を更新しました。');
+        alert(`${targetYm} 分の集計表（緑区・中央区・南区・全体）を更新しました。`);
       } else {
         alert('エラー: ' + res.message);
       }
@@ -852,19 +861,31 @@
     }
   });
 
-  // 集計表手動再生成
-  document.getElementById('runReportBtn').addEventListener('click', async () => {
-    const targetYm = document.getElementById('reportYm').value;
-    if (!targetYm) return alert('対象年月を選択してください。');
-
-    setLoading(true, '集計表を再生成中...');
+  // 年度・月指定でのExcelダウンロード
+  document.getElementById('downloadExcelBtn').addEventListener('click', async () => {
+    const targetYm = getSelectedReportYm();
+    const sheetFilter = document.getElementById('exportSheetSelect').value;
+    setLoading(true, `${targetYm} のExcelファイルを作成中...`);
     try {
-      const res = await callGas({ action: 'runReport', targetYm });
-      if (res.status === 'ok') {
-        alert(targetYm + ' 分の集計表（緑・中央・南・全体）を更新しました。');
+      const res = await callGas({ action: 'exportExcel', targetYm, sheetFilter });
+      if (res.status === 'ok' && res.file) {
+        const byteChars = atob(res.file.base64);
+        const byteNums = new Array(byteChars.length);
+        for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
+        const blob = new Blob([new Uint8Array(byteNums)], {
+          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = res.file.filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
       } else {
-        alert('エラー: ' + res.message);
+        alert('エラー: ' + (res.message || '出力に失敗しました'));
       }
+    } catch (e) {
+      alert('ダウンロードエラー: ' + e);
     } finally {
       setLoading(false);
     }
