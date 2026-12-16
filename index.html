@@ -1716,6 +1716,7 @@
       fySel.appendChild(opt1);
 
       const optSimple = opt1.cloneNode(true);
+      if (fy === curFy) optSimple.selected = true;
       simpleFySel.appendChild(optSimple);
 
       if (fy <= curFy + 1) {
@@ -1726,6 +1727,9 @@
         rollSel.appendChild(opt2);
       }
     }
+    fySel.value = String(curFy);
+    simpleFySel.value = String(curFy);
+    rollSel.value = String(curFy);
     document.getElementById('reportMonthSelect').value = String(curMonth);
     document.getElementById('simpleMonthSelect').value = String(curMonth);
   }
