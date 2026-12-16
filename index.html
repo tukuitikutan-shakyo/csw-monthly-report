@@ -71,7 +71,6 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    /* 地区選択ポータル */
     .ward-group { margin-bottom: 18px; }
     .ward-title {
       font-weight: bold;
@@ -105,7 +104,6 @@
       border-color: var(--primary);
       transform: translateY(-1px);
     }
-    /* タブ */
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn {
       flex: 1;
@@ -186,7 +184,6 @@
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 6px; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    /* 継続ケース一覧（入力順） */
     .case-list { display: grid; gap: 8px; max-height: 360px; overflow-y: auto; margin-top: 10px; padding-right: 2px; }
     .case-card {
       border: 1px solid var(--border);
@@ -286,6 +283,16 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     .notice { font-size: 0.85rem; color: var(--muted); background: #f6f8fa; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; }
+    .err-banner {
+      background: #ffebe9;
+      color: #82071e;
+      border: 1px solid #ff8182;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
     .btn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
     .revive-toggle {
       display: inline-flex;
@@ -297,12 +304,7 @@
       margin-top: 8px;
       cursor: pointer;
     }
-    .status-radio-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
+    .status-radio-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
     .status-radio-pill {
       flex: 1;
       min-width: 140px;
@@ -332,8 +334,8 @@
     <span id="currentDistrictBadge" class="header-district-pill hidden"></span>
   </h1>
   <div class="header-actions">
-    <button id="switchDistrictBtn" class="btn btn-outline btn-sm hidden">地区一覧へ戻る</button>
-    <button id="logoutBtn" class="btn btn-outline btn-sm hidden">ログアウト</button>
+    <button id="switchDistrictBtn" type="button" class="btn btn-outline btn-sm hidden">地区一覧へ戻る</button>
+    <button id="logoutBtn" type="button" class="btn btn-outline btn-sm hidden">ログアウト</button>
   </div>
 </header>
 
@@ -346,7 +348,7 @@
       <input type="password" id="passcodeInput" placeholder="パスコードを入力" autocomplete="current-password">
     </div>
     <p id="authError" style="color:var(--danger); font-size:0.85rem; display:none;"></p>
-    <button id="loginBtn" class="btn btn-primary">ログイン</button>
+    <button id="loginBtn" type="button" class="btn btn-primary">ログイン</button>
   </div>
 </div>
 
@@ -354,11 +356,11 @@
 <div id="resultModal" class="modal-backdrop hidden">
   <div class="modal">
     <h2 style="margin-top:0; color:var(--accent);">登録・更新完了</h2>
-    <p id="resultSummaryText" style="font-size:0.9rem;">月報データへの記録と集計表の更新が完了しました。</p>
+    <p id="resultSummaryText" style="font-size:0.9rem;">月報データへの記録が完了しました。</p>
     <div style="font-size:0.85rem; color:var(--muted);">ケース番号：</div>
     <div id="issuedCaseNo" class="case-no-display"></div>
-    <button id="copyCaseNoBtn" class="btn btn-outline" style="width:100%; margin-bottom:8px;">ケース番号をコピー</button>
-    <button id="closeResultBtn" class="btn btn-primary">続けて入力する</button>
+    <button id="copyCaseNoBtn" type="button" class="btn btn-outline" style="width:100%; margin-bottom:8px;">ケース番号をコピー</button>
+    <button id="closeResultBtn" type="button" class="btn btn-primary">続けて入力する</button>
   </div>
 </div>
 
@@ -380,10 +382,10 @@
 <!-- 画面B：地区専用メイン入力画面 -->
 <div id="mainApp" class="container hidden">
   <div class="tabs">
-    <button class="tab-btn active" data-tab="newTab">① 新規相談 入力</button>
-    <button class="tab-btn tab-cont" data-tab="contTab">② 継続・保留・終結 入力</button>
-    <button class="tab-btn" data-tab="meetingTab">③ 会議数 入力</button>
-    <button class="tab-btn" data-tab="reportTab">④ 月報・集計表出力</button>
+    <button type="button" class="tab-btn active" data-tab="newTab">① 新規相談 入力</button>
+    <button type="button" class="tab-btn tab-cont" data-tab="contTab">② 継続・保留・終結 入力</button>
+    <button type="button" class="tab-btn" data-tab="meetingTab">③ 会議数 入力</button>
+    <button type="button" class="tab-btn" data-tab="reportTab">④ 月報・集計表出力</button>
   </div>
 
   <!-- タブ1：新規相談 入力 -->
@@ -463,6 +465,7 @@
       </div>
     </div>
 
+    <div id="newErrorBanner" class="err-banner hidden"></div>
     <button type="button" id="submitNewBtn" class="btn btn-primary" style="padding:16px; font-size:1.1rem;">新規相談を登録する</button>
   </div>
 
@@ -608,6 +611,7 @@
         </div>
       </div>
 
+      <div id="contErrorBanner" class="err-banner hidden"></div>
       <button type="button" id="submitContBtn" class="btn btn-accent" style="padding:16px; font-size:1.1rem;">この内容で継続・更新する</button>
     </div>
   </div>
@@ -705,6 +709,29 @@
     loadedCases: []
   };
 
+  function normalizeYmClient(val) {
+    if (!val) return '';
+    const s = String(val).trim().replace(/\//g, '-');
+    if (/^\d{4}-\d{1,2}/.test(s)) {
+      const p = s.split('-');
+      return `${p[0]}-${('0' + p[1]).slice(-2)}`;
+    }
+    return s;
+  }
+
+  function showInlineError(elId, msg) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (msg) {
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      el.textContent = '';
+      el.classList.add('hidden');
+    }
+  }
+
   function setDefaultDateTimes() {
     const now = new Date();
     const yyyy = now.getFullYear();
@@ -791,7 +818,6 @@
         document.getElementById('authModal').classList.add('hidden');
         document.getElementById('logoutBtn').classList.remove('hidden');
 
-        // URLハッシュに地区名があれば直接その地区ページを開く（例: #津久井地区）
         const hashDist = decodeURIComponent(location.hash.replace(/^#/, ''));
         const matched = appState.districts.find(d => d.name === hashDist);
         if (matched) {
@@ -827,7 +853,6 @@
     location.reload();
   });
 
-  // 全22地区ページ選択ポータルを描画
   function renderDistrictPortal() {
     const container = document.getElementById('portalGridContainer');
     const wards = ['緑区', '中央区', '南区'];
@@ -864,7 +889,6 @@
     document.getElementById('switchDistrictBtn').classList.add('hidden');
   }
 
-  // 指定地区の専用ページを開く
   function openDistrictPage(ward, district) {
     appState.currentWard = ward;
     appState.currentDistrict = district;
@@ -878,13 +902,11 @@
     document.getElementById('districtPortal').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
 
-    // 会議数タブ・出力シートの初期選択もこの区に合わせる
     document.getElementById('meetingWard').value = ward;
     document.getElementById('exportSheetSelect').value = `集計_${ward}`;
 
     resetNewForm();
     resetContForm();
-    // 継続ケースを裏側でも事前読込（入力順）
     loadDistrictCases();
   }
 
@@ -893,22 +915,18 @@
   function initFormOptions() {
     const { targetIssues, situations, routes, ages, holdReasons, closeReasons, closeDestinations } = appState.items;
 
-    // 新規用セレクト
     fillSelect('newRouteSelect', routes, '-- 選択してください --');
     fillSelect('newAgencySelect', routes, '-- なし / 選択 --');
     fillSelect('newAgeSelect', ages, '-- 年齢を選択 --');
 
-    // 継続用セレクト
     fillSelect('contRouteSelect', routes, '-- 選択してください --');
     fillSelect('contAgencySelect', routes, '-- なし / 選択 --');
     fillSelect('contAgeSelect', ages, '-- 年齢を選択 --');
 
-    // 保留・終結
     fillSelect('holdReasonSelect', holdReasons, '-- 保留・見守り理由を選択 --');
     fillSelect('closeReasonSelect', closeReasons, '-- 終結理由を選択 --');
     fillSelect('closeDestSelect', closeDestinations, '-- 繋ぎ先を選択 --');
 
-    // 新規用チェックグリッド
     buildCheckGrid('newTargetIssuesGrid', targetIssues, 'newTargetCheck', (val, checked) => {
       if (val === '16.その他') document.getElementById('newTargetOtherBox').classList.toggle('show', checked);
     });
@@ -916,7 +934,6 @@
       if (val === '39.その他') document.getElementById('newSituationOtherBox').classList.toggle('show', checked);
     });
 
-    // 継続用チェックグリッド
     buildCheckGrid('contTargetIssuesGrid', targetIssues, 'contTargetCheck', (val, checked) => {
       if (val === '16.その他') document.getElementById('contTargetOtherBox').classList.toggle('show', checked);
     });
@@ -944,7 +961,6 @@
     });
   }
 
-  // タブ切替（4タブ）
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -959,7 +975,6 @@
     });
   });
 
-  // その他入力欄連動（新規）
   document.getElementById('newRouteSelect').addEventListener('change', e => {
     document.getElementById('newRouteOtherBox').classList.toggle('show', e.target.value === '16.その他');
   });
@@ -967,7 +982,6 @@
     document.getElementById('newAgencyOtherBox').classList.toggle('show', e.target.value === '16.その他');
   });
 
-  // その他入力欄連動（継続・保留・終結）
   document.getElementById('contRouteSelect').addEventListener('change', e => {
     document.getElementById('contRouteOtherBox').classList.toggle('show', e.target.value === '16.その他');
   });
@@ -987,7 +1001,6 @@
     document.getElementById('closeDestOtherBox').classList.toggle('show', e.target.value === '7.その他');
   });
 
-  // 継続タブ内の処理区分ラジオボタン切替
   document.querySelectorAll('input[name="contCategory"]').forEach(radio => {
     radio.addEventListener('change', (e) => {
       const cat = e.target.value;
@@ -996,7 +1009,6 @@
     });
   });
 
-  // 基本属性ロック制御
   function setAttributesLocked(locked) {
     document.getElementById('contRouteSelect').disabled = locked;
     document.getElementById('contAgencySelect').disabled = locked;
@@ -1010,7 +1022,6 @@
     setAttributesLocked(false);
   });
 
-  // 該当地区の継続ケース読込（入力した順）
   async function loadDistrictCases() {
     if (!appState.currentWard || !appState.currentDistrict) return;
     const includeClosed = document.getElementById('includeClosedCheck').checked;
@@ -1060,7 +1071,7 @@
             <span class="badge ${badgeClass}">${c.status}</span>
             <span class="badge">${c.age || '年齢不明'}</span>
             <div style="font-size:0.82rem; color:var(--muted); margin-top:3px;">
-              最終更新: ${String(c.lastYm).slice(0, 7)} ／ 対象: ${(c.targetIssues || []).join(', ') || 'なし'}
+              最終更新: ${normalizeYmClient(c.lastYm)} ／ 対象: ${(c.targetIssues || []).join(', ') || 'なし'}
               ${c.memo ? `<br>メモ: ${escapeHtml(c.memo)}` : ''}
             </div>
           </div>
@@ -1115,6 +1126,7 @@
   }
 
   function resetNewForm() {
+    showInlineError('newErrorBanner', '');
     document.getElementById('newSupportCount').value = 1;
     document.getElementById('newRouteSelect').value = '';
     document.getElementById('newAgencySelect').value = '';
@@ -1131,6 +1143,7 @@
   }
 
   function resetContForm() {
+    showInlineError('contErrorBanner', '');
     document.getElementById('selectedCaseNo').value = '';
     document.getElementById('contDetailArea').classList.add('hidden');
     document.querySelector('input[name="contCategory"][value="継続"]').checked = true;
@@ -1147,19 +1160,125 @@
 
   // ① 新規相談 送信
   document.getElementById('submitNewBtn').addEventListener('click', async () => {
+    showInlineError('newErrorBanner', '');
     const regDateTime = document.getElementById('newRegDateTime').value;
-    const targetYm = document.getElementById('newTargetYm').value;
+    const targetYm = normalizeYmClient(document.getElementById('newTargetYm').value);
     const supportCount = Math.max(1, Number(document.getElementById('newSupportCount').value || 1));
     const route = document.getElementById('newRouteSelect').value;
     const age = document.getElementById('newAgeSelect').value;
 
-    if (!regDateTime || !targetYm) return alert('登録日時・集計対象年月を入力してください。');
-    if (!route || !age) return alert('「相談経路」と「年齢区分」を選択してください。');
+    if (!appState.currentWard || !appState.currentDistrict) {
+      showInlineError('newErrorBanner', '担当地区が選択されていません。「地区一覧へ戻る」から地区を選び直してください。');
+      return;
+    }
+    if (!regDateTime || !targetYm) {
+      showInlineError('newErrorBanner', '「登録日時」と「集計対象年月」を入力してください。');
+      return;
+    }
+    if (!route || !age) {
+      showInlineError('newErrorBanner', '必須項目：「2. 基本属性」の「相談経路」と「年齢区分」を選択してください。');
+      return;
+    }
 
     const targetIssues = Array.from(document.querySelectorAll('.newTargetCheck:checked')).map(c => c.value);
     const situations = Array.from(document.querySelectorAll('.newSituationCheck:checked')).map(c => c.value);
 
+    const payload = {
+      action: 'submitCase',
+      data: {
+        regDateTime,
+        targetYm,
+        category: '新規',
+        caseNo: '',
+        ward: appState.currentWard,
+        district: appState.currentDistrict,
+        includeClosed: document.getElementById('includeClosedCheck').checked,
+        supportCount,
+        targetIssues,
+        targetOtherText: document.getElementById('newTargetOtherText').value.trim(),
+        situations,
+        situationOtherText: document.getElementById('newSituationOtherText').value.trim(),
+        route,
+        routeOtherText: document.getElementById('newRouteOtherText').value.trim(),
+        agency: document.getElementById('newAgencySelect').value,
+        agencyOtherText: document.getElementById('newAgencyOtherText').value.trim(),
+        age,
+        memo: document.getElementById('newMemoInput').value.trim(),
+        holdReason: '', holdOtherText: '',
+        closeReason: '', closeOtherText: '',
+        closeDest: '', closeDestOtherText: ''
+      }
+    };
+
+    setLoading(true, '新規相談を登録中...');
+    try {
+      const res = await callGas(payload);
+      if (res.status === 'ok') {
+        document.getElementById('issuedCaseNo').textContent = res.result.caseNo;
+        document.getElementById('resultSummaryText').textContent =
+          `【${appState.currentDistrict}／新規】相談者1人／支援回数 ${res.result.supportCount}回 として登録しました。`;
+        document.getElementById('resultModal').classList.remove('hidden');
+        if (Array.isArray(res.result.cases)) {
+          appState.loadedCases = res.result.cases;
+        }
+        resetNewForm();
+      } else {
+        showInlineError('newErrorBanner', '登録エラー: ' + res.message);
+      }
+    } catch (e) {
+      showInlineError('newErrorBanner', '通信エラー: ' + e);
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // ② 継続・保留・終結 送信
+  document.getElementById('submitContBtn').addEventListener('click', async () => {
+    showInlineError('contErrorBanner', '');
+    const regDateTime = document.getElementById('contRegDateTime').value;
+    const targetYm = normalizeYmClient(document.getElementById('contTargetYm').value);
+    const caseNo = document.getElementById('selectedCaseNo').value;
+    const category = document.querySelector('input[name="contCategory"]:checked').value;
     const includeClosed = document.getElementById('includeClosedCheck').checked;
+
+    if (!caseNo) {
+      showInlineError('contErrorBanner', '一覧から対象のケースを選択してください。');
+      return;
+    }
+    if (!regDateTime || !targetYm) {
+      showInlineError('contErrorBanner', '更新日時・集計対象年月を入力してください。');
+      return;
+    }
+
+    const selectedCard = document.querySelector('#caseListContainer .case-card.selected');
+    const bannerInput = selectedCard ? selectedCard.querySelector('.banner-support-input') : null;
+    const supportCount = Math.max(1, Number((bannerInput ? bannerInput.value : 1) || 1));
+
+    const route = document.getElementById('contRouteSelect').value;
+    const age = document.getElementById('contAgeSelect').value;
+    if (!route || !age) {
+      showInlineError('contErrorBanner', '「相談経路」と「年齢区分」を選択してください。');
+      return;
+    }
+
+    if (category === '保留・見守り' && !document.getElementById('holdReasonSelect').value) {
+      showInlineError('contErrorBanner', '「保留・見守り」の該当理由を選択してください。');
+      return;
+    }
+    if (category === '終結') {
+      const cr = document.getElementById('closeReasonSelect').value;
+      if (!cr) {
+        showInlineError('contErrorBanner', '「終結理由」を選択してください。');
+        return;
+      }
+      if ((cr.startsWith('2.') || cr.startsWith('3.')) && !document.getElementById('closeDestSelect').value) {
+        showInlineError('contErrorBanner', '終結理由2・3の場合は「繋ぎ先」を選択してください。');
+        return;
+      }
+    }
+
+    const targetIssues = Array.from(document.querySelectorAll('.contTargetCheck:checked')).map(c => c.value);
+    const situations = Array.from(document.querySelectorAll('.contSituationCheck:checked')).map(c => c.value);
 
     const payload = {
       action: 'submitCase',
@@ -1200,97 +1319,15 @@
           `【${appState.currentDistrict}／${category}】相談者1人／支援回数 ${res.result.supportCount}回 として更新しました（ステータス：${res.result.status}）。`;
         document.getElementById('resultModal').classList.remove('hidden');
         resetContForm();
-        // 再通信せず戻り値の最新一覧で即座にリストを更新
         if (Array.isArray(res.result.cases)) {
           appState.loadedCases = res.result.cases;
           renderCaseList();
         }
       } else {
-        alert('エラー: ' + res.message);
+        showInlineError('contErrorBanner', 'エラー: ' + res.message);
       }
     } catch (e) {
-      alert('通信エラー: ' + e);
-    } finally {
-      setLoading(false);
-    }
-  });
-
-  // ② 継続・保留・終結 送信
-  document.getElementById('submitContBtn').addEventListener('click', async () => {
-    const regDateTime = document.getElementById('contRegDateTime').value;
-    const targetYm = document.getElementById('contTargetYm').value;
-    const caseNo = document.getElementById('selectedCaseNo').value;
-    const category = document.querySelector('input[name="contCategory"]:checked').value;
-
-    if (!caseNo) return alert('一覧から対象のケースを選択してください。');
-    if (!regDateTime || !targetYm) return alert('更新日時・集計対象年月を入力してください。');
-
-    const selectedCard = document.querySelector('#caseListContainer .case-card.selected');
-    const bannerInput = selectedCard ? selectedCard.querySelector('.banner-support-input') : null;
-    const supportCount = Math.max(1, Number((bannerInput ? bannerInput.value : 1) || 1));
-
-    const route = document.getElementById('contRouteSelect').value;
-    const age = document.getElementById('contAgeSelect').value;
-    if (!route || !age) return alert('「相談経路」と「年齢区分」を選択してください。');
-
-    if (category === '保留・見守り' && !document.getElementById('holdReasonSelect').value) {
-      return alert('「保留・見守り」の該当理由を選択してください。');
-    }
-    if (category === '終結') {
-      const cr = document.getElementById('closeReasonSelect').value;
-      if (!cr) return alert('「終結理由」を選択してください。');
-      if ((cr.startsWith('2.') || cr.startsWith('3.')) && !document.getElementById('closeDestSelect').value) {
-        return alert('終結理由2・3の場合は「繋ぎ先」を選択してください。');
-      }
-    }
-
-    const targetIssues = Array.from(document.querySelectorAll('.contTargetCheck:checked')).map(c => c.value);
-    const situations = Array.from(document.querySelectorAll('.contSituationCheck:checked')).map(c => c.value);
-
-    const payload = {
-      action: 'submitCase',
-      data: {
-        regDateTime,
-        targetYm,
-        category,
-        caseNo,
-        ward: appState.currentWard,
-        district: appState.currentDistrict,
-        supportCount,
-        targetIssues,
-        targetOtherText: document.getElementById('contTargetOtherText').value.trim(),
-        situations,
-        situationOtherText: document.getElementById('contSituationOtherText').value.trim(),
-        route,
-        routeOtherText: document.getElementById('contRouteOtherText').value.trim(),
-        agency: document.getElementById('contAgencySelect').value,
-        agencyOtherText: document.getElementById('contAgencyOtherText').value.trim(),
-        age,
-        memo: document.getElementById('contMemoInput').value.trim(),
-        holdReason: document.getElementById('holdReasonSelect').value,
-        holdOtherText: document.getElementById('holdOtherText').value.trim(),
-        closeReason: document.getElementById('closeReasonSelect').value,
-        closeOtherText: document.getElementById('closeOtherText').value.trim(),
-        closeDest: document.getElementById('closeDestSelect').value,
-        closeDestOtherText: document.getElementById('closeDestOtherText').value.trim()
-      }
-    };
-
-    setLoading(true, '継続・更新データを反映中...');
-    try {
-      const res = await callGas(payload);
-      if (res.status === 'ok') {
-        document.getElementById('issuedCaseNo').textContent = res.result.caseNo;
-        document.getElementById('resultSummaryText').textContent =
-          `【${appState.currentDistrict}／${category}】相談者1人／支援回数 ${res.result.supportCount}回 として更新しました（ステータス：${res.result.status}）。`;
-        document.getElementById('resultModal').classList.remove('hidden');
-        resetContForm();
-        loadDistrictCases();
-      } else {
-        alert('エラー: ' + res.message);
-      }
-    } catch (e) {
-      alert('通信エラー: ' + e);
+      showInlineError('contErrorBanner', '通信エラー: ' + e);
     } finally {
       setLoading(false);
     }
@@ -1306,9 +1343,8 @@
     document.getElementById('resultModal').classList.add('hidden');
   });
 
-  // ③ 会議数登録
   document.getElementById('submitMeetingBtn').addEventListener('click', async () => {
-    const targetYm = document.getElementById('meetingYm').value;
+    const targetYm = normalizeYmClient(document.getElementById('meetingYm').value);
     const ward = document.getElementById('meetingWard').value;
     const teamCount = document.getElementById('teamCountInput').value;
     const gsvCount = document.getElementById('gsvCountInput').value;
@@ -1317,14 +1353,13 @@
     setLoading(true, '会議数を登録中...');
     try {
       const res = await callGas({ action: 'submitMeeting', data: { targetYm, ward, teamCount, gsvCount } });
-      if (res.status === 'ok') alert('会議数を登録し、集計表を更新しました。');
+      if (res.status === 'ok') alert('会議数を登録しました。');
       else alert('エラー: ' + res.message);
     } finally {
       setLoading(false);
     }
   });
 
-  // ④ 集計表再生成・Excelダウンロード
   document.getElementById('runReportBtn').addEventListener('click', async () => {
     const targetYm = getSelectedReportYm();
     setLoading(true, `${targetYm} の集計表を生成中...`);
@@ -1368,7 +1403,7 @@
       setLoading(false);
     }
   });
-  
+
   function escapeHtml(str) {
     return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
