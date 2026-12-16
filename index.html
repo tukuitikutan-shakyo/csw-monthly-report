@@ -1159,41 +1159,52 @@
     const targetIssues = Array.from(document.querySelectorAll('.newTargetCheck:checked')).map(c => c.value);
     const situations = Array.from(document.querySelectorAll('.newSituationCheck:checked')).map(c => c.value);
 
+    const includeClosed = document.getElementById('includeClosedCheck').checked;
+
     const payload = {
       action: 'submitCase',
       data: {
         regDateTime,
         targetYm,
-        category: '新規',
-        caseNo: '',
+        category,
+        caseNo,
         ward: appState.currentWard,
         district: appState.currentDistrict,
+        includeClosed,
         supportCount,
         targetIssues,
-        targetOtherText: document.getElementById('newTargetOtherText').value.trim(),
+        targetOtherText: document.getElementById('contTargetOtherText').value.trim(),
         situations,
-        situationOtherText: document.getElementById('newSituationOtherText').value.trim(),
+        situationOtherText: document.getElementById('contSituationOtherText').value.trim(),
         route,
-        routeOtherText: document.getElementById('newRouteOtherText').value.trim(),
-        agency: document.getElementById('newAgencySelect').value,
-        agencyOtherText: document.getElementById('newAgencyOtherText').value.trim(),
+        routeOtherText: document.getElementById('contRouteOtherText').value.trim(),
+        agency: document.getElementById('contAgencySelect').value,
+        agencyOtherText: document.getElementById('contAgencyOtherText').value.trim(),
         age,
-        memo: document.getElementById('newMemoInput').value.trim(),
-        holdReason: '', holdOtherText: '',
-        closeReason: '', closeOtherText: '',
-        closeDest: '', closeDestOtherText: ''
+        memo: document.getElementById('contMemoInput').value.trim(),
+        holdReason: document.getElementById('holdReasonSelect').value,
+        holdOtherText: document.getElementById('holdOtherText').value.trim(),
+        closeReason: document.getElementById('closeReasonSelect').value,
+        closeOtherText: document.getElementById('closeOtherText').value.trim(),
+        closeDest: document.getElementById('closeDestSelect').value,
+        closeDestOtherText: document.getElementById('closeDestOtherText').value.trim()
       }
     };
 
-    setLoading(true, '新規登録・集計表を更新中...');
+    setLoading(true, '継続・更新データを反映中...');
     try {
       const res = await callGas(payload);
       if (res.status === 'ok') {
         document.getElementById('issuedCaseNo').textContent = res.result.caseNo;
         document.getElementById('resultSummaryText').textContent =
-          `【${appState.currentDistrict}／新規】相談者1人／支援回数 ${res.result.supportCount}回 として登録しました。`;
+          `【${appState.currentDistrict}／${category}】相談者1人／支援回数 ${res.result.supportCount}回 として更新しました（ステータス：${res.result.status}）。`;
         document.getElementById('resultModal').classList.remove('hidden');
-        resetNewForm();
+        resetContForm();
+        // 再通信せず戻り値の最新一覧で即座にリストを更新
+        if (Array.isArray(res.result.cases)) {
+          appState.loadedCases = res.result.cases;
+          renderCaseList();
+        }
       } else {
         alert('エラー: ' + res.message);
       }
