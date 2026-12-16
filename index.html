@@ -237,6 +237,8 @@
     .badge-warn { background: #fff3cd; color: #856404; }
     .badge-closed { background: #ffebe9; color: #cf222e; }
     .badge-lock { background: #dfe7ef; color: #2c3e50; }
+    .badge-month-zero { background: #f1f3f5; color: #57606a; border: 1px solid #d0d7de; }
+    .badge-month-active { background: #dafbe1; color: #116329; border: 1px solid #4ac26b; }
     .hidden { display: none !important; }
     .modal-backdrop {
       position: fixed;
@@ -786,9 +788,12 @@
   document.getElementById('contRegDateTime').addEventListener('change', (e) => {
     if (e.target.value && e.target.value.length >= 7) {
       document.getElementById('contTargetYm').value = e.target.value.slice(0, 7);
+      loadDistrictCases();
     }
   });
-
+  document.getElementById('contTargetYm').addEventListener('change', () => {
+    loadDistrictCases();
+  });
   async function callGas(payload) {
     payload.passcode = appState.passcode;
     const res = await fetch(GAS_URL, {
@@ -1025,13 +1030,15 @@
   async function loadDistrictCases() {
     if (!appState.currentWard || !appState.currentDistrict) return;
     const includeClosed = document.getElementById('includeClosedCheck').checked;
+    const targetYm = normalizeYmClient(document.getElementById('contTargetYm').value) || getNowYmClient();
     setLoading(true, `${appState.currentDistrict} のケースを読込中...`);
     try {
       const res = await callGas({
         action: 'getCases',
         ward: appState.currentWard,
         district: appState.currentDistrict,
-        includeClosed
+        includeClosed,
+        targetYm
       });
       if (res.status === 'ok') {
         appState.loadedCases = res.cases;
@@ -1041,7 +1048,6 @@
       setLoading(false);
     }
   }
-
   document.getElementById('reloadCasesBtn').addEventListener('click', loadDistrictCases);
   document.getElementById('includeClosedCheck').addEventListener('change', loadDistrictCases);
   document.getElementById('caseFilterInput').addEventListener('input', renderCaseList);
@@ -1063,6 +1069,8 @@
       const isClosed = c.status === '終結';
       const isSelected = c.caseNo === currentSelected;
       const badgeClass = isClosed ? 'badge-closed' : (c.status === '保留・見守り' ? 'badge-warn' : '');
+      const mCount = Number(c.monthSupportCount || 0);
+      const monthBadgeClass = mCount > 0 ? 'badge-month-active' : 'badge-month-zero';
       return `
         <div class="case-card ${isClosed ? 'closed-item' : ''} ${isSelected ? 'selected' : ''}" data-caseno="${c.caseNo}">
           <div>
@@ -1070,6 +1078,7 @@
             <strong>${c.caseNo}</strong>
             <span class="badge ${badgeClass}">${c.status}</span>
             <span class="badge">${c.age || '年齢不明'}</span>
+            <span class="badge ${monthBadgeClass}">今月支援済: ${mCount}回</span>
             <div style="font-size:0.82rem; color:var(--muted); margin-top:3px;">
               最終更新: ${normalizeYmClient(c.lastYm)} ／ 対象: ${(c.targetIssues || []).join(', ') || 'なし'}
               ${c.memo ? `<br>メモ: ${escapeHtml(c.memo)}` : ''}
@@ -1077,7 +1086,7 @@
           </div>
           <div class="case-banner-actions">
             <label class="banner-count-wrap" onclick="event.stopPropagation()">
-              <span>当月支援</span>
+              <span>今回追加</span>
               <input type="number" class="banner-support-input" min="1" max="99" value="1">
               <span>回</span>
             </label>
@@ -1158,11 +1167,34 @@
     setDefaultDateTimes();
   }
 
-  // ① 新規相談 送信
+  function getNowDateTimeClient() {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const hh = String(now.getHours()).padStart(2, '0');
+    const min = String(now.getMinutes()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+  }
+
+  function getNowYmClient() {
+    return getNowDateTimeClient().slice(0, 7);
+  }
+
+  // ① 新規相談 送信（未入力時は日時・年月を自動補完して初回クリックから即登録可能に）
   document.getElementById('submitNewBtn').addEventListener('click', async () => {
     showInlineError('newErrorBanner', '');
-    const regDateTime = document.getElementById('newRegDateTime').value;
-    const targetYm = normalizeYmClient(document.getElementById('newTargetYm').value);
+    let regDateTime = document.getElementById('newRegDateTime').value;
+    if (!regDateTime) {
+      regDateTime = getNowDateTimeClient();
+      document.getElementById('newRegDateTime').value = regDateTime;
+    }
+    let targetYm = normalizeYmClient(document.getElementById('newTargetYm').value);
+    if (!targetYm) {
+      targetYm = regDateTime.slice(0, 7) || getNowYmClient();
+      document.getElementById('newTargetYm').value = targetYm;
+    }
+
     const supportCount = Math.max(1, Number(document.getElementById('newSupportCount').value || 1));
     const route = document.getElementById('newRouteSelect').value;
     const age = document.getElementById('newAgeSelect').value;
@@ -1171,15 +1203,10 @@
       showInlineError('newErrorBanner', '担当地区が選択されていません。「地区一覧へ戻る」から地区を選び直してください。');
       return;
     }
-    if (!regDateTime || !targetYm) {
-      showInlineError('newErrorBanner', '「登録日時」と「集計対象年月」を入力してください。');
-      return;
-    }
     if (!route || !age) {
       showInlineError('newErrorBanner', '必須項目：「2. 基本属性」の「相談経路」と「年齢区分」を選択してください。');
       return;
     }
-
     const targetIssues = Array.from(document.querySelectorAll('.newTargetCheck:checked')).map(c => c.value);
     const situations = Array.from(document.querySelectorAll('.newSituationCheck:checked')).map(c => c.value);
 
