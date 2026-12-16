@@ -460,7 +460,7 @@
           </div>
         </div>
         <div class="form-group">
-          <label class="field-label">関係機関（連携先があれば選択）</label>
+          <label class="field-label">関係機関</label>
           <select id="newAgencySelect"></select>
           <div id="newAgencyOtherBox" class="other-box">
             <input type="text" id="newAgencyOtherText" placeholder="関係機関のその他内訳を入力">
@@ -474,7 +474,7 @@
         </div>
         <div class="form-group">
           <label class="field-label">職員用 識別メモ（個人情報NG）</label>
-          <input type="text" id="newMemoInput" placeholder="例：〇〇団地・ペット相談（氏名は絶対に入れない）">
+          <input type="text" id="newMemoInput" placeholder="例：KRさん ごみ屋敷">
         </div>
       </div>
     </div>
@@ -526,7 +526,7 @@
       </div>
       <label class="revive-toggle">
         <input type="checkbox" id="includeClosedCheck">
-        <span>終結済みケースも表示する（復活・再相談）</span>
+        <span>終結済みケースも表示する</span>
       </label>
 
       <div id="caseListContainer" class="case-list"></div>
@@ -590,10 +590,10 @@
         </div>
       </div>
 
-      <!-- 基本属性（固定中） -->
+      <!-- 基本属性 -->
       <div class="card">
         <h2 style="border-left-color: var(--accent);">
-          <span>3. 基本属性（継続ケースのため固定）</span>
+          <span>3. 基本属性</span>
           <span id="attrLockBadge" class="badge badge-lock">固定中</span>
           <button type="button" id="unlockAttrBtn" class="btn btn-outline btn-sm">ロック解除</button>
         </h2>
@@ -626,7 +626,7 @@
       </div>
 
       <div class="card">
-        <h2 style="border-left-color: var(--accent);">4. 対象者分類（変更があれば修正）</h2>
+        <h2 style="border-left-color: var(--accent);">4. 対象者分類</h2>
         <div id="contTargetIssuesGrid" class="check-grid"></div>
         <div id="contTargetOtherBox" class="other-box">
           <label class="field-label">対象者分類「16.その他」内訳<span class="req">*</span></label>
