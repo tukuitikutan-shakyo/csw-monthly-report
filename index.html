@@ -1757,15 +1757,27 @@
   document.getElementById('newRegDateTime').addEventListener('change', syncNewTargetYm);
   document.getElementById('newRegDateTime').addEventListener('input', syncNewTargetYm);
 
-  async function callGas(payload) {
+  async function callGas(payload, timeoutMs = 45000) {
     payload.passcode = appState.passcode;
     payload.role = appState.role;
-    const res = await fetch(GAS_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-    return await res.json();
+    const controller = new AbortController();
+    const timerId = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      return await res.json();
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        throw new Error(`処理がタイムアウトしました（${Math.round(timeoutMs / 1000)}秒経過）。対象シートを「1シートのみ」に変更してお試しください。`);
+      }
+      throw err;
+    } finally {
+      clearTimeout(timerId);
+    }
   }
 
   function setLoading(show, text = '通信中...') {
@@ -2767,12 +2779,14 @@
     const targetYm = getSelectedReportYm();
     setLoading(true, `${targetYm} の集計表・クロス集計を生成中...`);
     try {
-      const res = await callGas({ action: 'runReport', targetYm });
+      const res = await callGas({ action: 'runReport', targetYm }, 50000);
       if (res.status === 'ok') {
-        alert(`${targetYm} 分の集計表（緑区・中央区・南区・全体）・クロス集計・経年統計サマリーを更新しました。`);
+        showToast(`${targetYm} の集計表を更新しました`);
       } else {
-        alert('エラー: ' + res.message);
+        alert('集計エラー: ' + res.message);
       }
+    } catch (e) {
+      alert('集計通信エラー: ' + (e.message || e));
     } finally {
       setLoading(false);
     }
@@ -2781,9 +2795,15 @@
   document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
     const targetYm = getSelectedReportYm();
     const sheetFilter = document.getElementById('exportSheetSelect').value;
-    setLoading(true, `${targetYm} のA3横PDFを作成中...`);
+    let elapsed = 0;
+    setLoading(true, `${targetYm} のA3横PDFを作成中...（0秒）`);
+    const secTimer = setInterval(() => {
+      elapsed += 1;
+      document.getElementById('loadingText').textContent = `${targetYm} のA3横PDFを作成中...（${elapsed}秒 / 最大45秒）`;
+    }, 1000);
+
     try {
-      const res = await callGas({ action: 'exportPdf', targetYm, sheetFilter });
+      const res = await callGas({ action: 'exportPdf', targetYm, sheetFilter }, 45000);
       if (res.status === 'ok' && res.file) {
         const byteChars = atob(res.file.base64);
         const byteNums = new Array(byteChars.length);
@@ -2797,16 +2817,17 @@
         document.body.appendChild(link);
         link.click();
         link.remove();
+        showToast('PDFをダウンロードしました');
       } else {
-        alert('エラー: ' + (res.message || '出力に失敗しました'));
+        alert('PDF出力エラー: ' + (res.message || '出力に失敗しました'));
       }
     } catch (e) {
-      alert('ダウンロードエラー: ' + e);
+      alert(e.message || ('ダウンロードエラー: ' + e));
     } finally {
+      clearInterval(secTimer);
       setLoading(false);
     }
   });
-
   document.getElementById('executeRolloverBtn').addEventListener('click', async () => {
     const closeFy = Number(document.getElementById('rolloverTargetFySelect').value);
     const lockCloseFy = document.getElementById('rolloverLockCheck').checked;
