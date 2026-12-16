@@ -212,26 +212,39 @@
       color: var(--sys-green-dark);
     }
 
-    /* iPad Split-View Layout（未選択時は全幅、ケース選択時のみ左右2ペイン表示） */
-    @media (min-width: 900px) {
-      .ipad-split-layout.has-selection {
-        display: grid;
-        grid-template-columns: minmax(430px, 47%) 1fr;
-        gap: 20px;
-        align-items: start;
-      }
-      .ipad-split-layout.has-selection .ipad-master-pane {
-        position: sticky;
-        top: 72px;
-        max-height: calc(100vh - 92px);
-        display: flex;
-        flex-direction: column;
-        margin-bottom: 0;
-      }
-      .ipad-split-layout.has-selection .ipad-master-pane .case-list {
-        max-height: calc(100vh - 340px);
-        flex: 1;
-      }
+    /* Apple HIG Sheet Modal for Case Detail Form */
+    .modal-sheet {
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 0 22px 24px;
+      background: var(--bg-grouped);
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal-sheet-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(242, 242, 247, 0.92);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      margin: 0 -22px 16px;
+      padding: 14px 22px;
+      border-bottom: 0.5px solid var(--separator);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .modal-sheet-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--label-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .grid-2 {
@@ -433,7 +446,7 @@
     .case-list {
       display: grid;
       gap: 10px;
-      max-height: 440px;
+      max-height: 520px;
       overflow-y: auto;
       margin-top: 12px;
       padding: 2px;
@@ -563,6 +576,14 @@
       width: 100%;
       padding: 26px;
       box-shadow: var(--shadow-modal);
+    }
+    .modal-sheet {
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 0 22px 24px;
+      background: var(--bg-grouped);
+      -webkit-overflow-scrolling: touch;
     }
     .case-no-display {
       font-size: 1.55rem;
@@ -885,42 +906,53 @@
     <button type="button" id="submitNewBtn" class="btn btn-primary" style="min-height:54px; font-size:1.08rem;">新規相談を登録する</button>
   </div>
 
-  <!-- タブ2：継続・保留・終結 入力（iPadではケース選択時に左右2ペイン表示） -->
+  <!-- タブ2：継続・保留・終結 入力（一覧は全幅、処理区分以下はモーダル表示） -->
   <div id="contTab" class="hidden">
-    <div id="contSplitLayout" class="ipad-split-layout">
-      <!-- 左ペイン：ケース一覧 -->
-      <div class="card ipad-master-pane">
-        <h2>1. 継続ケース一覧（入力した順）</h2>
-        <div class="notice">
-          登録済みケースが<strong>入力した順</strong>に表示されています。ケースを選択し、バナー内の<strong>「今回追加」</strong>の回数を入力して更新してください。
-        </div>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label class="field-label">更新日時<span class="req">*</span></label>
-            <input type="datetime-local" id="contRegDateTime">
-          </div>
-          <div class="form-group">
-            <label class="field-label">集計対象年月<span class="req">*</span></label>
-            <input type="month" id="contTargetYm">
-          </div>
-        </div>
-
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="caseFilterInput" placeholder="ケース番号やメモで絞り込み...">
-          <button type="button" id="reloadCasesBtn" class="btn btn-outline" style="white-space:nowrap;">最新読込</button>
-        </div>
-        <label class="revive-toggle">
-          <input type="checkbox" id="includeClosedCheck">
-          <span>終結済みケースも表示する</span>
-        </label>
-
-        <div id="caseListContainer" class="case-list"></div>
-        <input type="hidden" id="selectedCaseNo">
+    <div class="card">
+      <h2>1. 継続ケース一覧（入力した順）</h2>
+      <div class="notice">
+        登録済みケースが<strong>入力した順</strong>に表示されています。ケースをタップすると入力画面が開きます（バナー内またはモーダル内で<strong>「今回追加」</strong>の回数を指定できます）。
       </div>
 
-      <!-- 右ペイン：選択したケースの操作フォーム -->
-      <div id="contDetailArea" class="hidden">
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="field-label">更新日時<span class="req">*</span></label>
+          <input type="datetime-local" id="contRegDateTime">
+        </div>
+        <div class="form-group">
+          <label class="field-label">集計対象年月<span class="req">*</span></label>
+          <input type="month" id="contTargetYm">
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="caseFilterInput" placeholder="ケース番号やメモで絞り込み...">
+        <button type="button" id="reloadCasesBtn" class="btn btn-outline" style="white-space:nowrap;">最新読込</button>
+      </div>
+      <label class="revive-toggle">
+        <input type="checkbox" id="includeClosedCheck">
+        <span>終結済みケースも表示する</span>
+      </label>
+
+      <div id="caseListContainer" class="case-list"></div>
+      <input type="hidden" id="selectedCaseNo">
+    </div>
+
+    <!-- 選択したケースの操作モーダル（2. 処理区分〜登録ボタン） -->
+    <div id="contDetailArea" class="modal-backdrop hidden">
+      <div class="modal modal-sheet">
+        <div class="modal-sheet-header">
+          <div id="modalCaseTitle" class="modal-sheet-title">ケース詳細入力</div>
+          <div style="display:flex; align-items:center; gap:10px; margin-left:auto;">
+            <label class="banner-count-wrap">
+              <span>今回追加</span>
+              <input type="number" id="modalSupportCountInput" min="1" max="99" value="1">
+              <span>回</span>
+            </label>
+            <button type="button" id="closeContModalBtn" class="btn btn-outline btn-sm">閉じる</button>
+          </div>
+        </div>
+
         <div class="card">
           <h2>2. 今月の処理区分を選択</h2>
           <div class="status-radio-row">
@@ -1032,7 +1064,10 @@
         </div>
 
         <div id="contErrorBanner" class="err-banner hidden"></div>
-        <button type="button" id="submitContBtn" class="btn btn-accent" style="min-height:54px; font-size:1.08rem;">この内容で継続・更新する</button>
+        <div style="display:flex; gap:10px;">
+          <button type="button" id="cancelContModalBtn" class="btn btn-outline" style="flex:1; min-height:54px;">キャンセル</button>
+          <button type="button" id="submitContBtn" class="btn btn-accent" style="flex:2; min-height:54px; font-size:1.08rem;">この内容で継続・更新する</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1629,25 +1664,42 @@
       `;
     }).join('');
 
-    const selectCard = (card) => {
+    const highlightCard = (card) => {
       container.querySelectorAll('.case-card').forEach(el => el.classList.remove('selected'));
       card.classList.add('selected');
+    };
+
+    const openCardModal = (card) => {
+      highlightCard(card);
       const target = appState.loadedCases.find(x => x.caseNo === card.dataset.caseno);
-      if (target) applyCaseToContForm(target);
+      const numInput = card.querySelector('.banner-support-input');
+      const countVal = numInput ? numInput.value : 1;
+      if (target) applyCaseToContForm(target, countVal);
     };
 
     container.querySelectorAll('.case-card').forEach(card => {
-      card.addEventListener('click', () => selectCard(card));
+      card.addEventListener('click', () => openCardModal(card));
       const numInput = card.querySelector('.banner-support-input');
       if (numInput) {
-        numInput.addEventListener('focus', () => selectCard(card));
-        numInput.addEventListener('input', () => selectCard(card));
+        numInput.addEventListener('focus', () => highlightCard(card));
+        numInput.addEventListener('input', () => {
+          highlightCard(card);
+          if (document.getElementById('selectedCaseNo').value === card.dataset.caseno) {
+            document.getElementById('modalSupportCountInput').value = numInput.value;
+          }
+        });
       }
     });
   }
 
-  function applyCaseToContForm(c) {
+  function applyCaseToContForm(c, bannerCount = 1) {
     document.getElementById('selectedCaseNo').value = c.caseNo;
+    document.getElementById('modalSupportCountInput').value = bannerCount || 1;
+    document.getElementById('modalCaseTitle').innerHTML =
+      `<span>${escapeHtml(c.caseNo)}</span>` +
+      `<span class="badge">${escapeHtml(c.status)}</span>` +
+      `<span class="badge">今月支援済: ${Number(c.monthSupportCount || 0)}回</span>`;
+
     document.getElementById('contRouteSelect').value = c.route || '';
     document.getElementById('contAgencySelect').value = c.agency || '';
     document.getElementById('contAgeSelect').value = c.age || '';
@@ -1664,13 +1716,23 @@
     document.getElementById('contTargetOtherBox').classList.toggle('show', (c.targetIssues || []).includes('16.その他'));
     document.getElementById('contSituationOtherBox').classList.toggle('show', (c.situations || []).includes('39.その他'));
 
-    document.getElementById('contSplitLayout').classList.add('has-selection');
     const detailArea = document.getElementById('contDetailArea');
     detailArea.classList.remove('hidden');
-    if (window.innerWidth < 900) {
-      detailArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    const sheet = detailArea.querySelector('.modal-sheet');
+    if (sheet) sheet.scrollTop = 0;
   }
+
+  document.getElementById('modalSupportCountInput').addEventListener('input', (e) => {
+    const selectedCard = document.querySelector('#caseListContainer .case-card.selected');
+    const bannerInput = selectedCard ? selectedCard.querySelector('.banner-support-input') : null;
+    if (bannerInput) bannerInput.value = e.target.value;
+  });
+
+  document.getElementById('closeContModalBtn').addEventListener('click', resetContForm);
+  document.getElementById('cancelContModalBtn').addEventListener('click', resetContForm);
+  document.getElementById('contDetailArea').addEventListener('click', (e) => {
+    if (e.target.id === 'contDetailArea') resetContForm();
+  });
 
   function resetNewForm() {
     showInlineError('newErrorBanner', '');
@@ -1692,7 +1754,7 @@
   function resetContForm() {
     showInlineError('contErrorBanner', '');
     document.getElementById('selectedCaseNo').value = '';
-    document.getElementById('contSplitLayout').classList.remove('has-selection');
+    document.querySelectorAll('#caseListContainer .case-card').forEach(el => el.classList.remove('selected'));
     document.getElementById('contDetailArea').classList.add('hidden');
     document.querySelector('input[name="contCategory"][value="継続"]').checked = true;
     document.getElementById('holdSection').classList.add('hidden');
@@ -1808,9 +1870,11 @@
       return;
     }
 
+    const modalInput = document.getElementById('modalSupportCountInput');
     const selectedCard = document.querySelector('#caseListContainer .case-card.selected');
     const bannerInput = selectedCard ? selectedCard.querySelector('.banner-support-input') : null;
-    const supportCount = Math.max(1, Number((bannerInput ? bannerInput.value : 1) || 1));
+    const rawCount = modalInput ? modalInput.value : (bannerInput ? bannerInput.value : 1);
+    const supportCount = Math.max(1, Number(rawCount || 1));
 
     const route = document.getElementById('contRouteSelect').value;
     const age = document.getElementById('contAgeSelect').value;
