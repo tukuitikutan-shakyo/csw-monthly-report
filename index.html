@@ -50,7 +50,7 @@
       font-size: 0.9rem;
       font-weight: bold;
     }
-    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .container { max-width: 980px; margin: 20px auto; padding: 0 14px 60px; }
     .card {
       background: var(--card);
@@ -182,6 +182,7 @@
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-accent { background: var(--accent); color: #fff; width: 100%; }
     .btn-accent:hover { background: var(--accent-dark); }
+    .btn-danger { background: var(--danger); color: #fff; width: 100%; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 6px; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -327,6 +328,18 @@
       background: #e6f6ed;
       color: var(--accent-dark);
     }
+    .fy-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+    .fy-table th, .fy-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .fy-table th { background: #f6f8fa; }
   </style>
 </head>
 <body>
@@ -371,11 +384,12 @@
     </div>
   </div>
 </div>
+
 <!-- パスコード認証モーダル -->
 <div id="authModal" class="modal-backdrop">
   <div class="modal">
     <h2 style="margin-top:0;">職員認証</h2>
-    <p style="font-size:0.9rem; color:var(--muted);">共有パスコードを入力してください。<br>※個人情報は入力しないでください。</p>
+    <p style="font-size:0.9rem; color:var(--muted);">共有パスコードを入力してください。<br>※氏名・住所などの個人情報は入力しないでください。</p>
     <div class="form-group">
       <input type="password" id="passcodeInput" placeholder="パスコードを入力" autocomplete="current-password">
     </div>
@@ -417,7 +431,7 @@
     <button type="button" class="tab-btn active" data-tab="newTab">① 新規相談 入力</button>
     <button type="button" class="tab-btn tab-cont" data-tab="contTab">② 継続・保留・終結 入力</button>
     <button type="button" class="tab-btn" data-tab="meetingTab">③ 会議数 入力</button>
-    <button type="button" class="tab-btn" data-tab="reportTab">④ 月報・集計表出力</button>
+    <button type="button" class="tab-btn" data-tab="reportTab">④ 月報出力・年度管理</button>
   </div>
 
   <!-- タブ1：新規相談 入力 -->
@@ -443,7 +457,7 @@
           <input type="number" id="newSupportCount" min="1" max="99" value="1">
           <span style="font-weight:bold;">回</span>
           <span style="font-size:0.83rem; color:var(--muted);">
-            ※「相談者数」は1人として計上され、「対象者課題・課題状況」に入力回数分が反映されます
+            ※「相談者数」は1人として計上され、「対象者分類・課題分類」に入力回数分が反映されます
           </span>
         </div>
       </div>
@@ -506,7 +520,7 @@
     <div class="card" style="border-top: 4px solid var(--accent);">
       <h2 style="border-left-color: var(--accent);">1. 継続ケース一覧（入力した順）</h2>
       <div class="notice">
-        この地区の登録済みケースが<strong>入力した順</strong>に表示されています。ケースを選択し、バナー内の<strong>「今回追加」</strong>を入力して更新してください。
+        この地区の登録済みケースが<strong>入力した順</strong>に表示されています。ケースを選択し、バナー内の<strong>「今回追加」</strong>の回数を入力して更新してください。
       </div>
 
       <div class="grid-2">
@@ -635,7 +649,7 @@
       </div>
 
       <div class="card">
-        <h2 style="border-left-color: var(--accent);">5. 課題分類・支援内容（変更があれば修正）</h2>
+        <h2 style="border-left-color: var(--accent);">5. 課題分類・支援内容</h2>
         <div id="contSituationsGrid" class="check-grid"></div>
         <div id="contSituationOtherBox" class="other-box">
           <label class="field-label">課題分類「39.その他」内訳<span class="req">*</span></label>
@@ -680,11 +694,11 @@
     </div>
   </div>
 
-  <!-- タブ4：年度・月指定の月報出力 -->
+  <!-- タブ4：年度・月指定の月報出力 ＆ 年度切り替え管理 -->
   <div id="reportTab" class="hidden">
     <div class="card">
-      <h2>年度・月を指定して月報を出力</h2>
-      <p class="notice">出力したい「年度（4月〜翌3月）」と「月」を選択してください。年度累計はその年度の4月から指定月までの合算値で自動計算されます。</p>
+      <h2>1. 年度・月を指定して月報・分析表を出力</h2>
+      <p class="notice">出力したい「年度（4月〜翌3月）」と「月」を選択してください。集計更新を実行すると、区別・全体集計表と同時に「クロス集計_分析」「経年統計サマリー」も自動更新されます。</p>
 
       <div class="grid-2">
         <div class="form-group">
@@ -718,13 +732,54 @@
           <option value="集計_中央区">中央区 集計表のみ（A3横 1ページ）</option>
           <option value="集計_南区">南区 集計表のみ（A3横 1ページ）</option>
           <option value="集計_全体">相模原市全体 集計表のみ（A3横 1ページ）</option>
+          <option value="クロス集計_分析">支援傾向 クロス集計表のみ（A3横 1ページ）</option>
         </select>
       </div>
 
       <div class="btn-row">
-        <button type="button" id="runReportBtn" class="btn btn-outline">スプレッドシート集計表を更新</button>
+        <button type="button" id="runReportBtn" class="btn btn-outline">集計表・クロス集計・経年サマリーを更新</button>
         <button type="button" id="downloadPdfBtn" class="btn btn-accent">A3横 PDFをダウンロード</button>
       </div>
+    </div>
+
+    <!-- 年度切り替え・年度締め管理カード -->
+    <div class="card" style="border-top: 4px solid #134e7a;">
+      <h2>2. 年度切り替え・次年度準備（10年長期運用管理）</h2>
+      <p class="notice">
+        毎年3月分の集計完了後に実行します。次年度用のログシート（<code>月次活動ログ_YYYY</code>）を自動準備し、<strong>稼働中・保留中のケースは次年度へそのまま引き継ぎ</strong>、<strong>終結済みケースはアーカイブへ退避</strong>して一覧を軽く保ちます。
+      </p>
+
+      <div class="form-group">
+        <label class="field-label">締め・切り替え対象の年度</label>
+        <select id="rolloverTargetFySelect"></select>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+        <label class="revive-toggle" style="margin-top:0;">
+          <input type="checkbox" id="rolloverLockCheck" checked>
+          <span>対象年度を「締め済み（ロック）」にして誤登録・上書きを防止する</span>
+        </label>
+        <label class="revive-toggle" style="margin-top:0;">
+          <input type="checkbox" id="rolloverArchiveCheck" checked>
+          <span>現在「終結」ステータスのケースをアーカイブへ移動する（稼働中は引き継ぎ）</span>
+        </label>
+      </div>
+
+      <button type="button" id="executeRolloverBtn" class="btn btn-primary">年度切り替え・次年度準備を実行する</button>
+
+      <h3 style="font-size:0.95rem; margin:18px 0 6px;">年度別ステータス一覧（締めロック管理）</h3>
+      <table class="fy-table">
+        <thead>
+          <tr>
+            <th>年度</th>
+            <th>ステータス</th>
+            <th>締め日時</th>
+            <th>アーカイブ済</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="fiscalStatusTbody"></tbody>
+      </table>
     </div>
   </div>
 </div>
@@ -736,6 +791,7 @@
     passcode: sessionStorage.getItem('csw_passcode') || '',
     districts: [],
     items: null,
+    fiscalYears: [],
     currentWard: '',
     currentDistrict: '',
     loadedCases: []
@@ -764,16 +820,23 @@
     }
   }
 
-  function setDefaultDateTimes() {
+  function getNowDateTimeClient() {
     const now = new Date();
     const yyyy = now.getFullYear();
     const mm = String(now.getMonth() + 1).padStart(2, '0');
     const dd = String(now.getDate()).padStart(2, '0');
     const hh = String(now.getHours()).padStart(2, '0');
     const min = String(now.getMinutes()).padStart(2, '0');
-    const dtVal = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
-    const ymVal = `${yyyy}-${mm}`;
+    return `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+  }
 
+  function getNowYmClient() {
+    return getNowDateTimeClient().slice(0, 7);
+  }
+
+  function setDefaultDateTimes() {
+    const dtVal = getNowDateTimeClient();
+    const ymVal = dtVal.slice(0, 7);
     document.getElementById('newRegDateTime').value = dtVal;
     document.getElementById('newTargetYm').value = ymVal;
     document.getElementById('contRegDateTime').value = dtVal;
@@ -788,14 +851,25 @@
     const curFy = curMonth >= 4 ? curYear : curYear - 1;
 
     const fySel = document.getElementById('reportFiscalYear');
+    const rollSel = document.getElementById('rolloverTargetFySelect');
     fySel.innerHTML = '';
-    for (let fy = curFy - 2; fy <= curFy + 1; fy++) {
+    rollSel.innerHTML = '';
+
+    for (let fy = curFy - 2; fy <= curFy + 10; fy++) {
       const reiwa = fy - 2018;
-      const opt = document.createElement('option');
-      opt.value = String(fy);
-      opt.textContent = `令和${reiwa}年度（${fy}年度）`;
-      if (fy === curFy) opt.selected = true;
-      fySel.appendChild(opt);
+      const opt1 = document.createElement('option');
+      opt1.value = String(fy);
+      opt1.textContent = `令和${reiwa}年度（${fy}年度）`;
+      if (fy === curFy) opt1.selected = true;
+      fySel.appendChild(opt1);
+
+      if (fy <= curFy + 1) {
+        const opt2 = document.createElement('option');
+        opt2.value = String(fy);
+        opt2.textContent = `令和${reiwa}年度（${fy}年度） → 令和${reiwa + 1}年度へ`;
+        if (fy === curFy) opt2.selected = true;
+        rollSel.appendChild(opt2);
+      }
     }
     document.getElementById('reportMonthSelect').value = String(curMonth);
   }
@@ -824,6 +898,7 @@
   document.getElementById('contTargetYm').addEventListener('change', () => {
     loadDistrictCases();
   });
+
   async function callGas(payload) {
     payload.passcode = appState.passcode;
     const res = await fetch(GAS_URL, {
@@ -848,11 +923,14 @@
         sessionStorage.setItem('csw_passcode', pass);
         appState.districts = res.districts;
         appState.items = res.items;
+        appState.fiscalYears = res.fiscalYears || [];
         initFormOptions();
         renderDistrictPortal();
+        renderFiscalStatusTable();
         document.getElementById('authModal').classList.add('hidden');
         document.getElementById('openFeedbackBtn').classList.remove('hidden');
         document.getElementById('logoutBtn').classList.remove('hidden');
+
         const hashDist = decodeURIComponent(location.hash.replace(/^#/, ''));
         const matched = appState.districts.find(d => d.name === hashDist);
         if (matched) {
@@ -887,6 +965,53 @@
     location.hash = '';
     location.reload();
   });
+
+  function renderFiscalStatusTable() {
+    const tbody = document.getElementById('fiscalStatusTbody');
+    if (!tbody) return;
+    if (!appState.fiscalYears || appState.fiscalYears.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">年度データがありません</td></tr>';
+      return;
+    }
+    tbody.innerHTML = appState.fiscalYears.map(row => {
+      const isLocked = row.status === '締め済み';
+      const nextActionStatus = isLocked ? '運用中' : '締め済み';
+      const btnText = isLocked ? 'ロック解除' : '締めロック';
+      return `
+        <tr>
+          <td><strong>${row.label}</strong>（${row.fy}）</td>
+          <td><span class="badge ${isLocked ? 'badge-closed' : 'badge-month-active'}">${row.status}</span></td>
+          <td>${row.closedAt || '-'}</td>
+          <td>${row.archivedCount}件</td>
+          <td>
+            <button type="button" class="btn btn-outline btn-sm fy-lock-btn" data-fy="${row.fy}" data-next="${nextActionStatus}">
+              ${btnText}
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    tbody.querySelectorAll('.fy-lock-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const fy = Number(btn.dataset.fy);
+        const nextStatus = btn.dataset.next;
+        if (!confirm(`令和${fy - 2018}年度を「${nextStatus}」に変更しますか？`)) return;
+        setLoading(true, '年度ステータスを更新中...');
+        try {
+          const res = await callGas({ action: 'toggleFiscalLock', fy, newStatus: nextStatus });
+          if (res.status === 'ok') {
+            appState.fiscalYears = res.fiscalYears || [];
+            renderFiscalStatusTable();
+          } else {
+            alert('エラー: ' + res.message);
+          }
+        } finally {
+          setLoading(false);
+        }
+      });
+    });
+  }
 
   function renderDistrictPortal() {
     const container = document.getElementById('portalGridContainer');
@@ -1078,6 +1203,7 @@
       setLoading(false);
     }
   }
+
   document.getElementById('reloadCasesBtn').addEventListener('click', loadDistrictCases);
   document.getElementById('includeClosedCheck').addEventListener('change', loadDistrictCases);
   document.getElementById('caseFilterInput').addEventListener('input', renderCaseList);
@@ -1197,21 +1323,7 @@
     setDefaultDateTimes();
   }
 
-  function getNowDateTimeClient() {
-    const now = new Date();
-    const yyyy = now.getFullYear();
-    const mm = String(now.getMonth() + 1).padStart(2, '0');
-    const dd = String(now.getDate()).padStart(2, '0');
-    const hh = String(now.getHours()).padStart(2, '0');
-    const min = String(now.getMinutes()).padStart(2, '0');
-    return `${yyyy}-${mm}-${dd}T${hh}:${min}`;
-  }
-
-  function getNowYmClient() {
-    return getNowDateTimeClient().slice(0, 7);
-  }
-
-  // ① 新規相談 送信（未入力時は日時・年月を自動補完して初回クリックから即登録可能に）
+  // ① 新規相談 送信
   document.getElementById('submitNewBtn').addEventListener('click', async () => {
     showInlineError('newErrorBanner', '');
     let regDateTime = document.getElementById('newRegDateTime').value;
@@ -1237,6 +1349,7 @@
       showInlineError('newErrorBanner', '必須項目：「2. 基本属性」の「相談経路」と「年齢区分」を選択してください。');
       return;
     }
+
     const targetIssues = Array.from(document.querySelectorAll('.newTargetCheck:checked')).map(c => c.value);
     const situations = Array.from(document.querySelectorAll('.newSituationCheck:checked')).map(c => c.value);
 
@@ -1292,18 +1405,23 @@
   // ② 継続・保留・終結 送信
   document.getElementById('submitContBtn').addEventListener('click', async () => {
     showInlineError('contErrorBanner', '');
-    const regDateTime = document.getElementById('contRegDateTime').value;
-    const targetYm = normalizeYmClient(document.getElementById('contTargetYm').value);
+    let regDateTime = document.getElementById('contRegDateTime').value;
+    if (!regDateTime) {
+      regDateTime = getNowDateTimeClient();
+      document.getElementById('contRegDateTime').value = regDateTime;
+    }
+    let targetYm = normalizeYmClient(document.getElementById('contTargetYm').value);
+    if (!targetYm) {
+      targetYm = regDateTime.slice(0, 7) || getNowYmClient();
+      document.getElementById('contTargetYm').value = targetYm;
+    }
+
     const caseNo = document.getElementById('selectedCaseNo').value;
     const category = document.querySelector('input[name="contCategory"]:checked').value;
     const includeClosed = document.getElementById('includeClosedCheck').checked;
 
     if (!caseNo) {
       showInlineError('contErrorBanner', '一覧から対象のケースを選択してください。');
-      return;
-    }
-    if (!regDateTime || !targetYm) {
-      showInlineError('contErrorBanner', '更新日時・集計対象年月を入力してください。');
       return;
     }
 
@@ -1419,11 +1537,11 @@
 
   document.getElementById('runReportBtn').addEventListener('click', async () => {
     const targetYm = getSelectedReportYm();
-    setLoading(true, `${targetYm} の集計表を生成中...`);
+    setLoading(true, `${targetYm} の集計表・クロス集計を生成中...`);
     try {
       const res = await callGas({ action: 'runReport', targetYm });
       if (res.status === 'ok') {
-        alert(`${targetYm} 分の集計表（緑区・中央区・南区・全体）を更新しました。`);
+        alert(`${targetYm} 分の集計表（緑区・中央区・南区・全体）・クロス集計・経年統計サマリーを更新しました。`);
       } else {
         alert('エラー: ' + res.message);
       }
@@ -1456,6 +1574,40 @@
       }
     } catch (e) {
       alert('ダウンロードエラー: ' + e);
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // 年度切り替え実行
+  document.getElementById('executeRolloverBtn').addEventListener('click', async () => {
+    const closeFy = Number(document.getElementById('rolloverTargetFySelect').value);
+    const lockCloseFy = document.getElementById('rolloverLockCheck').checked;
+    const archiveClosedCases = document.getElementById('rolloverArchiveCheck').checked;
+    const reiwa = closeFy - 2018;
+
+    const msg = `令和${reiwa}年度（${closeFy}年度）の年度切り替えを実行しますか？\n`
+      + `・次年度（令和${reiwa + 1}年度）ログシートを自動準備\n`
+      + (lockCloseFy ? `・令和${reiwa}年度を「締め済み（ロック）」に変更\n` : '')
+      + (archiveClosedCases ? `・終結済みケースをアーカイブシートへ退避（稼働中は引き継ぎ）` : '');
+
+    if (!confirm(msg)) return;
+
+    setLoading(true, '年度切り替え・アーカイブ処理を実行中...');
+    try {
+      const res = await callGas({
+        action: 'rolloverFiscalYear',
+        closeFy,
+        lockCloseFy,
+        archiveClosedCases
+      });
+      if (res.status === 'ok') {
+        appState.fiscalYears = res.fiscalYears || [];
+        renderFiscalStatusTable();
+        alert(`年度切り替えが完了しました。\n・新設準備年度：令和${res.result.nextFy - 2018}年度\n・アーカイブ退避件数：${res.result.archivedCount}件`);
+      } else {
+        alert('エラー: ' + res.message);
+      }
     } finally {
       setLoading(false);
     }
