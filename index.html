@@ -212,15 +212,15 @@
       color: var(--sys-green-dark);
     }
 
-    /* iPad Split-View Layout for Continuous Cases Tab */
-    @media (min-width: 820px) {
-      .ipad-split-layout {
+    /* iPad Split-View Layout（未選択時は全幅、ケース選択時のみ左右2ペイン表示） */
+    @media (min-width: 900px) {
+      .ipad-split-layout.has-selection {
         display: grid;
-        grid-template-columns: minmax(340px, 410px) 1fr;
+        grid-template-columns: minmax(430px, 47%) 1fr;
         gap: 20px;
         align-items: start;
       }
-      .ipad-master-pane {
+      .ipad-split-layout.has-selection .ipad-master-pane {
         position: sticky;
         top: 72px;
         max-height: calc(100vh - 92px);
@@ -228,7 +228,7 @@
         flex-direction: column;
         margin-bottom: 0;
       }
-      .ipad-master-pane .case-list {
+      .ipad-split-layout.has-selection .ipad-master-pane .case-list {
         max-height: calc(100vh - 340px);
         flex: 1;
       }
@@ -433,7 +433,7 @@
     .case-list {
       display: grid;
       gap: 10px;
-      max-height: 380px;
+      max-height: 440px;
       overflow-y: auto;
       margin-top: 12px;
       padding: 2px;
@@ -885,9 +885,9 @@
     <button type="button" id="submitNewBtn" class="btn btn-primary" style="min-height:54px; font-size:1.08rem;">新規相談を登録する</button>
   </div>
 
-  <!-- タブ2：継続・保留・終結 入力（iPadでは左右2ペイン表示） -->
+  <!-- タブ2：継続・保留・終結 入力（iPadではケース選択時に左右2ペイン表示） -->
   <div id="contTab" class="hidden">
-    <div class="ipad-split-layout">
+    <div id="contSplitLayout" class="ipad-split-layout">
       <!-- 左ペイン：ケース一覧 -->
       <div class="card ipad-master-pane">
         <h2>1. 継続ケース一覧（入力した順）</h2>
@@ -1664,9 +1664,10 @@
     document.getElementById('contTargetOtherBox').classList.toggle('show', (c.targetIssues || []).includes('16.その他'));
     document.getElementById('contSituationOtherBox').classList.toggle('show', (c.situations || []).includes('39.その他'));
 
+    document.getElementById('contSplitLayout').classList.add('has-selection');
     const detailArea = document.getElementById('contDetailArea');
     detailArea.classList.remove('hidden');
-    if (window.innerWidth < 820) {
+    if (window.innerWidth < 900) {
       detailArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
@@ -1691,6 +1692,7 @@
   function resetContForm() {
     showInlineError('contErrorBanner', '');
     document.getElementById('selectedCaseNo').value = '';
+    document.getElementById('contSplitLayout').classList.remove('has-selection');
     document.getElementById('contDetailArea').classList.add('hidden');
     document.querySelector('input[name="contCategory"][value="継続"]').checked = true;
     document.getElementById('holdSection').classList.add('hidden');
