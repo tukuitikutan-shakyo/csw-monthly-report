@@ -30,7 +30,7 @@
     header {
       background: var(--primary);
       color: #fff;
-      padding: 14px 20px;
+      padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -38,9 +38,20 @@
       top: 0;
       z-index: 100;
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    header h1 { margin: 0; font-size: 1.1rem; }
-    .container { max-width: 960px; margin: 20px auto; padding: 0 14px 60px; }
+    header h1 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .header-district-pill {
+      background: #fff;
+      color: var(--primary-dark);
+      padding: 3px 10px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .container { max-width: 980px; margin: 20px auto; padding: 0 14px 60px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -60,20 +71,57 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    /* 地区選択ポータル */
+    .ward-group { margin-bottom: 18px; }
+    .ward-title {
+      font-weight: bold;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #d8e6f3;
+    }
+    .district-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .district-page-btn {
+      padding: 14px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.98rem;
+      font-weight: bold;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .district-page-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    /* タブ */
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn {
       flex: 1;
-      min-width: 120px;
-      padding: 12px;
+      min-width: 140px;
+      padding: 12px 10px;
       border: 1px solid var(--border);
       background: #fff;
       border-radius: 8px;
       font-weight: bold;
+      font-size: 0.95rem;
       cursor: pointer;
       color: var(--text);
       transition: 0.15s;
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-btn.tab-cont.active { background: var(--accent); border-color: var(--accent); }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .form-group { margin-bottom: 14px; }
     label.field-label { display: block; font-weight: bold; font-size: 0.9rem; margin-bottom: 5px; }
@@ -99,18 +147,8 @@
       padding: 12px 14px;
       margin-bottom: 14px;
     }
-    .support-count-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .support-count-row input {
-      width: 120px;
-      font-size: 1.2rem;
-      font-weight: bold;
-      text-align: center;
-    }
+    .support-count-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .support-count-row input { width: 110px; font-size: 1.2rem; font-weight: bold; text-align: center; }
     .check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
     .check-item {
       display: flex;
@@ -146,9 +184,10 @@
     .btn-accent { background: var(--accent); color: #fff; width: 100%; }
     .btn-accent:hover { background: var(--accent-dark); }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 4px 10px; font-size: 0.8rem; border-radius: 6px; }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 6px; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .case-list { display: grid; gap: 8px; max-height: 280px; overflow-y: auto; margin-top: 10px; }
+    /* 継続ケース一覧（入力順） */
+    .case-list { display: grid; gap: 8px; max-height: 360px; overflow-y: auto; margin-top: 10px; padding-right: 2px; }
     .case-card {
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -161,23 +200,32 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .case-banner-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-left: auto;
+    .case-card:hover { border-color: var(--accent); background: #f2fbf6; }
+    .case-card.selected { border: 2px solid var(--accent); background: #e6f6ed; }
+    .case-card.closed-item { background: #f6f8fa; opacity: 0.9; }
+    .case-order-no {
+      display: inline-block;
+      min-width: 26px;
+      text-align: center;
+      background: #24292f;
+      color: #fff;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      padding: 1px 5px;
+      margin-right: 4px;
     }
+    .case-banner-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
     .banner-count-wrap {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       background: #fff;
-      border: 1px solid var(--primary);
+      border: 1px solid var(--accent);
       border-radius: 6px;
       padding: 4px 8px;
       font-size: 0.85rem;
       font-weight: bold;
-      color: var(--primary-dark);
+      color: var(--accent-dark);
     }
     .banner-count-wrap input {
       width: 56px;
@@ -188,9 +236,6 @@
       border: 1px solid var(--border);
       border-radius: 4px;
     }
-    .case-card:hover { border-color: var(--primary); background: #f0f7fc; }
-    .case-card.selected { border: 2px solid var(--primary); background: #e6f2fb; }
-    .case-card.closed-item { background: #f6f8fa; opacity: 0.9; }
     .badge { display: inline-block; padding: 2px 8px; font-size: 0.78rem; border-radius: 12px; background: #eaeef2; color: var(--text); font-weight: bold; }
     .badge-warn { background: #fff3cd; color: #856404; }
     .badge-closed { background: #ffebe9; color: #cf222e; }
@@ -252,13 +297,44 @@
       margin-top: 8px;
       cursor: pointer;
     }
+    .status-radio-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .status-radio-pill {
+      flex: 1;
+      min-width: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #fff;
+    }
+    .status-radio-pill:has(input:checked) {
+      border-color: var(--accent);
+      background: #e6f6ed;
+      color: var(--accent-dark);
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>相模原市 CSW個別支援 月報システム</h1>
-  <button id="logoutBtn" class="btn btn-outline hidden" style="padding:6px 12px; font-size:0.85rem;">ログアウト</button>
+  <h1>
+    <span>相模原市 CSW個別支援 月報</span>
+    <span id="currentDistrictBadge" class="header-district-pill hidden"></span>
+  </h1>
+  <div class="header-actions">
+    <button id="switchDistrictBtn" class="btn btn-outline btn-sm hidden">地区一覧へ戻る</button>
+    <button id="logoutBtn" class="btn btn-outline btn-sm hidden">ログアウト</button>
+  </div>
 </header>
 
 <!-- パスコード認証モーダル -->
@@ -292,184 +368,251 @@
   <div id="loadingText">通信中...</div>
 </div>
 
-<!-- メイン画面 -->
+<!-- 画面A：各地区ページ選択ポータル -->
+<div id="districtPortal" class="container hidden">
+  <div class="card">
+    <h2>担当地区のページを選択してください（全22地区）</h2>
+    <p class="notice">地区を選択すると、その地区専用の月報入力ページが開きます。ブラウザでお気に入り（ブックマーク）登録すると、次回から直接その地区のページを開けます。</p>
+    <div id="portalGridContainer"></div>
+  </div>
+</div>
+
+<!-- 画面B：地区専用メイン入力画面 -->
 <div id="mainApp" class="container hidden">
   <div class="tabs">
-    <button class="tab-btn active" data-tab="caseFormTab">① 個別支援 入力・更新</button>
-    <button class="tab-btn" data-tab="meetingTab">② 会議数 入力</button>
-    <button class="tab-btn" data-tab="reportTab">③ 月報・集計表出力</button>
+    <button class="tab-btn active" data-tab="newTab">① 新規相談 入力</button>
+    <button class="tab-btn tab-cont" data-tab="contTab">② 継続・保留・終結 入力</button>
+    <button class="tab-btn" data-tab="meetingTab">③ 会議数 入力</button>
+    <button class="tab-btn" data-tab="reportTab">④ 月報・集計表出力</button>
   </div>
 
-  <!-- タブ1：個別支援入力 -->
-  <div id="caseFormTab">
+  <!-- タブ1：新規相談 入力 -->
+  <div id="newTab">
     <div class="card">
-      <h2>1. 登録日時・区分・対象地区・当月支援回数</h2>
+      <h2>1. 新規相談 登録日時・当月支援回数</h2>
       <div class="grid-2">
         <div class="form-group">
           <label class="field-label">登録日時（日付・時間）<span class="req">*</span></label>
-          <input type="datetime-local" id="regDateTime">
-          <div style="font-size:0.78rem; color:var(--muted); margin-top:3px;">※新規時はこの日時がケース番号になります</div>
+          <input type="datetime-local" id="newRegDateTime">
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:3px;">※この日時からケース番号が自動発行されます</div>
         </div>
         <div class="form-group">
           <label class="field-label">集計対象年月<span class="req">*</span></label>
-          <input type="month" id="targetYm">
+          <input type="month" id="newTargetYm">
           <div style="font-size:0.78rem; color:var(--muted); margin-top:3px;">※登録日時に自動連動</div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="form-group">
-          <label class="field-label">支援区分<span class="req">*</span></label>
-          <select id="categorySelect">
-            <option value="新規">新規相談</option>
-            <option value="継続">継続相談（既存ケース呼び出し）</option>
-            <option value="保留・見守り">保留・見守り（既存ケース呼び出し）</option>
-            <option value="終結">終結（既存ケース呼び出し）</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="field-label">行政区<span class="req">*</span></label>
-          <select id="wardSelect">
-            <option value="">-- 区を選択 --</option>
-            <option value="緑区">緑区（6地区）</option>
-            <option value="中央区">中央区（9地区）</option>
-            <option value="南区">南区（7地区）</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="field-label">担当地区<span class="req">*</span></label>
-        <select id="districtSelect" disabled>
-          <option value="">-- 先に区を選択 --</option>
-        </select>
-      </div>
-
-      <!-- 当月の支援回数入力（新規相談時のみ表示。継続・保留・終結は各ケースバナー内で入力） -->
-      <div id="newSupportCountBox" class="support-count-box">
+      <div class="support-count-box">
         <label class="field-label" style="color:var(--primary-dark);">当月の支援回数（新規）<span class="req">*</span></label>
         <div class="support-count-row">
-          <input type="number" id="supportCountInput" min="1" max="99" value="1">
+          <input type="number" id="newSupportCount" min="1" max="99" value="1">
           <span style="font-weight:bold;">回</span>
           <span style="font-size:0.83rem; color:var(--muted);">
             ※「相談者数」は1人として計上され、「対象者課題・課題状況」に入力回数分が反映されます
           </span>
         </div>
       </div>
-      
-      <!-- 継続・保留・終結時のケース呼び出しエリア -->
-      <div id="existingCaseArea" class="hidden" style="border-top:1px solid var(--border); padding-top:14px; margin-top:8px;">
-        <label class="field-label">既存ケースの呼び出し<span class="req">*</span></label>
-        <div class="notice">終結済みのケースは通常非表示です。過去に終結したケースを復活させる場合は下のチェックを入れてください。</div>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="caseFilterInput" placeholder="ケース番号やメモで絞り込み...">
-          <button type="button" id="reloadCasesBtn" class="btn btn-outline" style="white-space:nowrap;">再読込</button>
-        </div>
-        <label class="revive-toggle">
-          <input type="checkbox" id="includeClosedCheck">
-          <span>終結済みケースも表示する（復活・再相談）</span>
-        </label>
-        <div id="caseListContainer" class="case-list"></div>
-        <input type="hidden" id="selectedCaseNo">
-      </div>
     </div>
 
-    <!-- 保留・見守り 入力項目 -->
-    <div id="holdSection" class="card hidden" style="border-color:#d4a72c;">
-      <h2 style="border-left-color:#d4a72c;">保留・見守り の理由（必須）</h2>
-      <div class="form-group">
-        <label class="field-label">該当理由（1つ選択）<span class="req">*</span></label>
-        <select id="holdReasonSelect"></select>
-        <div id="holdOtherBox" class="other-box">
-          <label class="field-label">その他内訳<span class="req">*</span></label>
-          <input type="text" id="holdOtherText" placeholder="具体的な内容を入力">
+    <div class="card">
+      <h2>2. 基本属性（相談経路・関係機関・年齢・識別メモ）</h2>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="field-label">相談経路<span class="req">*</span></label>
+          <select id="newRouteSelect"></select>
+          <div id="newRouteOtherBox" class="other-box">
+            <input type="text" id="newRouteOtherText" placeholder="相談経路のその他内訳を入力">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="field-label">関係機関（連携先があれば選択）</label>
+          <select id="newAgencySelect"></select>
+          <div id="newAgencyOtherBox" class="other-box">
+            <input type="text" id="newAgencyOtherText" placeholder="関係機関のその他内訳を入力">
+          </div>
         </div>
       </div>
-    </div>
-
-    <!-- 終結 入力項目 -->
-    <div id="closeSection" class="card hidden" style="border-color:var(--danger);">
-      <h2 style="border-left-color:var(--danger);">終結 の理由・繋ぎ先（必須）</h2>
-      <div class="notice" style="background:#ffebe9; color:#82071e;">
-        ※「終結」として登録すると、このケースは通常の一覧から非表示になります（後から「終結済みケースも表示」で復活可能）。
-      </div>
-      <div class="form-group">
-        <label class="field-label">終結理由<span class="req">*</span></label>
-        <select id="closeReasonSelect"></select>
-        <div id="closeOtherBox" class="other-box">
-          <label class="field-label">その他内訳<span class="req">*</span></label>
-          <input type="text" id="closeOtherText" placeholder="具体的な内容を入力">
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="field-label">年齢区分<span class="req">*</span></label>
+          <select id="newAgeSelect"></select>
         </div>
-      </div>
-      <div id="closeDestGroup" class="form-group hidden">
-        <label class="field-label">繋ぎ先（終結理由2・3の場合必須）<span class="req">*</span></label>
-        <select id="closeDestSelect"></select>
-        <div id="closeDestOtherBox" class="other-box">
-          <label class="field-label">繋ぎ先 その他内訳<span class="req">*</span></label>
-          <input type="text" id="closeDestOtherText" placeholder="具体的な機関名等を入力">
+        <div class="form-group">
+          <label class="field-label">職員用 識別メモ（個人情報NG）</label>
+          <input type="text" id="newMemoInput" placeholder="例：〇〇団地・ペット相談（氏名は絶対に入れない）">
         </div>
       </div>
     </div>
 
-    <!-- 属性・分類入力エリア -->
-    <div id="classificationArea">
+    <div class="card">
+      <h2>3. 対象者分類（複数選択可）</h2>
+      <div id="newTargetIssuesGrid" class="check-grid"></div>
+      <div id="newTargetOtherBox" class="other-box">
+        <label class="field-label">対象者分類「16.その他」内訳<span class="req">*</span></label>
+        <input type="text" id="newTargetOtherText" placeholder="具体的な内訳を入力">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. 課題分類・支援内容（複数選択可）</h2>
+      <div id="newSituationsGrid" class="check-grid"></div>
+      <div id="newSituationOtherBox" class="other-box">
+        <label class="field-label">課題分類「39.その他」内訳<span class="req">*</span></label>
+        <input type="text" id="newSituationOtherText" placeholder="具体的な内訳を入力">
+      </div>
+    </div>
+
+    <button type="button" id="submitNewBtn" class="btn btn-primary" style="padding:16px; font-size:1.1rem;">新規相談を登録する</button>
+  </div>
+
+  <!-- タブ2：継続・保留・終結 入力 -->
+  <div id="contTab" class="hidden">
+    <div class="card" style="border-top: 4px solid var(--accent);">
+      <h2 style="border-left-color: var(--accent);">1. 継続ケース一覧（入力した順）</h2>
+      <div class="notice">
+        この地区の登録済みケースが<strong>入力した順</strong>に表示されています。ケースを選択し、バナー内の<strong>「当月支援回数」</strong>を入力して更新してください。
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="field-label">更新日時<span class="req">*</span></label>
+          <input type="datetime-local" id="contRegDateTime">
+        </div>
+        <div class="form-group">
+          <label class="field-label">集計対象年月<span class="req">*</span></label>
+          <input type="month" id="contTargetYm">
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="caseFilterInput" placeholder="ケース番号やメモで絞り込み...">
+        <button type="button" id="reloadCasesBtn" class="btn btn-outline" style="white-space:nowrap;">最新読込</button>
+      </div>
+      <label class="revive-toggle">
+        <input type="checkbox" id="includeClosedCheck">
+        <span>終結済みケースも表示する（復活・再相談）</span>
+      </label>
+
+      <div id="caseListContainer" class="case-list"></div>
+      <input type="hidden" id="selectedCaseNo">
+    </div>
+
+    <!-- 選択したケースの操作フォーム -->
+    <div id="contDetailArea" class="hidden">
       <div class="card">
-        <h2>
-          <span>2. 基本属性（相談経路・関係機関・年齢・識別メモ）</span>
-          <span id="attrLockBadge" class="badge badge-lock hidden">継続ケースのため固定中</span>
-          <button type="button" id="unlockAttrBtn" class="btn btn-outline btn-sm hidden">ロック解除</button>
+        <h2 style="border-left-color: var(--accent);">2. 今月の処理区分を選択</h2>
+        <div class="status-radio-row">
+          <label class="status-radio-pill">
+            <input type="radio" name="contCategory" value="継続" checked>
+            <span>継続相談</span>
+          </label>
+          <label class="status-radio-pill">
+            <input type="radio" name="contCategory" value="保留・見守り">
+            <span>保留・見守り</span>
+          </label>
+          <label class="status-radio-pill">
+            <input type="radio" name="contCategory" value="終結">
+            <span>終結</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 保留・見守り 理由 -->
+      <div id="holdSection" class="card hidden" style="border-color:#d4a72c;">
+        <h2 style="border-left-color:#d4a72c;">保留・見守り の理由（必須）</h2>
+        <div class="form-group">
+          <label class="field-label">該当理由（1つ選択）<span class="req">*</span></label>
+          <select id="holdReasonSelect"></select>
+          <div id="holdOtherBox" class="other-box">
+            <label class="field-label">その他内訳<span class="req">*</span></label>
+            <input type="text" id="holdOtherText" placeholder="具体的な内容を入力">
+          </div>
+        </div>
+      </div>
+
+      <!-- 終結 理由 -->
+      <div id="closeSection" class="card hidden" style="border-color:var(--danger);">
+        <h2 style="border-left-color:var(--danger);">終結 の理由・繋ぎ先（必須）</h2>
+        <div class="notice" style="background:#ffebe9; color:#82071e;">
+          ※「終結」で更新すると、このケースは通常の一覧から非表示になります（後から「終結済みケースも表示」で復活可能）。
+        </div>
+        <div class="form-group">
+          <label class="field-label">終結理由<span class="req">*</span></label>
+          <select id="closeReasonSelect"></select>
+          <div id="closeOtherBox" class="other-box">
+            <label class="field-label">その他内訳<span class="req">*</span></label>
+            <input type="text" id="closeOtherText" placeholder="具体的な内容を入力">
+          </div>
+        </div>
+        <div id="closeDestGroup" class="form-group hidden">
+          <label class="field-label">繋ぎ先（終結理由2・3の場合必須）<span class="req">*</span></label>
+          <select id="closeDestSelect"></select>
+          <div id="closeDestOtherBox" class="other-box">
+            <label class="field-label">繋ぎ先 その他内訳<span class="req">*</span></label>
+            <input type="text" id="closeDestOtherText" placeholder="具体的な機関名等を入力">
+          </div>
+        </div>
+      </div>
+
+      <!-- 基本属性（固定中） -->
+      <div class="card">
+        <h2 style="border-left-color: var(--accent);">
+          <span>3. 基本属性（継続ケースのため固定）</span>
+          <span id="attrLockBadge" class="badge badge-lock">固定中</span>
+          <button type="button" id="unlockAttrBtn" class="btn btn-outline btn-sm">ロック解除</button>
         </h2>
         <div class="grid-2">
           <div class="form-group">
-            <label class="field-label">相談経路<span class="req">*</span></label>
-            <select id="routeSelect"></select>
-            <div id="routeOtherBox" class="other-box">
-              <input type="text" id="routeOtherText" placeholder="相談経路のその他内訳を入力">
+            <label class="field-label">相談経路</label>
+            <select id="contRouteSelect" disabled></select>
+            <div id="contRouteOtherBox" class="other-box">
+              <input type="text" id="contRouteOtherText" placeholder="相談経路のその他内訳を入力">
             </div>
           </div>
           <div class="form-group">
-            <label class="field-label">関係機関（連携先があれば選択）</label>
-            <select id="agencySelect"></select>
-            <div id="agencyOtherBox" class="other-box">
-              <input type="text" id="agencyOtherText" placeholder="関係機関のその他内訳を入力">
+            <label class="field-label">関係機関</label>
+            <select id="contAgencySelect" disabled></select>
+            <div id="contAgencyOtherBox" class="other-box">
+              <input type="text" id="contAgencyOtherText" placeholder="関係機関のその他内訳を入力">
             </div>
           </div>
         </div>
         <div class="grid-2">
           <div class="form-group">
-            <label class="field-label">年齢区分<span class="req">*</span></label>
-            <select id="ageSelect"></select>
+            <label class="field-label">年齢区分</label>
+            <select id="contAgeSelect" disabled></select>
           </div>
           <div class="form-group">
-            <label class="field-label">職員用 識別メモ（個人情報NG）</label>
-            <input type="text" id="memoInput" placeholder="例：〇〇団地・ペット相談（氏名は絶対に入れない）">
+            <label class="field-label">職員用 識別メモ</label>
+            <input type="text" id="contMemoInput" readonly>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <h2>3. 対象者分類（複数選択可）</h2>
-        <div id="targetIssuesGrid" class="check-grid"></div>
-        <div id="targetOtherBox" class="other-box">
+        <h2 style="border-left-color: var(--accent);">4. 対象者分類（変更があれば修正）</h2>
+        <div id="contTargetIssuesGrid" class="check-grid"></div>
+        <div id="contTargetOtherBox" class="other-box">
           <label class="field-label">対象者分類「16.その他」内訳<span class="req">*</span></label>
-          <input type="text" id="targetOtherText" placeholder="具体的な内訳を入力">
+          <input type="text" id="contTargetOtherText" placeholder="具体的な内訳を入力">
         </div>
       </div>
 
       <div class="card">
-        <h2>4. 課題分類・支援内容（複数選択可）</h2>
-        <div id="situationsGrid" class="check-grid"></div>
-        <div id="situationOtherBox" class="other-box">
+        <h2 style="border-left-color: var(--accent);">5. 課題分類・支援内容（変更があれば修正）</h2>
+        <div id="contSituationsGrid" class="check-grid"></div>
+        <div id="contSituationOtherBox" class="other-box">
           <label class="field-label">課題分類「39.その他」内訳<span class="req">*</span></label>
-          <input type="text" id="situationOtherText" placeholder="具体的な内訳を入力">
+          <input type="text" id="contSituationOtherText" placeholder="具体的な内訳を入力">
         </div>
       </div>
-    </div>
 
-    <button type="button" id="submitCaseBtn" class="btn btn-primary" style="padding:16px; font-size:1.1rem;">この内容で月報に登録・更新する</button>
+      <button type="button" id="submitContBtn" class="btn btn-accent" style="padding:16px; font-size:1.1rem;">この内容で継続・更新する</button>
+    </div>
   </div>
 
-  <!-- タブ2：会議数入力 -->
+  <!-- タブ3：会議数入力 -->
   <div id="meetingTab" class="hidden">
     <div class="card">
       <h2>会議開催数の登録（チーム検討会・GSV）</h2>
@@ -501,7 +644,7 @@
     </div>
   </div>
 
-  <!-- タブ3：年度・月指定の月報出力 -->
+  <!-- タブ4：年度・月指定の月報出力 -->
   <div id="reportTab" class="hidden">
     <div class="card">
       <h2>年度・月を指定して月報を出力</h2>
@@ -557,6 +700,8 @@
     passcode: sessionStorage.getItem('csw_passcode') || '',
     districts: [],
     items: null,
+    currentWard: '',
+    currentDistrict: '',
     loadedCases: []
   };
 
@@ -567,10 +712,14 @@
     const dd = String(now.getDate()).padStart(2, '0');
     const hh = String(now.getHours()).padStart(2, '0');
     const min = String(now.getMinutes()).padStart(2, '0');
+    const dtVal = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+    const ymVal = `${yyyy}-${mm}`;
 
-    document.getElementById('regDateTime').value = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
-    document.getElementById('targetYm').value = `${yyyy}-${mm}`;
-    document.getElementById('meetingYm').value = `${yyyy}-${mm}`;
+    document.getElementById('newRegDateTime').value = dtVal;
+    document.getElementById('newTargetYm').value = ymVal;
+    document.getElementById('contRegDateTime').value = dtVal;
+    document.getElementById('contTargetYm').value = ymVal;
+    document.getElementById('meetingYm').value = ymVal;
   }
 
   function initFiscalYearOptions() {
@@ -602,9 +751,14 @@
   setDefaultDateTimes();
   initFiscalYearOptions();
 
-  document.getElementById('regDateTime').addEventListener('change', (e) => {
+  document.getElementById('newRegDateTime').addEventListener('change', (e) => {
     if (e.target.value && e.target.value.length >= 7) {
-      document.getElementById('targetYm').value = e.target.value.slice(0, 7);
+      document.getElementById('newTargetYm').value = e.target.value.slice(0, 7);
+    }
+  });
+  document.getElementById('contRegDateTime').addEventListener('change', (e) => {
+    if (e.target.value && e.target.value.length >= 7) {
+      document.getElementById('contTargetYm').value = e.target.value.slice(0, 7);
     }
   });
 
@@ -633,9 +787,18 @@
         appState.districts = res.districts;
         appState.items = res.items;
         initFormOptions();
+        renderDistrictPortal();
         document.getElementById('authModal').classList.add('hidden');
-        document.getElementById('mainApp').classList.remove('hidden');
         document.getElementById('logoutBtn').classList.remove('hidden');
+
+        // URLハッシュに地区名があれば直接その地区ページを開く（例: #津久井地区）
+        const hashDist = decodeURIComponent(location.hash.replace(/^#/, ''));
+        const matched = appState.districts.find(d => d.name === hashDist);
+        if (matched) {
+          openDistrictPage(matched.ward, matched.name);
+        } else {
+          showDistrictPortal();
+        }
       } else {
         sessionStorage.removeItem('csw_passcode');
         const errEl = document.getElementById('authError');
@@ -660,23 +823,105 @@
   });
   document.getElementById('logoutBtn').addEventListener('click', () => {
     sessionStorage.removeItem('csw_passcode');
+    location.hash = '';
     location.reload();
   });
 
+  // 全22地区ページ選択ポータルを描画
+  function renderDistrictPortal() {
+    const container = document.getElementById('portalGridContainer');
+    const wards = ['緑区', '中央区', '南区'];
+    container.innerHTML = wards.map(w => {
+      const list = appState.districts.filter(d => d.ward === w);
+      return `
+        <div class="ward-group">
+          <div class="ward-title">${w}（${list.length}地区）</div>
+          <div class="district-btn-grid">
+            ${list.map(d => `
+              <button type="button" class="district-page-btn" data-ward="${d.ward}" data-district="${d.name}">
+                ${d.name}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    container.querySelectorAll('.district-page-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openDistrictPage(btn.dataset.ward, btn.dataset.district);
+      });
+    });
+  }
+
+  function showDistrictPortal() {
+    appState.currentWard = '';
+    appState.currentDistrict = '';
+    history.replaceState(null, '', location.pathname);
+    document.getElementById('districtPortal').classList.remove('hidden');
+    document.getElementById('mainApp').classList.add('hidden');
+    document.getElementById('currentDistrictBadge').classList.add('hidden');
+    document.getElementById('switchDistrictBtn').classList.add('hidden');
+  }
+
+  // 指定地区の専用ページを開く
+  function openDistrictPage(ward, district) {
+    appState.currentWard = ward;
+    appState.currentDistrict = district;
+    location.hash = encodeURIComponent(district);
+
+    const badge = document.getElementById('currentDistrictBadge');
+    badge.textContent = `${ward} / ${district}`;
+    badge.classList.remove('hidden');
+
+    document.getElementById('switchDistrictBtn').classList.remove('hidden');
+    document.getElementById('districtPortal').classList.add('hidden');
+    document.getElementById('mainApp').classList.remove('hidden');
+
+    // 会議数タブ・出力シートの初期選択もこの区に合わせる
+    document.getElementById('meetingWard').value = ward;
+    document.getElementById('exportSheetSelect').value = `集計_${ward}`;
+
+    resetNewForm();
+    resetContForm();
+    // 継続ケースを裏側でも事前読込（入力順）
+    loadDistrictCases();
+  }
+
+  document.getElementById('switchDistrictBtn').addEventListener('click', showDistrictPortal);
+
   function initFormOptions() {
     const { targetIssues, situations, routes, ages, holdReasons, closeReasons, closeDestinations } = appState.items;
-    fillSelect('routeSelect', routes, '-- 選択してください --');
-    fillSelect('agencySelect', routes, '-- なし / 選択 --');
-    fillSelect('ageSelect', ages, '-- 年齢を選択 --');
+
+    // 新規用セレクト
+    fillSelect('newRouteSelect', routes, '-- 選択してください --');
+    fillSelect('newAgencySelect', routes, '-- なし / 選択 --');
+    fillSelect('newAgeSelect', ages, '-- 年齢を選択 --');
+
+    // 継続用セレクト
+    fillSelect('contRouteSelect', routes, '-- 選択してください --');
+    fillSelect('contAgencySelect', routes, '-- なし / 選択 --');
+    fillSelect('contAgeSelect', ages, '-- 年齢を選択 --');
+
+    // 保留・終結
     fillSelect('holdReasonSelect', holdReasons, '-- 保留・見守り理由を選択 --');
     fillSelect('closeReasonSelect', closeReasons, '-- 終結理由を選択 --');
     fillSelect('closeDestSelect', closeDestinations, '-- 繋ぎ先を選択 --');
 
-    buildCheckGrid('targetIssuesGrid', targetIssues, 'targetCheck', (val, checked) => {
-      if (val === '16.その他') document.getElementById('targetOtherBox').classList.toggle('show', checked);
+    // 新規用チェックグリッド
+    buildCheckGrid('newTargetIssuesGrid', targetIssues, 'newTargetCheck', (val, checked) => {
+      if (val === '16.その他') document.getElementById('newTargetOtherBox').classList.toggle('show', checked);
     });
-    buildCheckGrid('situationsGrid', situations, 'situationCheck', (val, checked) => {
-      if (val === '39.その他') document.getElementById('situationOtherBox').classList.toggle('show', checked);
+    buildCheckGrid('newSituationsGrid', situations, 'newSituationCheck', (val, checked) => {
+      if (val === '39.その他') document.getElementById('newSituationOtherBox').classList.toggle('show', checked);
+    });
+
+    // 継続用チェックグリッド
+    buildCheckGrid('contTargetIssuesGrid', targetIssues, 'contTargetCheck', (val, checked) => {
+      if (val === '16.その他') document.getElementById('contTargetOtherBox').classList.toggle('show', checked);
+    });
+    buildCheckGrid('contSituationsGrid', situations, 'contSituationCheck', (val, checked) => {
+      if (val === '39.その他') document.getElementById('contSituationOtherBox').classList.toggle('show', checked);
     });
   }
 
@@ -699,67 +944,35 @@
     });
   }
 
-  // 基本属性のロック／ロック解除制御
-  function setAttributesLocked(locked) {
-    document.getElementById('routeSelect').disabled = locked;
-    document.getElementById('agencySelect').disabled = locked;
-    document.getElementById('ageSelect').disabled = locked;
-    document.getElementById('memoInput').readOnly = locked;
-    document.getElementById('attrLockBadge').classList.toggle('hidden', !locked);
-    document.getElementById('unlockAttrBtn').classList.toggle('hidden', !locked);
-  }
-
-  document.getElementById('unlockAttrBtn').addEventListener('click', () => {
-    setAttributesLocked(false);
-  });
-
+  // タブ切替（4タブ）
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      ['caseFormTab', 'meetingTab', 'reportTab'].forEach(t => {
-        document.getElementById(t).classList.toggle('hidden', t !== btn.dataset.tab);
+      const targetTab = btn.dataset.tab;
+      ['newTab', 'contTab', 'meetingTab', 'reportTab'].forEach(t => {
+        document.getElementById(t).classList.toggle('hidden', t !== targetTab);
       });
+      if (targetTab === 'contTab') {
+        loadDistrictCases();
+      }
     });
   });
 
-  document.getElementById('wardSelect').addEventListener('change', async (e) => {
-    const ward = e.target.value;
-    const distSel = document.getElementById('districtSelect');
-    if (!ward) {
-      distSel.innerHTML = '<option value="">-- 先に区を選択 --</option>';
-      distSel.disabled = true;
-      return;
-    }
-    const filtered = appState.districts.filter(d => d.ward === ward);
-    distSel.innerHTML = '<option value="">-- 地区を選択 --</option>' +
-      filtered.map(d => `<option value="${d.name}">${d.name}</option>`).join('');
-    distSel.disabled = false;
-    maybeLoadCases();
+  // その他入力欄連動（新規）
+  document.getElementById('newRouteSelect').addEventListener('change', e => {
+    document.getElementById('newRouteOtherBox').classList.toggle('show', e.target.value === '16.その他');
+  });
+  document.getElementById('newAgencySelect').addEventListener('change', e => {
+    document.getElementById('newAgencyOtherBox').classList.toggle('show', e.target.value === '16.その他');
   });
 
-  document.getElementById('districtSelect').addEventListener('change', maybeLoadCases);
-  document.getElementById('includeClosedCheck').addEventListener('change', maybeLoadCases);
-
-  document.getElementById('categorySelect').addEventListener('change', (e) => {
-    const cat = e.target.value;
-    const isExisting = cat !== '新規';
-    document.getElementById('newSupportCountBox').classList.toggle('hidden', isExisting);
-    document.getElementById('existingCaseArea').classList.toggle('hidden', !isExisting);
-    document.getElementById('holdSection').classList.toggle('hidden', cat !== '保留・見守り');
-    document.getElementById('closeSection').classList.toggle('hidden', cat !== '終結');
-    if (isExisting) {
-      maybeLoadCases();
-    } else {
-      resetCaseFormFields();
-    }
+  // その他入力欄連動（継続・保留・終結）
+  document.getElementById('contRouteSelect').addEventListener('change', e => {
+    document.getElementById('contRouteOtherBox').classList.toggle('show', e.target.value === '16.その他');
   });
-  
-  document.getElementById('routeSelect').addEventListener('change', e => {
-    document.getElementById('routeOtherBox').classList.toggle('show', e.target.value === '16.その他');
-  });
-  document.getElementById('agencySelect').addEventListener('change', e => {
-    document.getElementById('agencyOtherBox').classList.toggle('show', e.target.value === '16.その他');
+  document.getElementById('contAgencySelect').addEventListener('change', e => {
+    document.getElementById('contAgencyOtherBox').classList.toggle('show', e.target.value === '16.その他');
   });
   document.getElementById('holdReasonSelect').addEventListener('change', e => {
     document.getElementById('holdOtherBox').classList.toggle('show', e.target.value === '8.その他');
@@ -774,17 +987,41 @@
     document.getElementById('closeDestOtherBox').classList.toggle('show', e.target.value === '7.その他');
   });
 
-  async function maybeLoadCases() {
-    const cat = document.getElementById('categorySelect').value;
-    if (cat === '新規') return;
-    const ward = document.getElementById('wardSelect').value;
-    const district = document.getElementById('districtSelect').value;
-    const includeClosed = document.getElementById('includeClosedCheck').checked;
-    if (!ward) return;
+  // 継続タブ内の処理区分ラジオボタン切替
+  document.querySelectorAll('input[name="contCategory"]').forEach(radio => {
+    radio.addEventListener('change', (e) => {
+      const cat = e.target.value;
+      document.getElementById('holdSection').classList.toggle('hidden', cat !== '保留・見守り');
+      document.getElementById('closeSection').classList.toggle('hidden', cat !== '終結');
+    });
+  });
 
-    setLoading(true, '既存ケースを検索中...');
+  // 基本属性ロック制御
+  function setAttributesLocked(locked) {
+    document.getElementById('contRouteSelect').disabled = locked;
+    document.getElementById('contAgencySelect').disabled = locked;
+    document.getElementById('contAgeSelect').disabled = locked;
+    document.getElementById('contMemoInput').readOnly = locked;
+    document.getElementById('attrLockBadge').textContent = locked ? '固定中' : '編集可';
+    document.getElementById('unlockAttrBtn').classList.toggle('hidden', !locked);
+  }
+
+  document.getElementById('unlockAttrBtn').addEventListener('click', () => {
+    setAttributesLocked(false);
+  });
+
+  // 該当地区の継続ケース読込（入力した順）
+  async function loadDistrictCases() {
+    if (!appState.currentWard || !appState.currentDistrict) return;
+    const includeClosed = document.getElementById('includeClosedCheck').checked;
+    setLoading(true, `${appState.currentDistrict} のケースを読込中...`);
     try {
-      const res = await callGas({ action: 'getCases', ward, district, includeClosed });
+      const res = await callGas({
+        action: 'getCases',
+        ward: appState.currentWard,
+        district: appState.currentDistrict,
+        includeClosed
+      });
       if (res.status === 'ok') {
         appState.loadedCases = res.cases;
         renderCaseList();
@@ -794,27 +1031,31 @@
     }
   }
 
-  document.getElementById('reloadCasesBtn').addEventListener('click', maybeLoadCases);
+  document.getElementById('reloadCasesBtn').addEventListener('click', loadDistrictCases);
+  document.getElementById('includeClosedCheck').addEventListener('change', loadDistrictCases);
   document.getElementById('caseFilterInput').addEventListener('input', renderCaseList);
 
   function renderCaseList() {
     const container = document.getElementById('caseListContainer');
     const kw = document.getElementById('caseFilterInput').value.trim().toLowerCase();
+    const currentSelected = document.getElementById('selectedCaseNo').value;
     const list = appState.loadedCases.filter(c =>
       !kw || c.caseNo.toLowerCase().includes(kw) || (c.memo && c.memo.toLowerCase().includes(kw))
     );
 
     if (list.length === 0) {
-      container.innerHTML = '<div style="color:var(--muted); font-size:0.9rem; padding:8px;">該当するケースがありません。</div>';
+      container.innerHTML = `<div style="color:var(--muted); font-size:0.9rem; padding:10px;">${appState.currentDistrict} に該当するケースがありません。</div>`;
       return;
     }
 
-    container.innerHTML = list.map(c => {
+    container.innerHTML = list.map((c, idx) => {
       const isClosed = c.status === '終結';
+      const isSelected = c.caseNo === currentSelected;
       const badgeClass = isClosed ? 'badge-closed' : (c.status === '保留・見守り' ? 'badge-warn' : '');
       return `
-        <div class="case-card ${isClosed ? 'closed-item' : ''}" data-caseno="${c.caseNo}">
+        <div class="case-card ${isClosed ? 'closed-item' : ''} ${isSelected ? 'selected' : ''}" data-caseno="${c.caseNo}">
           <div>
+            <span class="case-order-no">${idx + 1}</span>
             <strong>${c.caseNo}</strong>
             <span class="badge ${badgeClass}">${c.status}</span>
             <span class="badge">${c.age || '年齢不明'}</span>
@@ -829,7 +1070,7 @@
               <input type="number" class="banner-support-input" min="1" max="99" value="1">
               <span>回</span>
             </label>
-            <span style="color:var(--primary); font-weight:bold; font-size:0.85rem;">${isClosed ? '復活選択 ＞' : '選択 ＞'}</span>
+            <span style="color:var(--accent-dark); font-weight:bold; font-size:0.85rem;">${isClosed ? '復活選択 ＞' : '選択 ＞'}</span>
           </div>
         </div>
       `;
@@ -839,7 +1080,7 @@
       container.querySelectorAll('.case-card').forEach(el => el.classList.remove('selected'));
       card.classList.add('selected');
       const target = appState.loadedCases.find(x => x.caseNo === card.dataset.caseno);
-      if (target) applyCaseToForm(target);
+      if (target) applyCaseToContForm(target);
     };
 
     container.querySelectorAll('.case-card').forEach(card => {
@@ -852,103 +1093,169 @@
     });
   }
 
-  function applyCaseToForm(c) {
+  function applyCaseToContForm(c) {
     document.getElementById('selectedCaseNo').value = c.caseNo;
-    document.getElementById('districtSelect').value = c.district;
-    document.getElementById('routeSelect').value = c.route || '';
-    document.getElementById('agencySelect').value = c.agency || '';
-    document.getElementById('ageSelect').value = c.age || '';
-    document.getElementById('memoInput').value = c.memo || '';
+    document.getElementById('contRouteSelect').value = c.route || '';
+    document.getElementById('contAgencySelect').value = c.agency || '';
+    document.getElementById('contAgeSelect').value = c.age || '';
+    document.getElementById('contMemoInput').value = c.memo || '';
 
-    // 継続ケースは基本属性を固定
     setAttributesLocked(true);
 
-    document.querySelectorAll('.targetCheck').forEach(chk => {
+    document.querySelectorAll('.contTargetCheck').forEach(chk => {
       chk.checked = (c.targetIssues || []).includes(chk.value);
     });
-    document.querySelectorAll('.situationCheck').forEach(chk => {
+    document.querySelectorAll('.contSituationCheck').forEach(chk => {
       chk.checked = (c.situations || []).includes(chk.value);
     });
-    document.getElementById('targetOtherBox').classList.toggle('show', (c.targetIssues || []).includes('16.その他'));
-    document.getElementById('situationOtherBox').classList.toggle('show', (c.situations || []).includes('39.その他'));
+    document.getElementById('contTargetOtherBox').classList.toggle('show', (c.targetIssues || []).includes('16.その他'));
+    document.getElementById('contSituationOtherBox').classList.toggle('show', (c.situations || []).includes('39.その他'));
+
+    document.getElementById('contDetailArea').classList.remove('hidden');
   }
 
-  function resetCaseFormFields() {
-    document.getElementById('selectedCaseNo').value = '';
-    document.getElementById('supportCountInput').value = 1;
-    document.getElementById('routeSelect').value = '';
-    document.getElementById('agencySelect').value = '';
-    document.getElementById('ageSelect').value = '';
-    document.getElementById('memoInput').value = '';
-    setAttributesLocked(false);
-    document.querySelectorAll('.targetCheck, .situationCheck').forEach(chk => chk.checked = false);
-    document.querySelectorAll('.other-box').forEach(b => b.classList.remove('show'));
-    document.querySelectorAll('.other-box input').forEach(i => i.value = '');
+  function resetNewForm() {
+    document.getElementById('newSupportCount').value = 1;
+    document.getElementById('newRouteSelect').value = '';
+    document.getElementById('newAgencySelect').value = '';
+    document.getElementById('newAgeSelect').value = '';
+    document.getElementById('newMemoInput').value = '';
+    document.querySelectorAll('.newTargetCheck, .newSituationCheck').forEach(chk => chk.checked = false);
+    ['newRouteOtherBox', 'newAgencyOtherBox', 'newTargetOtherBox', 'newSituationOtherBox'].forEach(id => {
+      document.getElementById(id).classList.remove('show');
+    });
+    ['newRouteOtherText', 'newAgencyOtherText', 'newTargetOtherText', 'newSituationOtherText'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
     setDefaultDateTimes();
   }
 
-  document.getElementById('submitCaseBtn').addEventListener('click', async () => {
-    const regDateTime = document.getElementById('regDateTime').value;
-    const targetYm = document.getElementById('targetYm').value;
-    const category = document.getElementById('categorySelect').value;
-    const ward = document.getElementById('wardSelect').value;
-    const district = document.getElementById('districtSelect').value;
-    const caseNo = document.getElementById('selectedCaseNo').value;
-    let rawCount = document.getElementById('supportCountInput').value;
-    if (category !== '新規') {
-      const selectedCard = document.querySelector('#caseListContainer .case-card.selected');
-      const bannerInput = selectedCard ? selectedCard.querySelector('.banner-support-input') : null;
-      if (bannerInput) rawCount = bannerInput.value;
-    }
-    const supportCount = Math.max(1, Number(rawCount || 1));
-    const route = document.getElementById('routeSelect').value;
-    const age = document.getElementById('ageSelect').value;
+  function resetContForm() {
+    document.getElementById('selectedCaseNo').value = '';
+    document.getElementById('contDetailArea').classList.add('hidden');
+    document.querySelector('input[name="contCategory"][value="継続"]').checked = true;
+    document.getElementById('holdSection').classList.add('hidden');
+    document.getElementById('closeSection').classList.add('hidden');
+    document.getElementById('holdReasonSelect').value = '';
+    document.getElementById('closeReasonSelect').value = '';
+    document.getElementById('closeDestSelect').value = '';
+    ['holdOtherBox', 'closeOtherBox', 'closeDestOtherBox', 'contRouteOtherBox', 'contAgencyOtherBox', 'contTargetOtherBox', 'contSituationOtherBox'].forEach(id => {
+      document.getElementById(id).classList.remove('show');
+    });
+    setDefaultDateTimes();
+  }
 
-    if (!regDateTime || !targetYm || !ward || !district) {
-      alert('登録日時・対象年月・行政区・担当地区を入力してください。');
-      return;
-    }
-    if (category !== '新規' && !caseNo) {
-      alert('既存ケース一覧から対象のケース番号を選択してください。');
-      return;
-    }
-    if (!route || !age) {
-      alert('「相談経路」と「年齢区分」を選択してください。');
-      return;
-    }
-    if (category === '保留・見守り' && !document.getElementById('holdReasonSelect').value) {
-      alert('「保留・見守り」の該当理由を選択してください。');
-      return;
-    }
-    if (category === '終結') {
-      const cr = document.getElementById('closeReasonSelect').value;
-      if (!cr) {
-        alert('「終結理由」を選択してください。');
-        return;
-      }
-      if ((cr.startsWith('2.') || cr.startsWith('3.')) && !document.getElementById('closeDestSelect').value) {
-        alert('終結理由2・3の場合は「繋ぎ先」を選択してください。');
-        return;
-      }
-    }
+  // ① 新規相談 送信
+  document.getElementById('submitNewBtn').addEventListener('click', async () => {
+    const regDateTime = document.getElementById('newRegDateTime').value;
+    const targetYm = document.getElementById('newTargetYm').value;
+    const supportCount = Math.max(1, Number(document.getElementById('newSupportCount').value || 1));
+    const route = document.getElementById('newRouteSelect').value;
+    const age = document.getElementById('newAgeSelect').value;
 
-    const targetIssues = Array.from(document.querySelectorAll('.targetCheck:checked')).map(c => c.value);
-    const situations = Array.from(document.querySelectorAll('.situationCheck:checked')).map(c => c.value);
+    if (!regDateTime || !targetYm) return alert('登録日時・集計対象年月を入力してください。');
+    if (!route || !age) return alert('「相談経路」と「年齢区分」を選択してください。');
+
+    const targetIssues = Array.from(document.querySelectorAll('.newTargetCheck:checked')).map(c => c.value);
+    const situations = Array.from(document.querySelectorAll('.newSituationCheck:checked')).map(c => c.value);
 
     const payload = {
       action: 'submitCase',
       data: {
-        regDateTime, targetYm, category, caseNo, ward, district, supportCount,
+        regDateTime,
+        targetYm,
+        category: '新規',
+        caseNo: '',
+        ward: appState.currentWard,
+        district: appState.currentDistrict,
+        supportCount,
         targetIssues,
-        targetOtherText: document.getElementById('targetOtherText').value.trim(),
+        targetOtherText: document.getElementById('newTargetOtherText').value.trim(),
         situations,
-        situationOtherText: document.getElementById('situationOtherText').value.trim(),
+        situationOtherText: document.getElementById('newSituationOtherText').value.trim(),
         route,
-        routeOtherText: document.getElementById('routeOtherText').value.trim(),
-        agency: document.getElementById('agencySelect').value,
-        agencyOtherText: document.getElementById('agencyOtherText').value.trim(),
+        routeOtherText: document.getElementById('newRouteOtherText').value.trim(),
+        agency: document.getElementById('newAgencySelect').value,
+        agencyOtherText: document.getElementById('newAgencyOtherText').value.trim(),
         age,
-        memo: document.getElementById('memoInput').value.trim(),
+        memo: document.getElementById('newMemoInput').value.trim(),
+        holdReason: '', holdOtherText: '',
+        closeReason: '', closeOtherText: '',
+        closeDest: '', closeDestOtherText: ''
+      }
+    };
+
+    setLoading(true, '新規登録・集計表を更新中...');
+    try {
+      const res = await callGas(payload);
+      if (res.status === 'ok') {
+        document.getElementById('issuedCaseNo').textContent = res.result.caseNo;
+        document.getElementById('resultSummaryText').textContent =
+          `【${appState.currentDistrict}／新規】相談者1人／支援回数 ${res.result.supportCount}回 として登録しました。`;
+        document.getElementById('resultModal').classList.remove('hidden');
+        resetNewForm();
+      } else {
+        alert('エラー: ' + res.message);
+      }
+    } catch (e) {
+      alert('通信エラー: ' + e);
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // ② 継続・保留・終結 送信
+  document.getElementById('submitContBtn').addEventListener('click', async () => {
+    const regDateTime = document.getElementById('contRegDateTime').value;
+    const targetYm = document.getElementById('contTargetYm').value;
+    const caseNo = document.getElementById('selectedCaseNo').value;
+    const category = document.querySelector('input[name="contCategory"]:checked').value;
+
+    if (!caseNo) return alert('一覧から対象のケースを選択してください。');
+    if (!regDateTime || !targetYm) return alert('更新日時・集計対象年月を入力してください。');
+
+    const selectedCard = document.querySelector('#caseListContainer .case-card.selected');
+    const bannerInput = selectedCard ? selectedCard.querySelector('.banner-support-input') : null;
+    const supportCount = Math.max(1, Number((bannerInput ? bannerInput.value : 1) || 1));
+
+    const route = document.getElementById('contRouteSelect').value;
+    const age = document.getElementById('contAgeSelect').value;
+    if (!route || !age) return alert('「相談経路」と「年齢区分」を選択してください。');
+
+    if (category === '保留・見守り' && !document.getElementById('holdReasonSelect').value) {
+      return alert('「保留・見守り」の該当理由を選択してください。');
+    }
+    if (category === '終結') {
+      const cr = document.getElementById('closeReasonSelect').value;
+      if (!cr) return alert('「終結理由」を選択してください。');
+      if ((cr.startsWith('2.') || cr.startsWith('3.')) && !document.getElementById('closeDestSelect').value) {
+        return alert('終結理由2・3の場合は「繋ぎ先」を選択してください。');
+      }
+    }
+
+    const targetIssues = Array.from(document.querySelectorAll('.contTargetCheck:checked')).map(c => c.value);
+    const situations = Array.from(document.querySelectorAll('.contSituationCheck:checked')).map(c => c.value);
+
+    const payload = {
+      action: 'submitCase',
+      data: {
+        regDateTime,
+        targetYm,
+        category,
+        caseNo,
+        ward: appState.currentWard,
+        district: appState.currentDistrict,
+        supportCount,
+        targetIssues,
+        targetOtherText: document.getElementById('contTargetOtherText').value.trim(),
+        situations,
+        situationOtherText: document.getElementById('contSituationOtherText').value.trim(),
+        route,
+        routeOtherText: document.getElementById('contRouteOtherText').value.trim(),
+        agency: document.getElementById('contAgencySelect').value,
+        agencyOtherText: document.getElementById('contAgencyOtherText').value.trim(),
+        age,
+        memo: document.getElementById('contMemoInput').value.trim(),
         holdReason: document.getElementById('holdReasonSelect').value,
         holdOtherText: document.getElementById('holdOtherText').value.trim(),
         closeReason: document.getElementById('closeReasonSelect').value,
@@ -958,16 +1265,16 @@
       }
     };
 
-    setLoading(true, '登録・集計表を更新中...');
+    setLoading(true, '継続・更新データを反映中...');
     try {
       const res = await callGas(payload);
       if (res.status === 'ok') {
         document.getElementById('issuedCaseNo').textContent = res.result.caseNo;
         document.getElementById('resultSummaryText').textContent =
-          `【${category}】相談者1人／支援回数 ${res.result.supportCount}回 として登録し、集計表を更新しました（ステータス：${res.result.status}）。`;
+          `【${appState.currentDistrict}／${category}】相談者1人／支援回数 ${res.result.supportCount}回 として更新しました（ステータス：${res.result.status}）。`;
         document.getElementById('resultModal').classList.remove('hidden');
-        resetCaseFormFields();
-        if (category !== '新規') maybeLoadCases();
+        resetContForm();
+        loadDistrictCases();
       } else {
         alert('エラー: ' + res.message);
       }
@@ -988,6 +1295,7 @@
     document.getElementById('resultModal').classList.add('hidden');
   });
 
+  // ③ 会議数登録
   document.getElementById('submitMeetingBtn').addEventListener('click', async () => {
     const targetYm = document.getElementById('meetingYm').value;
     const ward = document.getElementById('meetingWard').value;
@@ -1005,6 +1313,7 @@
     }
   });
 
+  // ④ 集計表再生成・Excelダウンロード
   document.getElementById('runReportBtn').addEventListener('click', async () => {
     const targetYm = getSelectedReportYm();
     setLoading(true, `${targetYm} の集計表を生成中...`);
