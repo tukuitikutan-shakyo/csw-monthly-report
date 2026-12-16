@@ -6,7 +6,6 @@
   <title>相模原市 CSW個別支援 月報入力システム</title>
   <style>
     :root {
-      /* Apple Human Interface Guidelines (iOS / iPadOS Light Mode System Palette) */
       --sys-blue: #007AFF;
       --sys-blue-hover: #0062CC;
       --sys-blue-tint: rgba(0, 122, 255, 0.12);
@@ -53,7 +52,6 @@
       padding-bottom: env(safe-area-inset-bottom, 24px);
     }
 
-    /* Apple HIG Translucent Navigation Bar */
     header {
       background: rgba(255, 255, 255, 0.84);
       backdrop-filter: saturate(180%) blur(20px);
@@ -98,14 +96,12 @@
       flex-wrap: wrap;
     }
 
-    /* Responsive Container (iPad Wide Support) */
     .container {
       max-width: 1180px;
       margin: 20px auto;
       padding: 0 max(18px, env(safe-area-inset-left)) 64px max(18px, env(safe-area-inset-right));
     }
 
-    /* iOS Inset Grouped Card */
     .card {
       background: var(--bg-elevated);
       border-radius: var(--radius-card);
@@ -130,20 +126,14 @@
       border-bottom: 0.5px solid var(--separator-light);
     }
 
-    /* District Portal (iPad Grid) */
-    .ward-group {
-      margin-bottom: 24px;
-    }
-    .ward-group:last-child {
-      margin-bottom: 4px;
-    }
+    .ward-group { margin-bottom: 24px; }
+    .ward-group:last-child { margin-bottom: 4px; }
     .ward-title {
       font-weight: 700;
       font-size: 0.95rem;
       color: var(--label-secondary);
       margin-bottom: 10px;
       padding-left: 4px;
-      text-transform: uppercase;
       letter-spacing: 0.02em;
     }
     .district-btn-grid {
@@ -162,7 +152,7 @@
       color: var(--label-primary);
       cursor: pointer;
       text-align: center;
-      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.12s ease, background-color 0.15s ease;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
     .district-page-btn:hover {
@@ -176,7 +166,6 @@
       color: #fff;
     }
 
-    /* Apple HIG Segmented Control (Main Navigation Tabs) */
     .tabs {
       display: flex;
       background: var(--bg-fill);
@@ -200,19 +189,14 @@
       color: var(--label-secondary);
       transition: all 0.18s ease;
     }
-    .tab-btn:hover {
-      color: var(--label-primary);
-    }
+    .tab-btn:hover { color: var(--label-primary); }
     .tab-btn.active {
       background: var(--bg-elevated);
       color: var(--sys-blue);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
     }
-    .tab-btn.tab-cont.active {
-      color: var(--sys-green-dark);
-    }
+    .tab-btn.tab-cont.active { color: var(--sys-green-dark); }
 
-    /* Apple HIG Sheet Modal for Case Detail Form */
     .modal-sheet {
       max-width: 820px;
       max-height: 90vh;
@@ -252,9 +236,7 @@
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
     }
-    .form-group {
-      margin-bottom: 14px;
-    }
+    .form-group { margin-bottom: 14px; }
     label.field-label {
       display: block;
       font-weight: 600;
@@ -262,13 +244,8 @@
       color: var(--label-secondary);
       margin-bottom: 6px;
     }
-    .req {
-      color: var(--sys-red);
-      font-size: 0.85rem;
-      margin-left: 4px;
-    }
+    .req { color: var(--sys-red); font-size: 0.85rem; margin-left: 4px; }
 
-    /* Inputs & Controls (44pt min touch target, 16px font to prevent iOS Safari zoom) */
     select,
     textarea,
     input[type="text"],
@@ -287,28 +264,20 @@
       background: var(--bg-secondary);
       transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
-    textarea {
-      min-height: 96px;
-      line-height: 1.5;
-    }
-    select:focus,
-    textarea:focus,
-    input:focus {
+    textarea { min-height: 96px; line-height: 1.5; }
+    select:focus, textarea:focus, input:focus {
       outline: none;
       background: var(--bg-elevated);
       border-color: var(--sys-blue);
       box-shadow: 0 0 0 3.5px var(--sys-blue-tint);
     }
-    select:disabled,
-    input:disabled,
-    input[readonly] {
+    select:disabled, input:disabled, input[readonly] {
       background: var(--bg-fill) !important;
       color: var(--label-secondary);
       cursor: not-allowed;
       border-color: transparent;
     }
 
-    /* Support Count Highlight Box */
     .support-count-box {
       background: var(--sys-blue-tint);
       border-radius: 13px;
@@ -330,7 +299,6 @@
       border-color: rgba(0, 122, 255, 0.35);
     }
 
-    /* Apple HIG Checkable Chips Grid (iPad Multi-Column Friendly) */
     .check-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
@@ -351,9 +319,7 @@
       user-select: none;
       transition: background-color 0.12s ease, border-color 0.12s ease;
     }
-    .check-item:hover {
-      background: var(--bg-fill-secondary);
-    }
+    .check-item:hover { background: var(--bg-fill-secondary); }
     .check-item:has(input:checked) {
       background: var(--sys-blue-tint);
       border-color: var(--sys-blue);
@@ -375,11 +341,8 @@
       border-radius: var(--radius-control);
       display: none;
     }
-    .other-box.show {
-      display: block;
-    }
+    .other-box.show { display: block; }
 
-    /* Buttons (Apple HIG Pill & Filled Styles) */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -394,38 +357,18 @@
       cursor: pointer;
       transition: transform 0.1s ease, opacity 0.15s ease, background-color 0.15s ease;
     }
-    .btn:active {
-      transform: scale(0.98);
-    }
-    .btn-primary {
-      background: var(--sys-blue);
-      color: #fff;
-      width: 100%;
-    }
-    .btn-primary:hover {
-      background: var(--sys-blue-hover);
-    }
-    .btn-accent {
-      background: var(--sys-green);
-      color: #fff;
-      width: 100%;
-    }
-    .btn-accent:hover {
-      background: var(--sys-green-dark);
-    }
-    .btn-danger {
-      background: var(--sys-red);
-      color: #fff;
-      width: 100%;
-    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--sys-blue); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--sys-blue-hover); }
+    .btn-accent { background: var(--sys-green); color: #fff; width: 100%; }
+    .btn-accent:hover { background: var(--sys-green-dark); }
+    .btn-danger { background: var(--sys-red); color: #fff; width: 100%; }
     .btn-outline {
       background: var(--bg-elevated);
       border: 1px solid var(--separator);
       color: var(--sys-blue);
     }
-    .btn-outline:hover {
-      background: var(--bg-fill-secondary);
-    }
+    .btn-outline:hover { background: var(--bg-fill-secondary); }
     .btn-sm {
       min-height: 36px;
       padding: 6px 14px;
@@ -437,16 +380,12 @@
       color: #B25000;
       border: 1px solid rgba(255, 149, 0, 0.35);
     }
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Case List Cards (Inset Master List) */
     .case-list {
       display: grid;
       gap: 10px;
-      max-height: 520px;
+      max-height: 540px;
       overflow-y: auto;
       margin-top: 12px;
       padding: 2px;
@@ -455,13 +394,13 @@
     .case-card {
       border: 1px solid var(--separator-light);
       border-radius: 13px;
-      padding: 12px 14px;
+      padding: 13px 16px;
       cursor: pointer;
       background: var(--bg-secondary);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
       transition: all 0.15s ease;
     }
@@ -472,6 +411,9 @@
     .case-card.selected {
       border: 2px solid var(--sys-green);
       background: var(--sys-green-tint);
+    }
+    .case-card.hold-item {
+      border-left: 4px solid var(--sys-orange);
     }
     .case-card.closed-item {
       background: var(--bg-fill-secondary);
@@ -490,12 +432,6 @@
       font-weight: 700;
       padding: 0 6px;
       margin-right: 4px;
-    }
-    .case-banner-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-left: auto;
     }
     .banner-count-wrap {
       display: inline-flex;
@@ -521,7 +457,6 @@
       background: #fff;
     }
 
-    /* Badges */
     .badge {
       display: inline-block;
       padding: 2px 9px;
@@ -531,32 +466,14 @@
       color: var(--label-secondary);
       font-weight: 600;
     }
-    .badge-warn {
-      background: var(--sys-orange-tint);
-      color: #B25000;
-    }
-    .badge-closed {
-      background: var(--sys-red-tint);
-      color: var(--sys-red);
-    }
-    .badge-lock {
-      background: var(--bg-fill);
-      color: var(--label-secondary);
-    }
-    .badge-month-zero {
-      background: var(--bg-fill-secondary);
-      color: var(--label-tertiary);
-    }
-    .badge-month-active {
-      background: var(--sys-green-tint);
-      color: var(--sys-green-dark);
-    }
+    .badge-warn { background: var(--sys-orange-tint); color: #B25000; }
+    .badge-closed { background: var(--sys-red-tint); color: var(--sys-red); }
+    .badge-lock { background: var(--bg-fill); color: var(--label-secondary); }
+    .badge-month-zero { background: var(--bg-fill-secondary); color: var(--label-tertiary); }
+    .badge-month-active { background: var(--sys-green-tint); color: var(--sys-green-dark); }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    /* Apple HIG Alert / Sheet Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -577,27 +494,31 @@
       padding: 26px;
       box-shadow: var(--shadow-modal);
     }
-    .modal-sheet {
-      max-width: 820px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 0 22px 24px;
-      background: var(--bg-grouped);
-      -webkit-overflow-scrolling: touch;
-    }
-    .case-no-display {
-      font-size: 1.55rem;
+
+    .toast-hud {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      background: rgba(28, 28, 30, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 18px 32px;
+      border-radius: 16px;
+      font-size: 1.1rem;
       font-weight: 700;
-      color: var(--sys-blue);
-      background: var(--sys-blue-tint);
-      padding: 14px;
-      border-radius: 13px;
-      text-align: center;
-      margin: 14px 0;
-      letter-spacing: 1px;
+      z-index: 2000;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast-hud.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
     }
 
-    /* Loading HUD */
     .loading-overlay {
       position: fixed;
       inset: 0;
@@ -621,11 +542,8 @@
       animation: spin 0.75s linear infinite;
       margin-bottom: 12px;
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Callout Banners */
     .notice {
       font-size: 0.86rem;
       color: var(--label-secondary);
@@ -669,7 +587,6 @@
       accent-color: var(--sys-blue);
     }
 
-    /* Status Segmented Pills */
     .status-radio-row {
       display: flex;
       background: var(--bg-fill);
@@ -706,7 +623,6 @@
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
     }
 
-    /* Fiscal Year Table */
     .fy-table {
       width: 100%;
       border-collapse: separate;
@@ -723,13 +639,23 @@
       padding: 10px 12px;
       text-align: left;
     }
-    .fy-table tr:last-child td {
-      border-bottom: none;
-    }
+    .fy-table tr:last-child td { border-bottom: none; }
     .fy-table th {
       background: var(--bg-secondary);
       color: var(--label-secondary);
       font-weight: 600;
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: end;
+    }
+    @media (max-width: 640px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -746,6 +672,9 @@
     <button id="logoutBtn" type="button" class="btn btn-outline btn-sm hidden">ログアウト</button>
   </div>
 </header>
+
+<!-- トースト通知（「入力しました」自動消去） -->
+<div id="toastHud" class="toast-hud">入力しました</div>
 
 <!-- 要望・改善フォームモーダル -->
 <div id="feedbackModal" class="modal-backdrop hidden">
@@ -786,18 +715,6 @@
     </div>
     <p id="authError" style="color:var(--sys-red); font-size:0.86rem; font-weight:600; display:none;"></p>
     <button id="loginBtn" type="button" class="btn btn-primary">ログイン</button>
-  </div>
-</div>
-
-<!-- 登録完了モーダル -->
-<div id="resultModal" class="modal-backdrop hidden">
-  <div class="modal">
-    <h2 style="margin-top:0; color:var(--sys-green-dark); font-size:1.2rem;">登録・更新完了</h2>
-    <p id="resultSummaryText" style="font-size:0.92rem; color:var(--label-secondary);">月報データへの記録が完了しました。</p>
-    <div style="font-size:0.84rem; color:var(--label-tertiary); font-weight:600;">ケース番号</div>
-    <div id="issuedCaseNo" class="case-no-display"></div>
-    <button id="copyCaseNoBtn" type="button" class="btn btn-outline" style="width:100%; margin-bottom:10px;">ケース番号をコピー</button>
-    <button id="closeResultBtn" type="button" class="btn btn-primary">続けて入力する</button>
   </div>
 </div>
 
@@ -906,29 +823,31 @@
     <button type="button" id="submitNewBtn" class="btn btn-primary" style="min-height:54px; font-size:1.08rem;">新規相談を登録する</button>
   </div>
 
-  <!-- タブ2：継続・保留・終結 入力（一覧は全幅、処理区分以下はモーダル表示） -->
+  <!-- タブ2：継続・保留・終結 入力 -->
   <div id="contTab" class="hidden">
     <div class="card">
-      <h2>1. 継続ケース一覧（入力した順）</h2>
+      <h2>1. 継続ケース一覧（入力した順 ／ 保留・見守りは下段）</h2>
       <div class="notice">
-        登録済みケースが<strong>入力した順</strong>に表示されています。ケースをタップすると入力画面が開きます（バナー内またはモーダル内で<strong>「今回追加」</strong>の回数を指定できます）。
+        ケースをタップすると入力画面が開きます。キーワードまたは<strong>初回登録月</strong>で絞り込みができます。
       </div>
 
-      <div class="grid-2">
-        <div class="form-group">
-          <label class="field-label">更新日時<span class="req">*</span></label>
-          <input type="datetime-local" id="contRegDateTime">
+      <div class="filter-bar">
+        <div>
+          <label class="field-label">キーワード検索（ケース番号・メモ）</label>
+          <input type="text" id="caseFilterInput" placeholder="ケース番号やメモで絞り込み...">
         </div>
-        <div class="form-group">
-          <label class="field-label">集計対象年月<span class="req">*</span></label>
-          <input type="month" id="contTargetYm">
+        <div>
+          <label class="field-label">初回登録月で絞り込み</label>
+          <div style="display:flex; gap:6px;">
+            <input type="month" id="caseCreatedYmFilter" style="width:170px;">
+            <button type="button" id="clearCreatedYmBtn" class="btn btn-outline" style="white-space:nowrap; padding:0 12px;">クリア</button>
+          </div>
+        </div>
+        <div>
+          <button type="button" id="reloadCasesBtn" class="btn btn-outline" style="white-space:nowrap;">最新読込</button>
         </div>
       </div>
 
-      <div style="display:flex; gap:8px;">
-        <input type="text" id="caseFilterInput" placeholder="ケース番号やメモで絞り込み...">
-        <button type="button" id="reloadCasesBtn" class="btn btn-outline" style="white-space:nowrap;">最新読込</button>
-      </div>
       <label class="revive-toggle">
         <input type="checkbox" id="includeClosedCheck">
         <span>終結済みケースも表示する</span>
@@ -971,7 +890,6 @@
           </div>
         </div>
 
-        <!-- 保留・見守り 理由 -->
         <div id="holdSection" class="card hidden" style="border: 1.5px solid var(--sys-orange);">
           <h2 style="color:#B25000;">保留・見守り の理由（必須）</h2>
           <div class="form-group">
@@ -984,7 +902,6 @@
           </div>
         </div>
 
-        <!-- 終結 理由 -->
         <div id="closeSection" class="card hidden" style="border: 1.5px solid var(--sys-red);">
           <h2 style="color:var(--sys-red);">終結 の理由・繋ぎ先（必須）</h2>
           <div class="notice" style="background:var(--sys-red-tint); color:#B00020;">
@@ -1008,7 +925,6 @@
           </div>
         </div>
 
-        <!-- 基本属性 -->
         <div class="card">
           <h2>
             <span>3. 基本属性</span>
@@ -1102,6 +1018,28 @@
       </div>
       <button type="button" id="submitMeetingBtn" class="btn btn-primary" style="min-height:52px;">会議数を登録・更新する</button>
     </div>
+
+    <div class="card">
+      <h2>
+        <span id="meetingListTitle">今月の入力済み会議数</span>
+        <button type="button" id="reloadMeetingsBtn" class="btn btn-outline btn-sm">最新読込</button>
+      </h2>
+      <div style="overflow-x:auto;">
+        <table class="fy-table">
+          <thead>
+            <tr>
+              <th>行政区</th>
+              <th>チーム検討会</th>
+              <th>GSV開催数</th>
+              <th>最終更新日時</th>
+            </tr>
+          </thead>
+          <tbody id="meetingSummaryTbody">
+            <tr><td colspan="4" style="color:var(--label-tertiary);">読込中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <!-- タブ4：年度・月指定の月報出力 ＆ 年度切り替え管理 -->
@@ -1152,11 +1090,10 @@
       </div>
     </div>
 
-    <!-- 年度切り替え・年度締め管理カード -->
     <div class="card">
       <h2>2. 年度切り替え・次年度準備（10年長期運用管理）</h2>
       <p class="notice">
-        毎年3月分の集計完了後に実行します。次年度用のログシート（<code>月次活動ログ_YYYY</code>）を自動準備し、<strong>稼働中・保留中のケースは次年度へそのまま引き継ぎ</strong>、<strong>終結済みケースはアーカイブへ退避</strong>して一覧を軽く保ちます。
+        毎年3月分の集計完了後に実行します。次年度用のログシート（<code>月次活動ログ_YYYY</code>）を自動準備し、<strong>継続・保留中のケースは次年度へそのまま引き継ぎ</strong>、<strong>終結済みケースはアーカイブへ退避</strong>して一覧を軽く保ちます。
       </p>
 
       <div class="form-group">
@@ -1171,7 +1108,7 @@
         </label>
         <label class="revive-toggle" style="margin-top:0;">
           <input type="checkbox" id="rolloverArchiveCheck" checked>
-          <span>現在「終結」ステータスのケースをアーカイブへ移動する（稼働中は引き継ぎ）</span>
+          <span>現在「終結」ステータスのケースをアーカイブへ移動する（継続中は引き継ぎ）</span>
         </label>
       </div>
 
@@ -1209,13 +1146,22 @@
     loadedCases: []
   };
 
+  let toastTimer = null;
+  function showToast(msg = '入力しました') {
+    const el = document.getElementById('toastHud');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.remove('show');
+    }, 1600);
+  }
+
   function normalizeYmClient(val) {
     if (!val) return '';
     const s = String(val).trim().replace(/\//g, '-');
-    if (/^\d{4}-\d{1,2}/.test(s)) {
-      const p = s.split('-');
-      return `${p[0]}-${('0' + p[1]).slice(-2)}`;
-    }
+    const m = s.match(/^(\d{4})-(\d{1,2})/);
+    if (m) return `${m[1]}-${('0' + m[2]).slice(-2)}`;
     return s;
   }
 
@@ -1251,8 +1197,6 @@
     const ymVal = dtVal.slice(0, 7);
     document.getElementById('newRegDateTime').value = dtVal;
     document.getElementById('newTargetYm').value = ymVal;
-    document.getElementById('contRegDateTime').value = dtVal;
-    document.getElementById('contTargetYm').value = ymVal;
     document.getElementById('meetingYm').value = ymVal;
   }
 
@@ -1296,20 +1240,13 @@
   setDefaultDateTimes();
   initFiscalYearOptions();
 
-  document.getElementById('newRegDateTime').addEventListener('change', (e) => {
+  const syncNewTargetYm = (e) => {
     if (e.target.value && e.target.value.length >= 7) {
       document.getElementById('newTargetYm').value = e.target.value.slice(0, 7);
     }
-  });
-  document.getElementById('contRegDateTime').addEventListener('change', (e) => {
-    if (e.target.value && e.target.value.length >= 7) {
-      document.getElementById('contTargetYm').value = e.target.value.slice(0, 7);
-      loadDistrictCases();
-    }
-  });
-  document.getElementById('contTargetYm').addEventListener('change', () => {
-    loadDistrictCases();
-  });
+  };
+  document.getElementById('newRegDateTime').addEventListener('change', syncNewTargetYm);
+  document.getElementById('newRegDateTime').addEventListener('input', syncNewTargetYm);
 
   async function callGas(payload) {
     payload.passcode = appState.passcode;
@@ -1543,6 +1480,8 @@
       });
       if (targetTab === 'contTab') {
         loadDistrictCases();
+      } else if (targetTab === 'meetingTab') {
+        loadMeetingsForMonth();
       }
     });
   });
@@ -1597,7 +1536,7 @@
   async function loadDistrictCases() {
     if (!appState.currentWard || !appState.currentDistrict) return;
     const includeClosed = document.getElementById('includeClosedCheck').checked;
-    const targetYm = normalizeYmClient(document.getElementById('contTargetYm').value) || getNowYmClient();
+    const targetYm = getNowYmClient();
     setLoading(true, `${appState.currentDistrict} のケースを読込中...`);
     try {
       const res = await callGas({
@@ -1619,14 +1558,31 @@
   document.getElementById('reloadCasesBtn').addEventListener('click', loadDistrictCases);
   document.getElementById('includeClosedCheck').addEventListener('change', loadDistrictCases);
   document.getElementById('caseFilterInput').addEventListener('input', renderCaseList);
+  document.getElementById('caseCreatedYmFilter').addEventListener('change', renderCaseList);
+  document.getElementById('clearCreatedYmBtn').addEventListener('click', () => {
+    document.getElementById('caseCreatedYmFilter').value = '';
+    renderCaseList();
+  });
+
+  function getStatusSortRank(status) {
+    if (status === '保留・見守り') return 1;
+    if (status === '終結') return 2;
+    return 0;
+  }
 
   function renderCaseList() {
     const container = document.getElementById('caseListContainer');
     const kw = document.getElementById('caseFilterInput').value.trim().toLowerCase();
+    const createdYmFilter = normalizeYmClient(document.getElementById('caseCreatedYmFilter').value);
     const currentSelected = document.getElementById('selectedCaseNo').value;
-    const list = appState.loadedCases.filter(c =>
-      !kw || c.caseNo.toLowerCase().includes(kw) || (c.memo && c.memo.toLowerCase().includes(kw))
-    );
+
+    const list = appState.loadedCases
+      .filter(c => {
+        const kwOk = !kw || c.caseNo.toLowerCase().includes(kw) || (c.memo && c.memo.toLowerCase().includes(kw));
+        const ymOk = !createdYmFilter || normalizeYmClient(c.createdYm || c.createdAt) === createdYmFilter;
+        return kwOk && ymOk;
+      })
+      .sort((a, b) => getStatusSortRank(a.status) - getStatusSortRank(b.status));
 
     if (list.length === 0) {
       container.innerHTML = `<div style="color:var(--label-tertiary); font-size:0.9rem; padding:12px;">${appState.currentDistrict} に該当するケースがありません。</div>`;
@@ -1635,12 +1591,14 @@
 
     container.innerHTML = list.map((c, idx) => {
       const isClosed = c.status === '終結';
+      const isHold = c.status === '保留・見守り';
       const isSelected = c.caseNo === currentSelected;
-      const badgeClass = isClosed ? 'badge-closed' : (c.status === '保留・見守り' ? 'badge-warn' : '');
+      const badgeClass = isClosed ? 'badge-closed' : (isHold ? 'badge-warn' : '');
       const mCount = Number(c.monthSupportCount || 0);
       const monthBadgeClass = mCount > 0 ? 'badge-month-active' : 'badge-month-zero';
+      const createdYmLabel = normalizeYmClient(c.createdYm || c.createdAt) || '-';
       return `
-        <div class="case-card ${isClosed ? 'closed-item' : ''} ${isSelected ? 'selected' : ''}" data-caseno="${c.caseNo}">
+        <div class="case-card ${isClosed ? 'closed-item' : ''} ${isHold ? 'hold-item' : ''} ${isSelected ? 'selected' : ''}" data-caseno="${c.caseNo}">
           <div>
             <span class="case-order-no">${idx + 1}</span>
             <strong>${c.caseNo}</strong>
@@ -1648,53 +1606,28 @@
             <span class="badge">${c.age || '年齢不明'}</span>
             <span class="badge ${monthBadgeClass}">今月支援済: ${mCount}回</span>
             <div style="font-size:0.82rem; color:var(--label-secondary); margin-top:4px;">
-              最終更新: ${normalizeYmClient(c.lastYm)} ／ 対象: ${(c.targetIssues || []).join(', ') || 'なし'}
+              初回登録: ${createdYmLabel} ／ 最終更新: ${normalizeYmClient(c.lastYm)} ／ 対象: ${(c.targetIssues || []).join(', ') || 'なし'}
               ${c.memo ? `<br>メモ: ${escapeHtml(c.memo)}` : ''}
             </div>
           </div>
-          <div class="case-banner-actions">
-            <label class="banner-count-wrap" onclick="event.stopPropagation()">
-              <span>今回追加</span>
-              <input type="number" class="banner-support-input" min="1" max="99" value="1">
-              <span>回</span>
-            </label>
-            <span style="color:var(--sys-green-dark); font-weight:600; font-size:0.86rem;">${isClosed ? '復活選択 ＞' : '選択 ＞'}</span>
-          </div>
+          <span style="color:var(--sys-green-dark); font-weight:600; font-size:0.88rem; margin-left:auto;">${isClosed ? '復活選択 ＞' : '入力 ＞'}</span>
         </div>
       `;
     }).join('');
 
-    const highlightCard = (card) => {
-      container.querySelectorAll('.case-card').forEach(el => el.classList.remove('selected'));
-      card.classList.add('selected');
-    };
-
-    const openCardModal = (card) => {
-      highlightCard(card);
-      const target = appState.loadedCases.find(x => x.caseNo === card.dataset.caseno);
-      const numInput = card.querySelector('.banner-support-input');
-      const countVal = numInput ? numInput.value : 1;
-      if (target) applyCaseToContForm(target, countVal);
-    };
-
     container.querySelectorAll('.case-card').forEach(card => {
-      card.addEventListener('click', () => openCardModal(card));
-      const numInput = card.querySelector('.banner-support-input');
-      if (numInput) {
-        numInput.addEventListener('focus', () => highlightCard(card));
-        numInput.addEventListener('input', () => {
-          highlightCard(card);
-          if (document.getElementById('selectedCaseNo').value === card.dataset.caseno) {
-            document.getElementById('modalSupportCountInput').value = numInput.value;
-          }
-        });
-      }
+      card.addEventListener('click', () => {
+        container.querySelectorAll('.case-card').forEach(el => el.classList.remove('selected'));
+        card.classList.add('selected');
+        const target = appState.loadedCases.find(x => x.caseNo === card.dataset.caseno);
+        if (target) applyCaseToContForm(target);
+      });
     });
   }
 
-  function applyCaseToContForm(c, bannerCount = 1) {
+  function applyCaseToContForm(c) {
     document.getElementById('selectedCaseNo').value = c.caseNo;
-    document.getElementById('modalSupportCountInput').value = bannerCount || 1;
+    document.getElementById('modalSupportCountInput').value = 1;
     document.getElementById('modalCaseTitle').innerHTML =
       `<span>${escapeHtml(c.caseNo)}</span>` +
       `<span class="badge">${escapeHtml(c.status)}</span>` +
@@ -1721,12 +1654,6 @@
     const sheet = detailArea.querySelector('.modal-sheet');
     if (sheet) sheet.scrollTop = 0;
   }
-
-  document.getElementById('modalSupportCountInput').addEventListener('input', (e) => {
-    const selectedCard = document.querySelector('#caseListContainer .case-card.selected');
-    const bannerInput = selectedCard ? selectedCard.querySelector('.banner-support-input') : null;
-    if (bannerInput) bannerInput.value = e.target.value;
-  });
 
   document.getElementById('closeContModalBtn').addEventListener('click', resetContForm);
   document.getElementById('cancelContModalBtn').addEventListener('click', resetContForm);
@@ -1765,7 +1692,6 @@
     ['holdOtherBox', 'closeOtherBox', 'closeDestOtherBox', 'contRouteOtherBox', 'contAgencyOtherBox', 'contTargetOtherBox', 'contSituationOtherBox'].forEach(id => {
       document.getElementById(id).classList.remove('show');
     });
-    setDefaultDateTimes();
   }
 
   // ① 新規相談 送信
@@ -1829,14 +1755,11 @@
     try {
       const res = await callGas(payload);
       if (res.status === 'ok') {
-        document.getElementById('issuedCaseNo').textContent = res.result.caseNo;
-        document.getElementById('resultSummaryText').textContent =
-          `【${appState.currentDistrict}／新規】相談者1人／支援回数 ${res.result.supportCount}回 として登録しました。`;
-        document.getElementById('resultModal').classList.remove('hidden');
         if (Array.isArray(res.result.cases)) {
           appState.loadedCases = res.result.cases;
         }
         resetNewForm();
+        showToast('入力しました');
       } else {
         showInlineError('newErrorBanner', '登録エラー: ' + res.message);
       }
@@ -1850,17 +1773,8 @@
   // ② 継続・保留・終結 送信
   document.getElementById('submitContBtn').addEventListener('click', async () => {
     showInlineError('contErrorBanner', '');
-    let regDateTime = document.getElementById('contRegDateTime').value;
-    if (!regDateTime) {
-      regDateTime = getNowDateTimeClient();
-      document.getElementById('contRegDateTime').value = regDateTime;
-    }
-    let targetYm = normalizeYmClient(document.getElementById('contTargetYm').value);
-    if (!targetYm) {
-      targetYm = regDateTime.slice(0, 7) || getNowYmClient();
-      document.getElementById('contTargetYm').value = targetYm;
-    }
-
+    const regDateTime = getNowDateTimeClient();
+    const targetYm = getNowYmClient();
     const caseNo = document.getElementById('selectedCaseNo').value;
     const category = document.querySelector('input[name="contCategory"]:checked').value;
     const includeClosed = document.getElementById('includeClosedCheck').checked;
@@ -1870,12 +1784,7 @@
       return;
     }
 
-    const modalInput = document.getElementById('modalSupportCountInput');
-    const selectedCard = document.querySelector('#caseListContainer .case-card.selected');
-    const bannerInput = selectedCard ? selectedCard.querySelector('.banner-support-input') : null;
-    const rawCount = modalInput ? modalInput.value : (bannerInput ? bannerInput.value : 1);
-    const supportCount = Math.max(1, Number(rawCount || 1));
-
+    const supportCount = Math.max(1, Number(document.getElementById('modalSupportCountInput').value || 1));
     const route = document.getElementById('contRouteSelect').value;
     const age = document.getElementById('contAgeSelect').value;
     if (!route || !age) {
@@ -1936,15 +1845,12 @@
     try {
       const res = await callGas(payload);
       if (res.status === 'ok') {
-        document.getElementById('issuedCaseNo').textContent = res.result.caseNo;
-        document.getElementById('resultSummaryText').textContent =
-          `【${appState.currentDistrict}／${category}】相談者1人／支援回数 ${res.result.supportCount}回 として更新しました（ステータス：${res.result.status}）。`;
-        document.getElementById('resultModal').classList.remove('hidden');
         resetContForm();
         if (Array.isArray(res.result.cases)) {
           appState.loadedCases = res.result.cases;
           renderCaseList();
         }
+        showToast('入力しました');
       } else {
         showInlineError('contErrorBanner', 'エラー: ' + res.message);
       }
@@ -1955,15 +1861,41 @@
     }
   });
 
-  document.getElementById('copyCaseNoBtn').addEventListener('click', () => {
-    const txt = document.getElementById('issuedCaseNo').textContent;
-    navigator.clipboard.writeText(txt);
-    alert('ケース番号をコピーしました: ' + txt);
-  });
+  // ③ 会議数
+  async function loadMeetingsForMonth() {
+    const targetYm = normalizeYmClient(document.getElementById('meetingYm').value) || getNowYmClient();
+    document.getElementById('meetingListTitle').textContent = `${targetYm} の入力済み会議数`;
+    const tbody = document.getElementById('meetingSummaryTbody');
+    tbody.innerHTML = '<tr><td colspan="4" style="color:var(--label-tertiary);">読込中...</td></tr>';
+    try {
+      const res = await callGas({ action: 'getMeetings', targetYm });
+      if (res.status === 'ok') {
+        renderMeetingsTable(res.meetings || []);
+      } else {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--sys-red);">読込エラー: ${escapeHtml(res.message || '')}</td></tr>`;
+      }
+    } catch (e) {
+      tbody.innerHTML = `<tr><td colspan="4" style="color:var(--sys-red);">通信エラー</td></tr>`;
+    }
+  }
 
-  document.getElementById('closeResultBtn').addEventListener('click', () => {
-    document.getElementById('resultModal').classList.add('hidden');
-  });
+  function renderMeetingsTable(meetings) {
+    const tbody = document.getElementById('meetingSummaryTbody');
+    tbody.innerHTML = meetings.map(m => {
+      const hasData = m.teamCount !== null;
+      return `
+        <tr>
+          <td><strong>${escapeHtml(m.ward)}</strong></td>
+          <td>${hasData ? `<strong>${m.teamCount}</strong> 回` : '<span class="badge">未入力</span>'}</td>
+          <td>${hasData ? `<strong>${m.gsvCount}</strong> 回` : '<span class="badge">未入力</span>'}</td>
+          <td style="color:var(--label-secondary); font-size:0.84rem;">${m.updatedAt || '-'}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  document.getElementById('meetingYm').addEventListener('change', loadMeetingsForMonth);
+  document.getElementById('reloadMeetingsBtn').addEventListener('click', loadMeetingsForMonth);
 
   document.getElementById('submitMeetingBtn').addEventListener('click', async () => {
     const targetYm = normalizeYmClient(document.getElementById('meetingYm').value);
@@ -1975,13 +1907,20 @@
     setLoading(true, '会議数を登録中...');
     try {
       const res = await callGas({ action: 'submitMeeting', data: { targetYm, ward, teamCount, gsvCount } });
-      if (res.status === 'ok') alert('会議数を登録しました。');
-      else alert('エラー: ' + res.message);
+      if (res.status === 'ok') {
+        if (Array.isArray(res.meetings)) {
+          renderMeetingsTable(res.meetings);
+        }
+        showToast('入力しました');
+      } else {
+        alert('エラー: ' + res.message);
+      }
     } finally {
       setLoading(false);
     }
   });
 
+  // ④ 月報出力・年度管理
   document.getElementById('runReportBtn').addEventListener('click', async () => {
     const targetYm = getSelectedReportYm();
     setLoading(true, `${targetYm} の集計表・クロス集計を生成中...`);
@@ -2026,7 +1965,6 @@
     }
   });
 
-  // 年度切り替え実行
   document.getElementById('executeRolloverBtn').addEventListener('click', async () => {
     const closeFy = Number(document.getElementById('rolloverTargetFySelect').value);
     const lockCloseFy = document.getElementById('rolloverLockCheck').checked;
@@ -2036,7 +1974,7 @@
     const msg = `令和${reiwa}年度（${closeFy}年度）の年度切り替えを実行しますか？\n`
       + `・次年度（令和${reiwa + 1}年度）ログシートを自動準備\n`
       + (lockCloseFy ? `・令和${reiwa}年度を「締め済み（ロック）」に変更\n` : '')
-      + (archiveClosedCases ? `・終結済みケースをアーカイブシートへ退避（稼働中は引き継ぎ）` : '');
+      + (archiveClosedCases ? `・終結済みケースをアーカイブシートへ退避（継続中は引き継ぎ）` : '');
 
     if (!confirm(msg)) return;
 
@@ -2088,9 +2026,9 @@
         data: { district: districtLabel, category, content, author }
       });
       if (res.status === 'ok') {
-        alert('要望を受け付けました。「要望」シートに記録されました。');
         document.getElementById('fbContentInput').value = '';
         document.getElementById('feedbackModal').classList.add('hidden');
+        showToast('入力しました');
       } else {
         alert('送信エラー: ' + res.message);
       }
