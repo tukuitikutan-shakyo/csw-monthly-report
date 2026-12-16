@@ -146,12 +146,6 @@
       padding-left: 8px;
       border-left: 4px solid var(--sys-blue);
     }
-    .ward-title.title-manager {
-      border-left-color: var(--sys-green);
-    }
-    .ward-title.title-admin {
-      border-left-color: var(--sys-purple);
-    }
     .district-btn-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
@@ -392,7 +386,7 @@
     .case-list {
       display: grid;
       gap: 12px;
-      max-height: 580px;
+      max-height: 620px;
       overflow-y: auto;
       margin-top: 14px;
       padding: 2px;
@@ -461,6 +455,18 @@
       font-weight: 700;
       color: var(--label-primary);
       margin-top: 4px;
+    }
+
+    /* 地区名バッジ（区マネージャー一覧用） */
+    .badge-district {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      border-radius: 8px;
+      background: var(--sys-blue);
+      color: #FFFFFF;
     }
 
     /* 目立つ支援度バッジ（1〜5） */
@@ -551,7 +557,7 @@
       box-shadow: 0 2px 6px rgba(0, 94, 203, 0.35);
     }
 
-    /* 簡易月報（地区担当用）KPIグリッド */
+    /* 簡易月報・サマリー KPIグリッド */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -661,6 +667,25 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .detail-kv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+    }
+    .detail-kv-table th,
+    .detail-kv-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--separator);
+      text-align: left;
+      vertical-align: top;
+    }
+    .detail-kv-table th {
+      width: 170px;
+      color: var(--label-secondary);
+      font-weight: 800;
+      background: var(--bg-secondary);
     }
 
     .toast-hud {
@@ -820,8 +845,14 @@
       gap: 12px;
       align-items: end;
     }
-    @media (max-width: 720px) {
-      .filter-bar {
+    .filter-bar-4 {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      gap: 12px;
+      align-items: end;
+    }
+    @media (max-width: 820px) {
+      .filter-bar, .filter-bar-4 {
         grid-template-columns: 1fr;
       }
     }
@@ -900,8 +931,8 @@
   </div>
 
   <div class="card">
-    <h2>2. 各区マネージャーページ（会議数入力・月報PDF出力）</h2>
-    <p class="notice">各区のマネージャー専用画面です。チーム検討会・GSVの会議数入力と、担当区および相模原市全体のA3横PDF月報の出力が行えます。</p>
+    <h2>2. 各区マネージャーページ（管轄区ケース一覧・会議数入力・月報PDF出力）</h2>
+    <p class="notice">各区のマネージャー専用画面です。管轄区内すべてのケースの閲覧と、チーム検討会・GSVの会議数入力、担当区および相模原市全体のA3横PDF月報の出力が行えます。</p>
     <div class="role-btn-grid">
       <button type="button" class="district-page-btn manager-page-btn" data-manager-ward="緑区">緑区 マネージャー</button>
       <button type="button" class="district-page-btn manager-page-btn" data-manager-ward="中央区">中央区 マネージャー</button>
@@ -922,11 +953,15 @@
 <div id="mainApp" class="container hidden">
   <!-- タブバー（役割に応じて表示ボタンを自動切替） -->
   <div class="tabs">
+    <!-- 地区担当用タブ -->
     <button type="button" class="tab-btn active" data-tab="newTab" data-roles="district">① 新規相談 入力</button>
     <button type="button" class="tab-btn tab-cont" data-tab="contTab" data-roles="district">② 継続・保留・終結 入力</button>
     <button type="button" class="tab-btn" data-tab="simpleReportTab" data-roles="district">③ 簡易月報（自地区）</button>
-    <button type="button" class="tab-btn" data-tab="meetingTab" data-roles="manager">① 会議数 入力</button>
-    <button type="button" class="tab-btn" data-tab="reportTab" data-roles="manager,report_admin">月報出力・年度管理</button>
+    <!-- 区マネージャー用タブ（①が管轄区全ケース一覧） -->
+    <button type="button" class="tab-btn tab-cont" data-tab="wardCasesTab" data-roles="manager">① 管轄区 全ケース一覧</button>
+    <button type="button" class="tab-btn" data-tab="meetingTab" data-roles="manager">② 会議数 入力</button>
+    <!-- 区マネージャー＆月報担当者用タブ -->
+    <button type="button" class="tab-btn" data-tab="reportTab" data-roles="manager,report_admin">③ 月報出力（A3横PDF）</button>
   </div>
 
   <!-- タブ1（地区担当）：新規相談 入力（支援度なし） -->
@@ -1214,10 +1249,8 @@
         </div>
       </div>
 
-      <!-- 当月・年度累計サマリーカード -->
       <div id="simpleKpiContainer" class="kpi-grid"></div>
 
-      <!-- 分類別内訳（当月支援回数） -->
       <div class="grid-2">
         <div>
           <h3 style="font-size:1.05rem; margin:10px 0 8px; color:var(--label-primary);">当月の対象者分類 内訳（支援回数）</h3>
@@ -1247,7 +1280,57 @@
     </div>
   </div>
 
-  <!-- タブ（区マネージャー専用）：会議数入力 -->
+  <!-- タブ①（区マネージャー専用）：管轄区 全ケース一覧 -->
+  <div id="wardCasesTab" class="hidden">
+    <div class="card">
+      <h2 id="wardCasesHeading">管轄区 全ケース一覧</h2>
+      <div class="notice">
+        担当区内の<strong>すべての地区のケース</strong>が一覧表示されています。地区・キーワード・初回登録月（4月〜翌3月）で絞り込みができ、ケースをタップすると詳細内容を確認できます。
+      </div>
+
+      <!-- 区内件数サマリー -->
+      <div id="wardCasesSummaryBar" class="kpi-grid" style="margin-bottom:16px;"></div>
+
+      <div class="filter-bar-4">
+        <div>
+          <label class="field-label">地区で絞り込み</label>
+          <select id="wardDistrictFilter" style="min-width:190px;"></select>
+        </div>
+        <div>
+          <label class="field-label">キーワード検索（ケース番号・メモ・分類）</label>
+          <input type="text" id="wardCaseFilterInput" placeholder="ケース番号やメモで絞り込み...">
+        </div>
+        <div>
+          <label class="field-label">初回登録月（4月〜翌3月）</label>
+          <select id="wardCreatedYmFilter" style="min-width:210px;"></select>
+        </div>
+        <div>
+          <button type="button" id="reloadWardCasesBtn" class="btn btn-outline" style="white-space:nowrap;">最新読込</button>
+        </div>
+      </div>
+
+      <label class="revive-toggle">
+        <input type="checkbox" id="wardIncludeClosedCheck">
+        <span>終結済みケースも表示する</span>
+      </label>
+
+      <div id="wardCaseListContainer" class="case-list"></div>
+    </div>
+
+    <!-- 区マネージャー向け ケース詳細閲覧モーダル -->
+    <div id="wardCaseDetailModal" class="modal-backdrop hidden">
+      <div class="modal modal-sheet">
+        <div class="modal-sheet-header">
+          <div id="wardModalCaseTitle" class="modal-sheet-title">ケース詳細</div>
+          <button type="button" id="closeWardCaseModalBtn" class="btn btn-outline btn-sm">閉じる</button>
+        </div>
+        <div class="card" id="wardModalCaseBody"></div>
+        <button type="button" id="closeWardCaseModalBottomBtn" class="btn btn-primary" style="min-height:54px;">一覧へ戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- タブ②（区マネージャー専用）：会議数入力 -->
   <div id="meetingTab" class="hidden">
     <div class="card">
       <h2>会議開催数の登録（チーム検討会・GSV）</h2>
@@ -1301,7 +1384,7 @@
     </div>
   </div>
 
-  <!-- タブ（区マネージャー・月報担当者）：月報出力 ＆ 年度管理 -->
+  <!-- タブ③（区マネージャー・月報担当者）：月報出力 ＆ 年度管理 -->
   <div id="reportTab" class="hidden">
     <div class="card">
       <h2>1. 年度・月を指定して月報・分析表を出力（A3横PDF）</h2>
@@ -1404,7 +1487,8 @@
     role: '', // 'district' | 'manager' | 'report_admin'
     currentWard: '',
     currentDistrict: '',
-    loadedCases: []
+    loadedCases: [],
+    wardCases: []
   };
 
   let toastTimer = null;
@@ -1461,8 +1545,8 @@
     document.getElementById('meetingYm').value = ymVal;
   }
 
-  function buildFiscalCreatedYmOptions() {
-    const sel = document.getElementById('caseCreatedYmFilter');
+  function buildFiscalCreatedYmOptionsForSelect(selectId, casesSource) {
+    const sel = document.getElementById(selectId);
     if (!sel) return;
     const prevVal = sel.value;
 
@@ -1472,7 +1556,7 @@
     const curFy = curMonth >= 4 ? curYear : curYear - 1;
 
     const fySet = new Set([curFy]);
-    (appState.loadedCases || []).forEach(c => {
+    (casesSource || []).forEach(c => {
       const ym = normalizeYmClient(c.createdYm || c.createdAt);
       if (/^\d{4}-\d{2}$/.test(ym)) {
         const [y, m] = ym.split('-').map(Number);
@@ -1500,6 +1584,10 @@
     if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
       sel.value = prevVal;
     }
+  }
+
+  function buildFiscalCreatedYmOptions() {
+    buildFiscalCreatedYmOptionsForSelect('caseCreatedYmFilter', appState.loadedCases);
   }
 
   function setupLevelPicker(groupId, inputId) {
@@ -1587,6 +1675,7 @@
   setDefaultDateTimes();
   initFiscalYearOptions();
   buildFiscalCreatedYmOptions();
+  buildFiscalCreatedYmOptionsForSelect('wardCreatedYmFilter', []);
 
   const syncNewTargetYm = (e) => {
     if (e.target.value && e.target.value.length >= 7) {
@@ -1629,7 +1718,6 @@
         document.getElementById('openFeedbackBtn').classList.remove('hidden');
         document.getElementById('logoutBtn').classList.remove('hidden');
 
-        // URLハッシュから役割ページを自動判定
         const hashVal = decodeURIComponent(location.hash.replace(/^#/, ''));
         if (hashVal === '月報担当') {
           openReportAdminPage();
@@ -1755,13 +1843,15 @@
     document.querySelectorAll('.tab-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.tab === tabId);
     });
-    ['newTab', 'contTab', 'simpleReportTab', 'meetingTab', 'reportTab'].forEach(t => {
+    ['newTab', 'contTab', 'simpleReportTab', 'wardCasesTab', 'meetingTab', 'reportTab'].forEach(t => {
       document.getElementById(t).classList.toggle('hidden', t !== tabId);
     });
     if (tabId === 'contTab') {
       loadDistrictCases();
     } else if (tabId === 'simpleReportTab') {
       loadDistrictSimpleSummary();
+    } else if (tabId === 'wardCasesTab') {
+      loadWardAllCases();
     } else if (tabId === 'meetingTab') {
       loadMeetingsForMonth();
     }
@@ -1775,7 +1865,7 @@
       if (btn.dataset.tab === 'reportTab') {
         btn.textContent = (role === 'report_admin')
           ? '① 月報出力・年度切り替え管理'
-          : '② 月報出力（A3横PDF）';
+          : '③ 月報出力（A3横PDF）';
       }
     });
     document.getElementById('fiscalRolloverCard').classList.toggle('hidden', role !== 'report_admin');
@@ -1815,7 +1905,7 @@
     loadDistrictCases();
   }
 
-  // ② 各区マネージャーページを開く
+  // ② 各区マネージャーページを開く（①管轄区全ケース一覧を初期表示）
   function openManagerPage(ward) {
     appState.role = 'manager';
     appState.currentWard = ward;
@@ -1834,7 +1924,14 @@
     document.getElementById('meetingWard').value = ward;
     document.getElementById('exportSheetSelect').value = `集計_${ward}`;
 
-    configureTabsForRole('manager', 'meetingTab');
+    // 区内地区フィルターを初期化
+    const wardDists = appState.districts.filter(d => d.ward === ward);
+    const distSel = document.getElementById('wardDistrictFilter');
+    distSel.innerHTML = `<option value="">すべての地区（${ward}全域・${wardDists.length}地区）</option>` +
+      wardDists.map(d => `<option value="${d.name}">${d.name}</option>`).join('');
+    document.getElementById('wardCasesHeading').textContent = `${ward} 全ケース一覧（全${wardDists.length}地区）`;
+
+    configureTabsForRole('manager', 'wardCasesTab');
   }
 
   // ③ 月報担当者ページを開く
@@ -2372,7 +2469,162 @@
   document.getElementById('simpleMonthSelect').addEventListener('change', loadDistrictSimpleSummary);
   document.getElementById('reloadSimpleReportBtn').addEventListener('click', loadDistrictSimpleSummary);
 
-  // 会議数（区マネージャー専用）
+  // ① 管轄区 全ケース一覧（区マネージャー専用）
+  async function loadWardAllCases() {
+    if (!appState.currentWard) return;
+    const includeClosed = document.getElementById('wardIncludeClosedCheck').checked;
+    const targetYm = getNowYmClient();
+    setLoading(true, `${appState.currentWard} 全地区のケースを読込中...`);
+    try {
+      const res = await callGas({
+        action: 'getCases',
+        ward: appState.currentWard,
+        district: '',
+        includeClosed,
+        targetYm
+      });
+      if (res.status === 'ok') {
+        appState.wardCases = res.cases || [];
+        buildFiscalCreatedYmOptionsForSelect('wardCreatedYmFilter', appState.wardCases);
+        renderWardCaseList();
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function renderWardCaseList() {
+    const container = document.getElementById('wardCaseListContainer');
+    const summaryBar = document.getElementById('wardCasesSummaryBar');
+    const distFilter = document.getElementById('wardDistrictFilter').value;
+    const kw = document.getElementById('wardCaseFilterInput').value.trim().toLowerCase();
+    const createdYmFilter = normalizeYmClient(document.getElementById('wardCreatedYmFilter').value);
+
+    const list = appState.wardCases
+      .filter(c => {
+        const distOk = !distFilter || c.district === distFilter;
+        const kwOk = !kw
+          || c.caseNo.toLowerCase().includes(kw)
+          || (c.memo && c.memo.toLowerCase().includes(kw))
+          || (c.targetIssues || []).some(t => t.toLowerCase().includes(kw))
+          || (c.situations || []).some(s => s.toLowerCase().includes(kw));
+        const ymOk = !createdYmFilter || normalizeYmClient(c.createdYm || c.createdAt) === createdYmFilter;
+        return distOk && kwOk && ymOk;
+      })
+      .sort((a, b) => getStatusSortRank(a.status) - getStatusSortRank(b.status));
+
+    const contCnt = list.filter(c => c.status === '継続').length;
+    const holdCnt = list.filter(c => c.status === '保留・見守り').length;
+    const closeCnt = list.filter(c => c.status === '終結').length;
+
+    summaryBar.innerHTML = `
+      <div class="kpi-box kpi-cont">
+        <div class="kpi-label">● 継続ケース</div>
+        <div class="kpi-main-num">${contCnt} 件</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">● 保留・見守り</div>
+        <div class="kpi-main-num">${holdCnt} 件</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">● 終結（表示中）</div>
+        <div class="kpi-main-num">${closeCnt} 件</div>
+      </div>
+      <div class="kpi-box kpi-total">
+        <div class="kpi-label">● 表示件数 合計</div>
+        <div class="kpi-main-num">${list.length} 件</div>
+      </div>
+    `;
+
+    if (list.length === 0) {
+      container.innerHTML = `<div style="color:var(--label-tertiary); font-size:1rem; padding:14px;">該当するケースがありません。</div>`;
+      return;
+    }
+
+    container.innerHTML = list.map((c, idx) => {
+      const isClosed = c.status === '終結';
+      const isHold = c.status === '保留・見守り';
+      const badgeClass = isClosed ? 'badge-closed' : (isHold ? 'badge-warn' : '');
+      const mCount = Number(c.monthSupportCount || 0);
+      const monthBadgeClass = mCount > 0 ? 'badge-month-active' : 'badge-month-zero';
+      const createdYmLabel = normalizeYmClient(c.createdYm || c.createdAt) || '-';
+      return `
+        <div class="case-card ${isClosed ? 'closed-item' : ''} ${isHold ? 'hold-item' : ''}" data-caseno="${c.caseNo}">
+          <div style="flex:1; min-width:260px;">
+            <div class="case-title-row">
+              <span class="case-order-no">${idx + 1}</span>
+              <span class="badge-district">${escapeHtml(c.district)}</span>
+              ${renderSupportLevelBadge(c.supportLevel)}
+              <span class="case-no-text">${escapeHtml(c.caseNo)}</span>
+              <span class="badge ${badgeClass}">${escapeHtml(c.status)}</span>
+              <span class="badge">${escapeHtml(c.age || '年齢不明')}</span>
+              <span class="badge ${monthBadgeClass}">今月支援済: ${mCount}回</span>
+            </div>
+            <div class="case-meta-text">
+              初回登録: <strong>${createdYmLabel}</strong> ／ 最終更新: ${normalizeYmClient(c.lastYm)} ／ 対象: ${(c.targetIssues || []).join(', ') || 'なし'}
+            </div>
+            ${c.memo ? `<div class="case-memo-text">メモ: ${escapeHtml(c.memo)}</div>` : ''}
+          </div>
+          <span style="color:var(--sys-blue); font-weight:800; font-size:1rem; margin-left:auto;">詳細 ＞</span>
+        </div>
+      `;
+    }).join('');
+
+    container.querySelectorAll('.case-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const target = appState.wardCases.find(x => x.caseNo === card.dataset.caseno);
+        if (target) openWardCaseDetailModal(target);
+      });
+    });
+  }
+
+  function openWardCaseDetailModal(c) {
+    document.getElementById('wardModalCaseTitle').innerHTML =
+      `<span class="badge-district">${escapeHtml(c.district)}</span>` +
+      `<span>${escapeHtml(c.caseNo)}</span>` +
+      `${renderSupportLevelBadge(c.supportLevel)}`;
+
+    const targetList = (c.targetIssues || []).length > 0 ? c.targetIssues.join('、') : '（未選択）';
+    const sitList = (c.situations || []).length > 0 ? c.situations.join('、') : '（未選択）';
+
+    document.getElementById('wardModalCaseBody').innerHTML = `
+      <table class="detail-kv-table">
+        <tr><th>担当地区</th><td><strong>${escapeHtml(c.ward)} ／ ${escapeHtml(c.district)}</strong></td></tr>
+        <tr><th>ケース番号</th><td><strong>${escapeHtml(c.caseNo)}</strong></td></tr>
+        <tr><th>現在のステータス</th><td><strong>${escapeHtml(c.status)}</strong>（今月支援済：${Number(c.monthSupportCount || 0)}回）</td></tr>
+        <tr><th>支援度（1〜5）</th><td>${renderSupportLevelBadge(c.supportLevel)}</td></tr>
+        <tr><th>初回登録日時</th><td>${escapeHtml(c.createdAt || '-')}</td></tr>
+        <tr><th>最終更新年月</th><td>${escapeHtml(normalizeYmClient(c.lastYm) || '-')}</td></tr>
+        <tr><th>年齢区分</th><td>${escapeHtml(c.age || '不明')}</td></tr>
+        <tr><th>相談経路</th><td>${escapeHtml(c.route || '（未設定）')}</td></tr>
+        <tr><th>関係機関</th><td>${escapeHtml(c.agency || '（なし）')}</td></tr>
+        <tr><th>対象者分類</th><td>${escapeHtml(targetList)}</td></tr>
+        <tr><th>課題分類・支援内容</th><td>${escapeHtml(sitList)}</td></tr>
+        <tr><th>職員用 識別メモ</th><td><strong>${escapeHtml(c.memo || '（記載なし）')}</strong></td></tr>
+      </table>
+    `;
+    const modal = document.getElementById('wardCaseDetailModal');
+    modal.classList.remove('hidden');
+    const sheet = modal.querySelector('.modal-sheet');
+    if (sheet) sheet.scrollTop = 0;
+  }
+
+  function closeWardCaseDetailModal() {
+    document.getElementById('wardCaseDetailModal').classList.add('hidden');
+  }
+
+  document.getElementById('reloadWardCasesBtn').addEventListener('click', loadWardAllCases);
+  document.getElementById('wardIncludeClosedCheck').addEventListener('change', loadWardAllCases);
+  document.getElementById('wardDistrictFilter').addEventListener('change', renderWardCaseList);
+  document.getElementById('wardCaseFilterInput').addEventListener('input', renderWardCaseList);
+  document.getElementById('wardCreatedYmFilter').addEventListener('change', renderWardCaseList);
+  document.getElementById('closeWardCaseModalBtn').addEventListener('click', closeWardCaseDetailModal);
+  document.getElementById('closeWardCaseModalBottomBtn').addEventListener('click', closeWardCaseDetailModal);
+  document.getElementById('wardCaseDetailModal').addEventListener('click', (e) => {
+    if (e.target.id === 'wardCaseDetailModal') closeWardCaseDetailModal();
+  });
+
+  // ② 会議数（区マネージャー専用）
   async function loadMeetingsForMonth() {
     const targetYm = normalizeYmClient(document.getElementById('meetingYm').value) || getNowYmClient();
     document.getElementById('meetingListTitle').textContent = `${targetYm} の入力済み会議数`;
@@ -2431,7 +2683,7 @@
     }
   });
 
-  // 月報出力・年度管理（区マネージャー・月報担当者）
+  // ③ 月報出力・年度管理（区マネージャー・月報担当者）
   document.getElementById('runReportBtn').addEventListener('click', async () => {
     const targetYm = getSelectedReportYm();
     setLoading(true, `${targetYm} の集計表・クロス集計を生成中...`);
@@ -2552,7 +2804,7 @@
   });
 
   function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
 </script>
 </body>
