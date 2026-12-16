@@ -675,19 +675,19 @@
       </div>
 
       <div class="form-group">
-        <label class="field-label">Excel出力対象シート</label>
+        <label class="field-label">PDF出力対象シート（A3横・添付帳票と同一形式）</label>
         <select id="exportSheetSelect">
-          <option value="ALL">全集計シート一括（緑区・中央区・南区・全体・元データ）</option>
-          <option value="集計_緑区">緑区 集計表のみ（集計_緑区）</option>
-          <option value="集計_中央区">中央区 集計表のみ（集計_中央区）</option>
-          <option value="集計_南区">南区 集計表のみ（集計_南区）</option>
-          <option value="集計_全体">相模原市全体 集計表のみ（集計_全体）</option>
+          <option value="ALL">全集計シート一括 PDF（緑区・中央区・南区・全体／全4ページ）</option>
+          <option value="集計_緑区">緑区 集計表のみ（A3横 1ページ）</option>
+          <option value="集計_中央区">中央区 集計表のみ（A3横 1ページ）</option>
+          <option value="集計_南区">南区 集計表のみ（A3横 1ページ）</option>
+          <option value="集計_全体">相模原市全体 集計表のみ（A3横 1ページ）</option>
         </select>
       </div>
 
       <div class="btn-row">
         <button type="button" id="runReportBtn" class="btn btn-outline">スプレッドシート集計表を更新</button>
-        <button type="button" id="downloadExcelBtn" class="btn btn-accent">Excel (.xlsx) をダウンロード</button>
+        <button type="button" id="downloadPdfBtn" class="btn btn-accent">A3横 PDFをダウンロード</button>
       </div>
     </div>
   </div>
@@ -1329,18 +1329,18 @@
     }
   });
 
-  document.getElementById('downloadExcelBtn').addEventListener('click', async () => {
+  document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
     const targetYm = getSelectedReportYm();
     const sheetFilter = document.getElementById('exportSheetSelect').value;
-    setLoading(true, `${targetYm} のExcelファイルを作成中...`);
+    setLoading(true, `${targetYm} のA3横PDFを作成中...`);
     try {
-      const res = await callGas({ action: 'exportExcel', targetYm, sheetFilter });
+      const res = await callGas({ action: 'exportPdf', targetYm, sheetFilter });
       if (res.status === 'ok' && res.file) {
         const byteChars = atob(res.file.base64);
         const byteNums = new Array(byteChars.length);
         for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
         const blob = new Blob([new Uint8Array(byteNums)], {
-          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+          type: 'application/pdf'
         });
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
@@ -1357,7 +1357,7 @@
       setLoading(false);
     }
   });
-
+  
   function escapeHtml(str) {
     return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
