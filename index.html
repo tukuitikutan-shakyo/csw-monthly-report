@@ -273,7 +273,7 @@
       background: var(--bg-secondary);
       transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
-    textarea { min-height: 92px; line-height: 1.55; }
+    textarea { min-height: 82px; line-height: 1.55; }
     select:focus, textarea:focus, input:focus {
       outline: none;
       background: #FFFFFF;
@@ -395,10 +395,40 @@
     }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
+    /* 支援度クイックフィルタピル（区マネージャー用） */
+    .quick-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .qf-pill {
+      min-height: 36px;
+      padding: 5px 13px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      color: var(--label-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .qf-pill:hover {
+      background: var(--bg-fill-secondary);
+      color: var(--label-primary);
+    }
+    .qf-pill.active {
+      background: var(--sys-blue);
+      border-color: var(--sys-blue);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
     .case-list {
       display: grid;
       gap: 10px;
-      max-height: 580px;
+      max-height: 620px;
       overflow-y: auto;
       margin-top: 12px;
       padding: 2px;
@@ -425,6 +455,10 @@
     .case-card.selected {
       border: 1.5px solid var(--sys-green);
       background: var(--sys-green-tint);
+    }
+    .case-card.urgent-item {
+      border-left: 5px solid var(--sys-red);
+      background: #FFF9F9;
     }
     .case-card.hold-item { border-left: 4px solid var(--sys-orange); }
     .case-card.closed-item {
@@ -457,17 +491,75 @@
       letter-spacing: 0.01em;
     }
     .case-meta-text {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--label-tertiary);
       margin-top: 5px;
       line-height: 1.55;
     }
     .case-memo-text {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--label-primary);
       margin-top: 3px;
     }
+
+    /* 次回やることメモのバルーン（吹き出し）表示 */
+    .next-action-balloon {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-top: 9px;
+      padding: 7px 12px;
+      background: #FFF8E6;
+      border: 1px solid #F5C26B;
+      border-radius: 10px;
+      color: #6B3D00;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      max-width: 100%;
+    }
+    .next-action-balloon::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 18px;
+      width: 10px;
+      height: 10px;
+      background: #FFF8E6;
+      border-left: 1px solid #F5C26B;
+      border-top: 1px solid #F5C26B;
+      transform: rotate(45deg);
+    }
+    .next-action-balloon-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #8A4D00;
+      background: rgba(245, 194, 107, 0.35);
+      padding: 1px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* 期限アラートバッジ */
+    .due-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .due-urgent { background: #D70015; color: #FFFFFF; }
+    .due-overdue { background: #FFE3E3; color: #A61111; border: 1px solid #FF8787; }
+    .due-soon { background: #FFF3BF; color: #8A5300; border: 1px solid #FFD43B; }
+    .due-ok { background: #E9F7EC; color: #19692C; border: 1px solid #A9DFB4; }
+    .due-close { background: #F3EBFC; color: #5B2C8E; border: 1px solid #D0BFFF; }
 
     .badge-district {
       display: inline-flex;
@@ -481,6 +573,7 @@
       border: 1px solid rgba(0, 122, 255, 0.25);
     }
 
+    /* 支援度バッジ（1=緊急 〜 6=終結判断） */
     .badge-level {
       display: inline-flex;
       align-items: center;
@@ -491,12 +584,32 @@
       border-radius: 7px;
       letter-spacing: 0.02em;
     }
-    .badge-level-1 { background: #F1F3F5; color: #495057; border: 1px solid #CED4DA; }
-    .badge-level-2 { background: #E7F5FF; color: #1864AB; border: 1px solid #A5D8FF; }
+    .badge-level-1 { background: #D70015; color: #FFFFFF; border: 1px solid #B00010; }
+    .badge-level-2 { background: #FFF1E0; color: #B84A00; border: 1px solid #FFC078; }
     .badge-level-3 { background: #FFF9DB; color: #8F5B00; border: 1px solid #FFE066; }
-    .badge-level-4 { background: #FFF0F6; color: #A61E4D; border: 1px solid #FAA2C1; }
-    .badge-level-5 { background: #D70015; color: #FFFFFF; border: 1px solid #B00010; }
+    .badge-level-4 { background: #E7F5FF; color: #1864AB; border: 1px solid #A5D8FF; }
+    .badge-level-5 { background: #EBFBEE; color: #2B6E3A; border: 1px solid #B2F2BB; }
+    .badge-level-6 { background: #F3EBFC; color: #5B2C8E; border: 1px solid #D0BFFF; }
     .badge-level-none { background: #F8F9FA; color: #868E96; border: 1px dashed #CED4DA; font-weight: 400; }
+
+    /* 支援度ガイドボックス（モーダル内自動表示） */
+    .level-guide-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--sys-blue);
+      border-radius: 11px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+    .level-guide-box.lv-1 { border-left-color: #D70015; background: #FFF5F5; }
+    .level-guide-box.lv-2 { border-left-color: #D96600; background: #FFF8F0; }
+    .level-guide-box.lv-3 { border-left-color: #D49A00; background: #FFFDF0; }
+    .level-guide-box.lv-4 { border-left-color: #1864AB; background: #F4F9FF; }
+    .level-guide-box.lv-5 { border-left-color: #2B6E3A; background: #F4FBF5; }
+    .level-guide-box.lv-6 { border-left-color: #5B2C8E; background: #F9F5FE; }
+    .level-guide-row { margin-top: 2px; }
 
     .modal-controls-bar {
       display: flex;
@@ -545,12 +658,12 @@
       gap: 4px;
     }
     .level-opt-btn {
-      min-width: 34px;
+      min-width: 32px;
       min-height: 34px;
       border: 1px solid var(--border-subtle);
       border-radius: 7px;
       background: var(--bg-secondary);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--label-primary);
       cursor: pointer;
@@ -565,6 +678,12 @@
       color: #FFFFFF;
       border-color: var(--sys-blue);
     }
+    .level-opt-btn[data-level="1"].active { background: #D70015; border-color: #D70015; }
+    .level-opt-btn[data-level="2"].active { background: #D96600; border-color: #D96600; }
+    .level-opt-btn[data-level="3"].active { background: #C48F00; border-color: #C48F00; }
+    .level-opt-btn[data-level="4"].active { background: #1864AB; border-color: #1864AB; }
+    .level-opt-btn[data-level="5"].active { background: #2B6E3A; border-color: #2B6E3A; }
+    .level-opt-btn[data-level="6"].active { background: #5B2C8E; border-color: #5B2C8E; }
 
     .kpi-grid {
       display: grid;
@@ -649,7 +768,7 @@
       box-shadow: var(--shadow-modal);
     }
     .modal.modal-sheet {
-      max-width: 920px;
+      max-width: 940px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
@@ -661,7 +780,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(242, 242, 247, 0.9);
+      background: rgba(242, 242, 247, 0.92);
       backdrop-filter: saturate(180%) blur(16px);
       -webkit-backdrop-filter: saturate(180%) blur(16px);
       margin: 0 -22px 16px;
@@ -920,7 +1039,7 @@
   </div>
 </div>
 
-<!-- 役割別パスコード認証モーダル（地区・役割ボタンを押したときに表示） -->
+<!-- 役割別パスコード認証モーダル -->
 <div id="authModal" class="modal-backdrop hidden">
   <div class="modal">
     <h2 id="authModalTitle" style="margin-top:0; font-size:1.12rem;">職員認証</h2>
@@ -942,7 +1061,7 @@
   <div id="loadingText">通信中...</div>
 </div>
 
-<!-- 画面A：起動時の初期表示ポータル（地区・マネージャー・月報担当者） -->
+<!-- 画面A：起動時の初期表示ポータル -->
 <div id="rolePortal" class="container">
   <div class="card">
     <h2>1. 各地区担当者ページ（全22地区）</h2>
@@ -1037,6 +1156,10 @@
           <input type="text" id="newMemoInput" placeholder="例：KRさん ごみ屋敷">
         </div>
       </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="field-label">次回までにやることメモ（一覧のバルーンに表示）</label>
+        <input type="text" id="newNextActionInput" placeholder="例：来週、民生委員へ安否確認の連絡をする">
+      </div>
     </div>
 
     <div class="card">
@@ -1064,14 +1187,14 @@
   <!-- タブ2（地区担当）：継続・保留・終結 入力 -->
   <div id="contTab" class="hidden">
     <div class="card">
-      <h2>1. 継続ケース一覧（入力した順 ／ 保留・見守りは下段）</h2>
+      <h2>1. 継続ケース一覧（優先度順：1緊急 → 6終結判断）</h2>
       <div class="notice">
-        ケースをタップすると入力画面が開きます。キーワードまたは<strong>初回登録月（4月〜翌3月）</strong>で絞り込みができます。
+        支援度 <strong>1（緊急）→ 6（終結判断）→ 未設定</strong> の順に表示しています。ケースをタップすると入力画面が開きます。
       </div>
 
       <div class="filter-bar">
         <div>
-          <label class="field-label">キーワード検索（ケース番号・メモ）</label>
+          <label class="field-label">キーワード検索（ケース番号・メモ・次回やること）</label>
           <input type="text" id="caseFilterInput" placeholder="ケース番号やメモで絞り込み...">
         </div>
         <div>
@@ -1092,6 +1215,7 @@
       <input type="hidden" id="selectedCaseNo">
     </div>
 
+    <!-- 継続・更新モーダル -->
     <div id="contDetailArea" class="modal-backdrop hidden">
       <div class="modal modal-sheet">
         <div class="modal-sheet-header">
@@ -1110,10 +1234,23 @@
                 <button type="button" class="level-opt-btn" data-level="3">3</button>
                 <button type="button" class="level-opt-btn" data-level="4">4</button>
                 <button type="button" class="level-opt-btn" data-level="5">5</button>
+                <button type="button" class="level-opt-btn" data-level="6">6</button>
               </div>
               <input type="hidden" id="modalSupportLevelInput" value="">
             </div>
             <button type="button" id="closeContModalBtn" class="btn btn-outline btn-sm">閉じる</button>
+          </div>
+        </div>
+
+        <!-- 支援度 1〜6 の目安ガイド自動表示 -->
+        <div id="contSupportLevelGuide" class="level-guide-box hidden"></div>
+
+        <!-- 次回までにやることメモ（単独保存ボタン付き） -->
+        <div class="card" style="padding:14px 18px; margin-bottom:14px;">
+          <label class="field-label" style="color:#8A4D00; font-weight:600;">次回までにやることメモ（一覧のバルーンに表示）</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="contNextActionInput" style="flex:1; min-width:220px;" placeholder="例：〇〇さんへ訪問連絡、包括へ状況確認 など">
+            <button type="button" id="saveContNextActionBtn" class="btn btn-outline btn-sm" style="min-height:44px; white-space:nowrap;">メモだけ保存</button>
           </div>
         </div>
 
@@ -1300,10 +1437,20 @@
     <div class="card">
       <h2 id="wardCasesHeading">管轄区 全ケース一覧</h2>
       <div class="notice">
-        担当区内の<strong>すべての地区のケース</strong>が一覧表示されています。ケースをタップすると詳細内容の確認と<strong>支援度（1〜5）の直接変更</strong>ができます。
+        担当区内の<strong>すべての地区のケース</strong>を優先度順（1:緊急 → 6:終結判断）で表示しています。ケースをタップすると詳細確認・<strong>支援度（1〜6）変更</strong>・<strong>次回やることメモの編集</strong>ができます。
       </div>
 
       <div id="wardCasesSummaryBar" class="kpi-grid" style="margin-bottom:14px;"></div>
+
+      <!-- 支援度ワンタップ絞り込み -->
+      <div class="quick-filter-pills" id="wardLevelFilterPills">
+        <button type="button" class="qf-pill active" data-lvfilter="all">すべて</button>
+        <button type="button" class="qf-pill" data-lvfilter="urgent">緊急・要注意（1・2）</button>
+        <button type="button" class="qf-pill" data-lvfilter="review">方針検討中（3・4）</button>
+        <button type="button" class="qf-pill" data-lvfilter="watch">気になる人リスト（5）</button>
+        <button type="button" class="qf-pill" data-lvfilter="closewait">終結判断待ち（6）</button>
+        <button type="button" class="qf-pill" data-lvfilter="unset">未設定</button>
+      </div>
 
       <div class="filter-bar-4">
         <div>
@@ -1331,6 +1478,7 @@
       <div id="wardCaseListContainer" class="case-list"></div>
     </div>
 
+    <!-- 区マネージャー向け ケース詳細＆支援度変更＆次回やることメモモーダル -->
     <div id="wardCaseDetailModal" class="modal-backdrop hidden">
       <div class="modal modal-sheet">
         <div class="modal-sheet-header">
@@ -1344,12 +1492,24 @@
                 <button type="button" class="level-opt-btn" data-level="3">3</button>
                 <button type="button" class="level-opt-btn" data-level="4">4</button>
                 <button type="button" class="level-opt-btn" data-level="5">5</button>
+                <button type="button" class="level-opt-btn" data-level="6">6</button>
               </div>
               <input type="hidden" id="wardModalSupportLevelInput" value="">
             </div>
             <button type="button" id="closeWardCaseModalBtn" class="btn btn-outline btn-sm">閉じる</button>
           </div>
         </div>
+
+        <div id="wardModalLevelGuide" class="level-guide-box hidden"></div>
+
+        <div class="card" style="padding:14px 18px; margin-bottom:14px;">
+          <label class="field-label" style="color:#8A4D00; font-weight:600;">次回までにやることメモ（一覧のバルーンに表示）</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="wardNextActionInput" style="flex:1; min-width:220px;" placeholder="例：次回チーム検討会で終結を判断する など">
+            <button type="button" id="saveWardNextActionBtn" class="btn btn-accent btn-sm" style="min-height:44px; width:auto; white-space:nowrap;">メモを保存</button>
+          </div>
+        </div>
+
         <div class="card" id="wardModalCaseBody"></div>
         <button type="button" id="closeWardCaseModalBottomBtn" class="btn btn-primary" style="min-height:50px;">一覧へ戻る</button>
       </div>
@@ -1528,7 +1688,52 @@
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbzWcHT8XFklIp4GMoKmR2SapXyMMpJJq-zUQUWHrgzboq3NM7P33nswdWFtd3j1UYmU6w/exec';
 
-  // 起動時に認証なしで地区選択ポータルを描画するための内蔵マスタ
+  // CSW個別ケースにおけるケース管理の目安（素案）に基づく定義
+  const SUPPORT_LEVEL_GUIDES = {
+    1: {
+      short: '緊急',
+      situation: '生命・身体への危険性が疑われる',
+      action: '行政や警察・消防等他の機関へつなぐ',
+      note: '最優先で関係機関と緊急連携',
+      dueDays: 0
+    },
+    2: {
+      short: '1週間以内',
+      situation: '他機関とのつながりは不明であるが、安否が気遣われる',
+      action: '概ね1週間以内に再度対応を検討',
+      note: '関係機関等に対し情報収集・共有を行う',
+      dueDays: 7
+    },
+    3: {
+      short: '1か月以内',
+      situation: '緊急性はないが、今後の対応方針判断のための情報収集が必要／支援の俎上に十分乗っていない',
+      action: '概ね1か月以内に再度対応方針を検討',
+      note: '情報収集・共有、関係形成を目的としたアウトリーチ、必要に応じGSVに諮る',
+      dueDays: 30
+    },
+    4: {
+      short: '3か月以内',
+      situation: '機関による支援や福祉サービス等の利用につながっているが不全感がある（生きがいや役割づくり等）',
+      action: '概ね3か月以内に再度対応方針を確認（必要に応じ再検討）',
+      note: 'アウトリーチ、必要に応じGSVに諮る、地域への周知・啓発フィードバック',
+      dueDays: 90
+    },
+    5: {
+      short: '気になる人',
+      situation: '緊急性はなく、生きがいや役割づくり等のニーズがない、あるいはすぐには結びつかない',
+      action: '気になる人リストにリストアップし、3か月後に再検討',
+      note: '定期的な声掛け等の伴走支援、区単位で共有・分析する',
+      dueDays: 90
+    },
+    6: {
+      short: '終結判断',
+      situation: '転居・他界／生きがいや役割づくりが達成された',
+      action: 'チーム打ち合わせにて終結を判断',
+      note: '地域課題の共有・資源づくりに向け組織的な取り組みにつなげる',
+      dueDays: null
+    }
+  };
+
   const DEFAULT_DISTRICTS = [
     { ward: '緑区', name: '橋本地区', short: '橋本', order: 1 },
     { ward: '緑区', name: '大沢地区', short: '大沢', order: 2 },
@@ -1560,16 +1765,18 @@
       manager: sessionStorage.getItem('csw_pass_manager') || '',
       report_admin: sessionStorage.getItem('csw_pass_report_admin') || ''
     },
-    pendingAuthTarget: null, // { role, ward, district, label }
+    pendingAuthTarget: null,
     districts: DEFAULT_DISTRICTS.slice(),
     items: null,
     fiscalYears: [],
-    role: '', // 'district' | 'manager' | 'report_admin'
+    role: '',
     currentWard: '',
     currentDistrict: '',
     loadedCases: [],
     wardCases: [],
+    wardLevelFilter: 'all',
     activeWardCaseNo: '',
+    clearContLevelFlag: false,
     optionsInitialized: false
   };
 
@@ -1588,6 +1795,14 @@
     const m = s.match(/^(\d{4})-(\d{1,2})/);
     if (m) return `${m[1]}-${('0' + m[2]).slice(-2)}`;
     return s;
+  }
+
+  function normalizeDateYmdClient(val) {
+    if (!val) return '';
+    const s = String(val).trim().replace(/\//g, '-');
+    const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return `${m[1]}-${('0' + m[2]).slice(-2)}-${('0' + m[3]).slice(-2)}`;
+    return '';
   }
 
   function showInlineError(elId, msg) {
@@ -1623,6 +1838,98 @@
     document.getElementById('newRegDateTime').value = dtVal;
     document.getElementById('newTargetYm').value = ymVal;
     document.getElementById('meetingYm').value = ymVal;
+  }
+
+  function renderSupportLevelBadge(level) {
+    const lv = Number(level || 0);
+    if (lv >= 1 && lv <= 6) {
+      const g = SUPPORT_LEVEL_GUIDES[lv];
+      return `<span class="badge-level badge-level-${lv}">支援度 ${lv}（${g.short}）</span>`;
+    }
+    return `<span class="badge-level badge-level-none">支援度 未設定</span>`;
+  }
+
+  function renderSupportLevelGuideBox(boxId, level, updatedAt) {
+    const el = document.getElementById(boxId);
+    if (!el) return;
+    const lv = Number(level || 0);
+    if (lv < 1 || lv > 6) {
+      el.className = 'level-guide-box hidden';
+      el.innerHTML = '';
+      return;
+    }
+    const g = SUPPORT_LEVEL_GUIDES[lv];
+    const dateText = updatedAt ? `（支援度変更日：${escapeHtml(updatedAt)}）` : '';
+    el.className = `level-guide-box lv-${lv}`;
+    el.innerHTML = `
+      <div><strong>支援度 ${lv}：${g.short}</strong> ${dateText}</div>
+      <div class="level-guide-row">・<strong>状況：</strong>${g.situation}</div>
+      <div class="level-guide-row">・<strong>対応：</strong>${g.action}</div>
+      <div class="level-guide-row">・<strong>備考：</strong>${g.note}</div>
+    `;
+  }
+
+  // 支援度変更日（N列）基準の期限アラート計算
+  function computeDueBadgeHtml(c) {
+    if (c.status === '終結') return '';
+    const lv = Number(c.supportLevel || 0);
+    if (lv === 1) {
+      return `<span class="due-badge due-urgent">緊急対応（即時）</span>`;
+    }
+    if (lv === 6) {
+      return `<span class="due-badge due-close">チーム打合せで終結判断</span>`;
+    }
+    const g = SUPPORT_LEVEL_GUIDES[lv];
+    if (!g || g.dueDays === null) return '';
+
+    const baseDateStr = normalizeDateYmdClient(c.supportLevelUpdatedAt);
+    if (!baseDateStr) {
+      return `<span class="due-badge due-soon">基準日未設定</span>`;
+    }
+    const baseParts = baseDateStr.split('-').map(Number);
+    const baseDate = new Date(baseParts[0], baseParts[1] - 1, baseParts[2]);
+    const today = new Date();
+    const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const dueDate = new Date(baseDate.getTime() + g.dueDays * 86400000);
+    const diffDays = Math.round((dueDate.getTime() - todayStart.getTime()) / 86400000);
+
+    if (diffDays < 0) {
+      return `<span class="due-badge due-overdue">期限超過（${Math.abs(diffDays)}日）</span>`;
+    }
+    if (diffDays === 0) {
+      return `<span class="due-badge due-overdue">本日確認期限</span>`;
+    }
+    if ((lv === 2 && diffDays <= 2) || (lv >= 3 && diffDays <= 7)) {
+      return `<span class="due-badge due-soon">期限まであと${diffDays}日</span>`;
+    }
+    return `<span class="due-badge due-ok">次回目安あと${diffDays}日</span>`;
+  }
+
+  function renderNextActionBalloon(memo) {
+    const text = String(memo || '').trim();
+    if (!text) return '';
+    return `
+      <div>
+        <div class="next-action-balloon">
+          <span class="next-action-balloon-tag">次回やること</span>
+          <span>${escapeHtml(text)}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function sortCasesByPriority(a, b) {
+    const closedA = a.status === '終結' ? 1 : 0;
+    const closedB = b.status === '終結' ? 1 : 0;
+    if (closedA !== closedB) return closedA - closedB;
+
+    const lvA = (a.supportLevel >= 1 && a.supportLevel <= 6) ? a.supportLevel : 99;
+    const lvB = (b.supportLevel >= 1 && b.supportLevel <= 6) ? b.supportLevel : 99;
+    if (lvA !== lvB) return lvA - lvB;
+
+    const dateA = normalizeDateYmdClient(a.supportLevelUpdatedAt) || '9999-99-99';
+    const dateB = normalizeDateYmdClient(b.supportLevelUpdatedAt) || '9999-99-99';
+    return dateA.localeCompare(dateB);
   }
 
   function buildFiscalCreatedYmOptionsForSelect(selectId, casesSource) {
@@ -1696,33 +2003,103 @@
     const group = document.getElementById(groupId);
     const input = document.getElementById(inputId);
     if (!group || !input) return;
-    const strVal = (val && Number(val) >= 1 && Number(val) <= 5) ? String(Math.round(Number(val))) : '';
+    const strVal = (val && Number(val) >= 1 && Number(val) <= 6) ? String(Math.round(Number(val))) : '';
     input.value = strVal;
     group.querySelectorAll('.level-opt-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.level === strVal);
     });
   }
 
-  setupLevelPicker('modalSupportLevelGroup', 'modalSupportLevelInput');
+  // 地区担当：継続モーダル内の支援度選択（ガイド即時更新）
+  setupLevelPicker('modalSupportLevelGroup', 'modalSupportLevelInput', (lv) => {
+    appState.clearContLevelFlag = (lv === 0);
+    const target = appState.loadedCases.find(x => x.caseNo === document.getElementById('selectedCaseNo').value);
+    const dStr = (target && target.supportLevel === lv) ? target.supportLevelUpdatedAt : '';
+    renderSupportLevelGuideBox('contSupportLevelGuide', lv, dStr);
+  });
 
+  // 区マネージャー：詳細モーダル内の支援度選択（即時保存＋N列自動記録）
   setupLevelPicker('wardModalSupportLevelGroup', 'wardModalSupportLevelInput', async (newLevel) => {
     const caseNo = appState.activeWardCaseNo;
     if (!caseNo) return;
+    const memoVal = document.getElementById('wardNextActionInput').value.trim();
     setLoading(true, '支援度を更新中...');
     try {
       const res = await callGas({
         action: 'updateSupportLevel',
         caseNo: caseNo,
-        supportLevel: newLevel
+        supportLevel: newLevel,
+        nextActionMemo: memoVal
       });
       if (res.status === 'ok') {
         const target = appState.wardCases.find(x => x.caseNo === caseNo);
         if (target) {
           target.supportLevel = res.supportLevel;
+          target.supportLevelUpdatedAt = res.supportLevelUpdatedAt;
+          target.nextActionMemo = res.nextActionMemo;
           renderWardCaseDetailContent(target);
           renderWardCaseList();
         }
         showToast(res.supportLevel ? `支援度 ${res.supportLevel} に更新しました` : '支援度を未設定に戻しました');
+      } else {
+        alert('エラー: ' + res.message);
+      }
+    } catch (e) {
+      alert('通信エラー: ' + (e.message || e));
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // 次回やることメモ単独保存（地区担当モーダル）
+  document.getElementById('saveContNextActionBtn').addEventListener('click', async () => {
+    const caseNo = document.getElementById('selectedCaseNo').value;
+    if (!caseNo) return;
+    const memoVal = document.getElementById('contNextActionInput').value.trim();
+    setLoading(true, '次回やることメモを保存中...');
+    try {
+      const res = await callGas({
+        action: 'updateNextActionMemo',
+        caseNo: caseNo,
+        nextActionMemo: memoVal
+      });
+      if (res.status === 'ok') {
+        const target = appState.loadedCases.find(x => x.caseNo === caseNo);
+        if (target) {
+          target.nextActionMemo = res.nextActionMemo;
+          renderCaseList();
+        }
+        showToast('次回やることメモを保存しました');
+      } else {
+        alert('エラー: ' + res.message);
+      }
+    } catch (e) {
+      alert('通信エラー: ' + (e.message || e));
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // 次回やることメモ単独保存（区マネージャー詳細モーダル）
+  document.getElementById('saveWardNextActionBtn').addEventListener('click', async () => {
+    const caseNo = appState.activeWardCaseNo;
+    if (!caseNo) return;
+    const memoVal = document.getElementById('wardNextActionInput').value.trim();
+    setLoading(true, '次回やることメモを保存中...');
+    try {
+      const res = await callGas({
+        action: 'updateNextActionMemo',
+        caseNo: caseNo,
+        nextActionMemo: memoVal
+      });
+      if (res.status === 'ok') {
+        const target = appState.wardCases.find(x => x.caseNo === caseNo);
+        if (target) {
+          target.nextActionMemo = res.nextActionMemo;
+          renderWardCaseDetailContent(target);
+          renderWardCaseList();
+        }
+        showToast('次回やることメモを保存しました');
       } else {
         alert('エラー: ' + res.message);
       }
@@ -1897,9 +2274,7 @@
       } else {
         appState.rolePasscodes[target.role] = '';
         sessionStorage.removeItem(`csw_pass_${target.role}`);
-        if (isSilentRetry) {
-          openAuthModalForTarget(target);
-        }
+        if (isSilentRetry) openAuthModalForTarget(target);
         const errEl = document.getElementById('authError');
         errEl.textContent = res.message || 'パスコードが違います';
         errEl.style.display = 'block';
@@ -1958,7 +2333,6 @@
       if (res.status === 'ok') {
         appState.rolePasscodes.report_admin = res.passcodes.report_admin;
         sessionStorage.setItem('csw_pass_report_admin', res.passcodes.report_admin);
-        // 地区・マネージャーのキャッシュを破棄して再認証を促す
         if (appState.rolePasscodes.district !== res.passcodes.district) {
           appState.rolePasscodes.district = '';
           sessionStorage.removeItem('csw_pass_district');
@@ -2152,6 +2526,11 @@
       wardDists.map(d => `<option value="${d.name}">${d.name}</option>`).join('');
     document.getElementById('wardCasesHeading').textContent = `${ward} 全ケース一覧（全${wardDists.length}地区）`;
 
+    appState.wardLevelFilter = 'all';
+    document.querySelectorAll('#wardLevelFilterPills .qf-pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.lvfilter === 'all');
+    });
+
     configureTabsForRole('manager', 'wardCasesTab');
   }
 
@@ -2303,20 +2682,6 @@
   document.getElementById('caseFilterInput').addEventListener('input', renderCaseList);
   document.getElementById('caseCreatedYmFilter').addEventListener('change', renderCaseList);
 
-  function getStatusSortRank(status) {
-    if (status === '保留・見守り') return 1;
-    if (status === '終結') return 2;
-    return 0;
-  }
-
-  function renderSupportLevelBadge(level) {
-    const lv = Number(level || 0);
-    if (lv >= 1 && lv <= 5) {
-      return `<span class="badge-level badge-level-${lv}">支援度 ${lv}</span>`;
-    }
-    return `<span class="badge-level badge-level-none">支援度 未設定</span>`;
-  }
-
   function renderCaseList() {
     const container = document.getElementById('caseListContainer');
     const kw = document.getElementById('caseFilterInput').value.trim().toLowerCase();
@@ -2325,11 +2690,14 @@
 
     const list = appState.loadedCases
       .filter(c => {
-        const kwOk = !kw || c.caseNo.toLowerCase().includes(kw) || (c.memo && c.memo.toLowerCase().includes(kw));
+        const kwOk = !kw
+          || c.caseNo.toLowerCase().includes(kw)
+          || (c.memo && c.memo.toLowerCase().includes(kw))
+          || (c.nextActionMemo && c.nextActionMemo.toLowerCase().includes(kw));
         const ymOk = !createdYmFilter || normalizeYmClient(c.createdYm || c.createdAt) === createdYmFilter;
         return kwOk && ymOk;
       })
-      .sort((a, b) => getStatusSortRank(a.status) - getStatusSortRank(b.status));
+      .sort(sortCasesByPriority);
 
     if (list.length === 0) {
       container.innerHTML = `<div style="color:var(--label-tertiary); font-size:0.94rem; padding:14px;">${appState.currentDistrict} に該当するケースがありません。</div>`;
@@ -2339,26 +2707,32 @@
     container.innerHTML = list.map((c, idx) => {
       const isClosed = c.status === '終結';
       const isHold = c.status === '保留・見守り';
+      const isUrgent = !isClosed && Number(c.supportLevel) === 1;
       const isSelected = c.caseNo === currentSelected;
       const badgeClass = isClosed ? 'badge-closed' : (isHold ? 'badge-warn' : '');
       const mCount = Number(c.monthSupportCount || 0);
       const monthBadgeClass = mCount > 0 ? 'badge-month-active' : 'badge-month-zero';
       const createdYmLabel = normalizeYmClient(c.createdYm || c.createdAt) || '-';
+      const lvDateLabel = normalizeDateYmdClient(c.supportLevelUpdatedAt);
       return `
-        <div class="case-card ${isClosed ? 'closed-item' : ''} ${isHold ? 'hold-item' : ''} ${isSelected ? 'selected' : ''}" data-caseno="${c.caseNo}">
+        <div class="case-card ${isUrgent ? 'urgent-item' : ''} ${isClosed ? 'closed-item' : ''} ${isHold ? 'hold-item' : ''} ${isSelected ? 'selected' : ''}" data-caseno="${c.caseNo}">
           <div style="flex:1; min-width:250px;">
             <div class="case-title-row">
               <span class="case-order-no">${idx + 1}</span>
               ${renderSupportLevelBadge(c.supportLevel)}
-              <span class="case-no-text">${c.caseNo}</span>
-              <span class="badge ${badgeClass}">${c.status}</span>
-              <span class="badge">${c.age || '年齢不明'}</span>
+              ${computeDueBadgeHtml(c)}
+              <span class="case-no-text">${escapeHtml(c.caseNo)}</span>
+              <span class="badge ${badgeClass}">${escapeHtml(c.status)}</span>
+              <span class="badge">${escapeHtml(c.age || '年齢不明')}</span>
               <span class="badge ${monthBadgeClass}">今月支援済: ${mCount}回</span>
             </div>
             <div class="case-meta-text">
-              初回登録: <strong style="font-weight:600; color:var(--label-secondary);">${createdYmLabel}</strong> ／ 最終更新: ${normalizeYmClient(c.lastYm)} ／ 対象: ${(c.targetIssues || []).join(', ') || 'なし'}
+              初回登録: <strong style="font-weight:600; color:var(--label-secondary);">${createdYmLabel}</strong>
+              ${lvDateLabel ? ` ／ 支援度変更日: ${lvDateLabel}` : ''}
+              ／ 対象: ${(c.targetIssues || []).join(', ') || 'なし'}
             </div>
             ${c.memo ? `<div class="case-memo-text">メモ: ${escapeHtml(c.memo)}</div>` : ''}
+            ${renderNextActionBalloon(c.nextActionMemo)}
           </div>
           <span style="color:var(--sys-green-dark); font-weight:600; font-size:0.9rem; margin-left:auto;">${isClosed ? '復活選択 ＞' : '入力 ＞'}</span>
         </div>
@@ -2376,9 +2750,12 @@
   }
 
   function applyCaseToContForm(c) {
+    appState.clearContLevelFlag = false;
     document.getElementById('selectedCaseNo').value = c.caseNo;
     document.getElementById('modalSupportCountInput').value = 1;
     setLevelPickerValue('modalSupportLevelGroup', 'modalSupportLevelInput', c.supportLevel || '');
+    renderSupportLevelGuideBox('contSupportLevelGuide', c.supportLevel || 0, c.supportLevelUpdatedAt || '');
+    document.getElementById('contNextActionInput').value = c.nextActionMemo || '';
 
     document.getElementById('modalCaseTitle').innerHTML =
       `<span>${escapeHtml(c.caseNo)}</span>` +
@@ -2420,6 +2797,7 @@
     document.getElementById('newAgencySelect').value = '';
     document.getElementById('newAgeSelect').value = '';
     document.getElementById('newMemoInput').value = '';
+    document.getElementById('newNextActionInput').value = '';
     document.querySelectorAll('.newTargetCheck, .newSituationCheck').forEach(chk => chk.checked = false);
     ['newRouteOtherBox', 'newAgencyOtherBox', 'newTargetOtherBox', 'newSituationOtherBox'].forEach(id => {
       document.getElementById(id).classList.remove('show');
@@ -2432,8 +2810,11 @@
 
   function resetContForm() {
     showInlineError('contErrorBanner', '');
+    appState.clearContLevelFlag = false;
     document.getElementById('selectedCaseNo').value = '';
+    document.getElementById('contNextActionInput').value = '';
     setLevelPickerValue('modalSupportLevelGroup', 'modalSupportLevelInput', '');
+    renderSupportLevelGuideBox('contSupportLevelGuide', 0, '');
     document.querySelectorAll('#caseListContainer .case-card').forEach(el => el.classList.remove('selected'));
     document.getElementById('contDetailArea').classList.add('hidden');
     document.querySelector('input[name="contCategory"][value="継続"]').checked = true;
@@ -2488,6 +2869,7 @@
         includeClosed: document.getElementById('includeClosedCheck').checked,
         supportCount,
         supportLevel: 0,
+        nextActionMemo: document.getElementById('newNextActionInput').value.trim(),
         targetIssues,
         targetOtherText: document.getElementById('newTargetOtherText').value.trim(),
         situations,
@@ -2577,6 +2959,8 @@
         includeClosed,
         supportCount,
         supportLevel,
+        clearSupportLevel: appState.clearContLevelFlag,
+        nextActionMemo: document.getElementById('contNextActionInput').value.trim(),
         targetIssues,
         targetOtherText: document.getElementById('contTargetOtherText').value.trim(),
         situations,
@@ -2682,6 +3066,17 @@
   document.getElementById('simpleMonthSelect').addEventListener('change', loadDistrictSimpleSummary);
   document.getElementById('reloadSimpleReportBtn').addEventListener('click', loadDistrictSimpleSummary);
 
+  // 区マネージャー：支援度ワンタップフィルタ
+  document.querySelectorAll('#wardLevelFilterPills .qf-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      appState.wardLevelFilter = pill.dataset.lvfilter;
+      document.querySelectorAll('#wardLevelFilterPills .qf-pill').forEach(p => {
+        p.classList.toggle('active', p === pill);
+      });
+      renderWardCaseList();
+    });
+  });
+
   async function loadWardAllCases() {
     if (!appState.currentWard) return;
     const includeClosed = document.getElementById('wardIncludeClosedCheck').checked;
@@ -2705,6 +3100,16 @@
     }
   }
 
+  function matchWardLevelFilter(c, filterKey) {
+    const lv = Number(c.supportLevel || 0);
+    if (filterKey === 'urgent') return lv === 1 || lv === 2;
+    if (filterKey === 'review') return lv === 3 || lv === 4;
+    if (filterKey === 'watch') return lv === 5;
+    if (filterKey === 'closewait') return lv === 6;
+    if (filterKey === 'unset') return lv === 0;
+    return true;
+  }
+
   function renderWardCaseList() {
     const container = document.getElementById('wardCaseListContainer');
     const summaryBar = document.getElementById('wardCasesSummaryBar');
@@ -2715,24 +3120,26 @@
     const list = appState.wardCases
       .filter(c => {
         const distOk = !distFilter || c.district === distFilter;
+        const lvOk = matchWardLevelFilter(c, appState.wardLevelFilter);
         const kwOk = !kw
           || c.caseNo.toLowerCase().includes(kw)
           || (c.memo && c.memo.toLowerCase().includes(kw))
+          || (c.nextActionMemo && c.nextActionMemo.toLowerCase().includes(kw))
           || (c.targetIssues || []).some(t => t.toLowerCase().includes(kw))
           || (c.situations || []).some(s => s.toLowerCase().includes(kw));
         const ymOk = !createdYmFilter || normalizeYmClient(c.createdYm || c.createdAt) === createdYmFilter;
-        return distOk && kwOk && ymOk;
+        return distOk && lvOk && kwOk && ymOk;
       })
-      .sort((a, b) => getStatusSortRank(a.status) - getStatusSortRank(b.status));
+      .sort(sortCasesByPriority);
 
-    const contCnt = list.filter(c => c.status === '継続').length;
-    const holdCnt = list.filter(c => c.status === '保留・見守り').length;
-    const closeCnt = list.filter(c => c.status === '終結').length;
+    const urgentCnt = list.filter(c => c.status !== '終結' && (c.supportLevel === 1 || c.supportLevel === 2)).length;
+    const watchCnt = list.filter(c => c.status !== '終結' && c.supportLevel === 5).length;
+    const closeWaitCnt = list.filter(c => c.status !== '終結' && c.supportLevel === 6).length;
 
     summaryBar.innerHTML = `
-      <div class="kpi-box kpi-cont"><div class="kpi-label">● 継続ケース</div><div class="kpi-main-num">${contCnt} 件</div></div>
-      <div class="kpi-box"><div class="kpi-label">● 保留・見守り</div><div class="kpi-main-num">${holdCnt} 件</div></div>
-      <div class="kpi-box"><div class="kpi-label">● 終結（表示中）</div><div class="kpi-main-num">${closeCnt} 件</div></div>
+      <div class="kpi-box kpi-new"><div class="kpi-label">● 緊急・要注意（1・2）</div><div class="kpi-main-num">${urgentCnt} 件</div></div>
+      <div class="kpi-box kpi-cont"><div class="kpi-label">● 気になる人リスト（5）</div><div class="kpi-main-num">${watchCnt} 件</div></div>
+      <div class="kpi-box"><div class="kpi-label">● 終結判断待ち（6）</div><div class="kpi-main-num">${closeWaitCnt} 件</div></div>
       <div class="kpi-box kpi-total"><div class="kpi-label">● 表示件数 合計</div><div class="kpi-main-num">${list.length} 件</div></div>
     `;
 
@@ -2744,26 +3151,32 @@
     container.innerHTML = list.map((c, idx) => {
       const isClosed = c.status === '終結';
       const isHold = c.status === '保留・見守り';
+      const isUrgent = !isClosed && Number(c.supportLevel) === 1;
       const badgeClass = isClosed ? 'badge-closed' : (isHold ? 'badge-warn' : '');
       const mCount = Number(c.monthSupportCount || 0);
       const monthBadgeClass = mCount > 0 ? 'badge-month-active' : 'badge-month-zero';
       const createdYmLabel = normalizeYmClient(c.createdYm || c.createdAt) || '-';
+      const lvDateLabel = normalizeDateYmdClient(c.supportLevelUpdatedAt);
       return `
-        <div class="case-card ${isClosed ? 'closed-item' : ''} ${isHold ? 'hold-item' : ''}" data-caseno="${c.caseNo}">
+        <div class="case-card ${isUrgent ? 'urgent-item' : ''} ${isClosed ? 'closed-item' : ''} ${isHold ? 'hold-item' : ''}" data-caseno="${c.caseNo}">
           <div style="flex:1; min-width:250px;">
             <div class="case-title-row">
               <span class="case-order-no">${idx + 1}</span>
               <span class="badge-district">${escapeHtml(c.district)}</span>
               ${renderSupportLevelBadge(c.supportLevel)}
+              ${computeDueBadgeHtml(c)}
               <span class="case-no-text">${escapeHtml(c.caseNo)}</span>
               <span class="badge ${badgeClass}">${escapeHtml(c.status)}</span>
               <span class="badge">${escapeHtml(c.age || '年齢不明')}</span>
               <span class="badge ${monthBadgeClass}">今月支援済: ${mCount}回</span>
             </div>
             <div class="case-meta-text">
-              初回登録: <strong style="font-weight:600; color:var(--label-secondary);">${createdYmLabel}</strong> ／ 最終更新: ${normalizeYmClient(c.lastYm)} ／ 対象: ${(c.targetIssues || []).join(', ') || 'なし'}
+              初回登録: <strong style="font-weight:600; color:var(--label-secondary);">${createdYmLabel}</strong>
+              ${lvDateLabel ? ` ／ 支援度変更日: ${lvDateLabel}` : ''}
+              ／ 対象: ${(c.targetIssues || []).join(', ') || 'なし'}
             </div>
             ${c.memo ? `<div class="case-memo-text">メモ: ${escapeHtml(c.memo)}</div>` : ''}
+            ${renderNextActionBalloon(c.nextActionMemo)}
           </div>
           <span style="color:var(--sys-blue); font-weight:600; font-size:0.9rem; margin-left:auto;">詳細・支援度 ＞</span>
         </div>
@@ -2785,6 +3198,8 @@
       `${renderSupportLevelBadge(c.supportLevel)}`;
 
     setLevelPickerValue('wardModalSupportLevelGroup', 'wardModalSupportLevelInput', c.supportLevel || '');
+    renderSupportLevelGuideBox('wardModalLevelGuide', c.supportLevel || 0, c.supportLevelUpdatedAt || '');
+    document.getElementById('wardNextActionInput').value = c.nextActionMemo || '';
 
     const targetList = (c.targetIssues || []).length > 0 ? c.targetIssues.join('、') : '（未選択）';
     const sitList = (c.situations || []).length > 0 ? c.situations.join('、') : '（未選択）';
@@ -2794,7 +3209,8 @@
         <tr><th>担当地区</th><td><strong style="font-weight:600;">${escapeHtml(c.ward)} ／ ${escapeHtml(c.district)}</strong></td></tr>
         <tr><th>ケース番号</th><td><strong style="font-weight:600;">${escapeHtml(c.caseNo)}</strong></td></tr>
         <tr><th>現在のステータス</th><td><strong style="font-weight:600;">${escapeHtml(c.status)}</strong>（今月支援済：${Number(c.monthSupportCount || 0)}回）</td></tr>
-        <tr><th>現在の支援度</th><td>${renderSupportLevelBadge(c.supportLevel)} <span style="font-size:0.82rem; color:var(--label-tertiary); margin-left:6px;">※右上の 1〜5 ボタンで即座に変更できます</span></td></tr>
+        <tr><th>現在の支援度</th><td>${renderSupportLevelBadge(c.supportLevel)} ${computeDueBadgeHtml(c)}</td></tr>
+        <tr><th>支援度変更日</th><td>${escapeHtml(normalizeDateYmdClient(c.supportLevelUpdatedAt) || '（未記録）')}</td></tr>
         <tr><th>初回登録日時</th><td>${escapeHtml(c.createdAt || '-')}</td></tr>
         <tr><th>最終更新年月</th><td>${escapeHtml(normalizeYmClient(c.lastYm) || '-')}</td></tr>
         <tr><th>年齢区分</th><td>${escapeHtml(c.age || '不明')}</td></tr>
@@ -3018,14 +3434,12 @@
     return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
 
-  // 起動時の初期描画（認証モーダルを出さずにポータルを即時表示）
   setDefaultDateTimes();
   initFiscalYearOptions();
   buildFiscalCreatedYmOptions();
   buildFiscalCreatedYmOptionsForSelect('wardCreatedYmFilter', []);
   renderRolePortal();
 
-  // URLハッシュ付きで直接開いた場合は該当役割の認証モーダルを表示
   (function handleInitialHash() {
     const hashVal = decodeURIComponent(location.hash.replace(/^#/, ''));
     if (!hashVal) return;
