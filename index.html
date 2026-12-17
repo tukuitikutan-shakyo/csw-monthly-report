@@ -6,7 +6,6 @@
   <title>相模原市 CSW個別支援 月報入力システム</title>
   <style>
     :root {
-      /* Apple Human Interface Guidelines Refined Light Palette */
       --sys-blue: #007AFF;
       --sys-blue-hover: #0062CC;
       --sys-blue-tint: rgba(0, 122, 255, 0.10);
@@ -26,7 +25,6 @@
       --bg-fill: rgba(120, 120, 128, 0.11);
       --bg-fill-secondary: rgba(120, 120, 128, 0.07);
 
-      /* 読みやすさと洗練された軽やかさを両立したコントラスト */
       --label-primary: #1C1C1E;
       --label-secondary: #48484A;
       --label-tertiary: #6E6E73;
@@ -45,9 +43,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      font-size: 15.5px;
-    }
+    html { font-size: 15.5px; }
 
     body {
       margin: 0;
@@ -59,7 +55,6 @@
       padding-bottom: env(safe-area-inset-bottom, 24px);
     }
 
-    /* Translucent Apple HIG Header */
     header {
       background: rgba(255, 255, 255, 0.85);
       backdrop-filter: saturate(180%) blur(20px);
@@ -142,7 +137,6 @@
       border-bottom: 0.5px solid var(--separator);
     }
 
-    /* Portal Buttons */
     .ward-group { margin-bottom: 22px; }
     .ward-group:last-child { margin-bottom: 4px; }
     .ward-title {
@@ -208,7 +202,6 @@
       color: #FFFFFF;
     }
 
-    /* Segmented Tabs */
     .tabs {
       display: flex;
       background: var(--bg-fill);
@@ -244,6 +237,11 @@
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
     }
     .form-group { margin-bottom: 14px; }
@@ -428,9 +426,7 @@
       border: 1.5px solid var(--sys-green);
       background: var(--sys-green-tint);
     }
-    .case-card.hold-item {
-      border-left: 4px solid var(--sys-orange);
-    }
+    .case-card.hold-item { border-left: 4px solid var(--sys-orange); }
     .case-card.closed-item {
       background: var(--bg-fill-secondary);
       opacity: 0.85;
@@ -473,7 +469,6 @@
       margin-top: 3px;
     }
 
-    /* 地区名バッジ（区マネージャー一覧用） */
     .badge-district {
       display: inline-flex;
       align-items: center;
@@ -486,7 +481,6 @@
       border: 1px solid rgba(0, 122, 255, 0.25);
     }
 
-    /* 支援度バッジ（1〜5） */
     .badge-level {
       display: inline-flex;
       align-items: center;
@@ -504,7 +498,6 @@
     .badge-level-5 { background: #D70015; color: #FFFFFF; border: 1px solid #B00010; }
     .badge-level-none { background: #F8F9FA; color: #868E96; border: 1px dashed #CED4DA; font-weight: 400; }
 
-    /* モーダル上部の支援回数＆支援度(1〜5)コントロール */
     .modal-controls-bar {
       display: flex;
       align-items: center;
@@ -573,10 +566,9 @@
       border-color: var(--sys-blue);
     }
 
-    /* 簡易月報・サマリー KPIグリッド */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -605,11 +597,12 @@
       margin-bottom: 4px;
     }
     .kpi-main-num {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--label-primary);
-      line-height: 1.25;
+      line-height: 1.3;
       letter-spacing: -0.01em;
+      white-space: nowrap;
     }
     .kpi-sub-num {
       font-size: 0.82rem;
@@ -650,7 +643,7 @@
     .modal {
       background: var(--bg-elevated);
       border-radius: 20px;
-      max-width: 480px;
+      max-width: 440px;
       width: 100%;
       padding: 24px;
       box-shadow: var(--shadow-modal);
@@ -703,9 +696,7 @@
       vertical-align: top;
     }
     .detail-kv-table tr:last-child th,
-    .detail-kv-table tr:last-child td {
-      border-bottom: none;
-    }
+    .detail-kv-table tr:last-child td { border-bottom: none; }
     .detail-kv-table th {
       width: 165px;
       color: var(--label-secondary);
@@ -880,9 +871,7 @@
       align-items: end;
     }
     @media (max-width: 820px) {
-      .filter-bar, .filter-bar-4 {
-        grid-template-columns: 1fr;
-      }
+      .filter-bar, .filter-bar-4 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -931,16 +920,19 @@
   </div>
 </div>
 
-<!-- パスコード認証モーダル -->
-<div id="authModal" class="modal-backdrop">
+<!-- 役割別パスコード認証モーダル（地区・役割ボタンを押したときに表示） -->
+<div id="authModal" class="modal-backdrop hidden">
   <div class="modal">
-    <h2 style="margin-top:0; font-size:1.15rem;">職員認証</h2>
-    <p style="font-size:0.9rem; color:var(--label-secondary);">共有パスコードを入力してください。<br>※氏名・住所などの個人情報は入力しないでください。</p>
+    <h2 id="authModalTitle" style="margin-top:0; font-size:1.12rem;">職員認証</h2>
+    <p id="authModalDesc" style="font-size:0.88rem; color:var(--label-secondary); margin-top:4px;">パスコードを入力してください。</p>
     <div class="form-group">
       <input type="password" id="passcodeInput" placeholder="パスコードを入力" autocomplete="current-password">
     </div>
-    <p id="authError" style="color:var(--sys-red); font-size:0.88rem; font-weight:600; display:none;"></p>
-    <button id="loginBtn" type="button" class="btn btn-primary">ログイン</button>
+    <p id="authError" style="color:var(--sys-red); font-size:0.86rem; font-weight:600; display:none; margin:0 0 10px;"></p>
+    <div style="display:flex; gap:10px;">
+      <button id="cancelAuthBtn" type="button" class="btn btn-outline" style="flex:1;">戻る</button>
+      <button id="loginBtn" type="button" class="btn btn-primary" style="flex:2;">ログイン</button>
+    </div>
   </div>
 </div>
 
@@ -950,17 +942,17 @@
   <div id="loadingText">通信中...</div>
 </div>
 
-<!-- 画面A：役割・担当地区 選択ポータル -->
-<div id="rolePortal" class="container hidden">
+<!-- 画面A：起動時の初期表示ポータル（地区・マネージャー・月報担当者） -->
+<div id="rolePortal" class="container">
   <div class="card">
     <h2>1. 各地区担当者ページ（全22地区）</h2>
-    <p class="notice">担当地区を選択すると、新規相談・継続更新・自地区の簡易月報ページが開きます。Safariの「ホーム画面に追加」やブックマークで直接その地区を開けます。</p>
+    <p class="notice">担当地区を選択してパスコードを入力すると、新規相談・継続更新・自地区の簡易月報ページが開きます。Safariの「ホーム画面に追加」やブックマークで直接その地区を開けます。</p>
     <div id="portalGridContainer"></div>
   </div>
 
   <div class="card">
     <h2>2. 各区マネージャーページ（管轄区ケース一覧・会議数入力・月報PDF出力）</h2>
-    <p class="notice">各区のマネージャー専用画面です。管轄区内すべてのケースの閲覧・支援度変更と、会議数入力、担当区および相模原市全体のA3横PDF月報の出力が行えます。</p>
+    <p class="notice">各区のマネージャー専用画面です。マネージャー用パスコードでログインできます。</p>
     <div class="role-btn-grid">
       <button type="button" class="district-page-btn manager-page-btn" data-manager-ward="緑区">緑区 マネージャー</button>
       <button type="button" class="district-page-btn manager-page-btn" data-manager-ward="中央区">中央区 マネージャー</button>
@@ -969,10 +961,10 @@
   </div>
 
   <div class="card">
-    <h2>3. 月報担当者ページ（全体月報出力・年度切り替え管理）</h2>
-    <p class="notice">全体の月報出力および年度末の「年度切り替え・次年度準備・締めロック管理」を行う専用ページです。</p>
+    <h2>3. 月報担当者ページ（全体月報出力・年度管理・パスコード設定）</h2>
+    <p class="notice">全体の月報出力、年度切り替え、および各役割のパスコード設定を行う専用ページです。</p>
     <div class="role-btn-grid">
-      <button type="button" id="openReportAdminBtn" class="district-page-btn admin-page-btn">月報担当者ページを開く（全体月報・年度管理）</button>
+      <button type="button" id="openReportAdminBtn" class="district-page-btn admin-page-btn">月報担当者ページを開く</button>
     </div>
   </div>
 </div>
@@ -980,14 +972,11 @@
 <!-- 画面B：役割別メイン画面 -->
 <div id="mainApp" class="container hidden">
   <div class="tabs">
-    <!-- 地区担当用タブ -->
     <button type="button" class="tab-btn active" data-tab="newTab" data-roles="district">① 新規相談 入力</button>
     <button type="button" class="tab-btn tab-cont" data-tab="contTab" data-roles="district">② 継続・保留・終結 入力</button>
     <button type="button" class="tab-btn" data-tab="simpleReportTab" data-roles="district">③ 簡易月報（自地区）</button>
-    <!-- 区マネージャー用タブ（①が管轄区全ケース一覧） -->
     <button type="button" class="tab-btn tab-cont" data-tab="wardCasesTab" data-roles="manager">① 管轄区 全ケース一覧</button>
     <button type="button" class="tab-btn" data-tab="meetingTab" data-roles="manager">② 会議数 入力</button>
-    <!-- 区マネージャー＆月報担当者用タブ -->
     <button type="button" class="tab-btn" data-tab="reportTab" data-roles="manager,report_admin">③ 月報出力（A3横PDF）</button>
   </div>
 
@@ -1103,7 +1092,6 @@
       <input type="hidden" id="selectedCaseNo">
     </div>
 
-    <!-- 選択したケースの操作モーダル（2. 処理区分〜登録ボタン） -->
     <div id="contDetailArea" class="modal-backdrop hidden">
       <div class="modal modal-sheet">
         <div class="modal-sheet-header">
@@ -1343,7 +1331,6 @@
       <div id="wardCaseListContainer" class="case-list"></div>
     </div>
 
-    <!-- 区マネージャー向け ケース詳細＆支援度変更モーダル -->
     <div id="wardCaseDetailModal" class="modal-backdrop hidden">
       <div class="modal modal-sheet">
         <div class="modal-sheet-header">
@@ -1423,7 +1410,7 @@
     </div>
   </div>
 
-  <!-- タブ③（区マネージャー・月報担当者）：月報出力 ＆ 年度管理 -->
+  <!-- タブ③（区マネージャー・月報担当者）：月報出力 ＆ 年度管理 ＆ パスコード設定 -->
   <div id="reportTab" class="hidden">
     <div class="card">
       <h2>1. 年度・月を指定して月報・分析表を出力（A3横PDF）</h2>
@@ -1471,7 +1458,7 @@
       </div>
     </div>
 
-    <!-- 年度切り替え・年度締め管理カード（※月報担当者ページのみ表示） -->
+    <!-- 年度切り替え・年度締め管理カード（※月報担当者専用） -->
     <div id="fiscalRolloverCard" class="card hidden">
       <h2>2. 年度切り替え・次年度準備（月報担当者専用）</h2>
       <p class="notice">
@@ -1512,15 +1499,69 @@
         </table>
       </div>
     </div>
+
+    <!-- パスコード設定カード（※月報担当者専用） -->
+    <div id="passcodeSettingsCard" class="card hidden">
+      <h2>3. 役割別パスコード設定（月報担当者専用）</h2>
+      <p class="notice">
+        地区担当・区マネージャー・月報担当者のパスコードを個別に変更できます（初期値はいずれも <code>6275</code>）。保存後すぐに全端末へ反映されます。
+      </p>
+      <div class="grid-3">
+        <div class="form-group">
+          <label class="field-label">地区担当 パスコード</label>
+          <input type="text" id="setPassDistrict" placeholder="例：6275">
+        </div>
+        <div class="form-group">
+          <label class="field-label">区マネージャー パスコード</label>
+          <input type="text" id="setPassManager" placeholder="例：6275">
+        </div>
+        <div class="form-group">
+          <label class="field-label">月報担当者 パスコード</label>
+          <input type="text" id="setPassAdmin" placeholder="例：6275">
+        </div>
+      </div>
+      <button type="button" id="savePasscodesBtn" class="btn btn-primary">パスコードを保存する</button>
+    </div>
   </div>
 </div>
 
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbzWcHT8XFklIp4GMoKmR2SapXyMMpJJq-zUQUWHrgzboq3NM7P33nswdWFtd3j1UYmU6w/exec';
 
+  // 起動時に認証なしで地区選択ポータルを描画するための内蔵マスタ
+  const DEFAULT_DISTRICTS = [
+    { ward: '緑区', name: '橋本地区', short: '橋本', order: 1 },
+    { ward: '緑区', name: '大沢地区', short: '大沢', order: 2 },
+    { ward: '緑区', name: '城山地区', short: '城山', order: 3 },
+    { ward: '緑区', name: '津久井地区', short: '津久井', order: 4 },
+    { ward: '緑区', name: '相模湖地区', short: '相模湖', order: 5 },
+    { ward: '緑区', name: '藤野地区', short: '藤野', order: 6 },
+    { ward: '中央区', name: '小山地区', short: '小山', order: 7 },
+    { ward: '中央区', name: '清新地区', short: '清新', order: 8 },
+    { ward: '中央区', name: '横山地区', short: '横山', order: 9 },
+    { ward: '中央区', name: '中央地区', short: '中央', order: 10 },
+    { ward: '中央区', name: '星が丘地区', short: '星が丘', order: 11 },
+    { ward: '中央区', name: '光が丘地区', short: '光が丘', order: 12 },
+    { ward: '中央区', name: '大野北地区', short: '大野北', order: 13 },
+    { ward: '中央区', name: '田名地区', short: '田名', order: 14 },
+    { ward: '中央区', name: '上溝地区', short: '上溝', order: 15 },
+    { ward: '南区', name: '大野中地区', short: '大野中', order: 16 },
+    { ward: '南区', name: '大野南地区', short: '大野南', order: 17 },
+    { ward: '南区', name: '麻溝地区', short: '麻溝', order: 18 },
+    { ward: '南区', name: '新磯地区', short: '新磯', order: 19 },
+    { ward: '南区', name: '相模台地区', short: '相模台', order: 20 },
+    { ward: '南区', name: '相武台地区', short: '相武台', order: 21 },
+    { ward: '南区', name: '東林地区', short: '東林', order: 22 }
+  ];
+
   let appState = {
-    passcode: sessionStorage.getItem('csw_passcode') || '',
-    districts: [],
+    rolePasscodes: {
+      district: sessionStorage.getItem('csw_pass_district') || '',
+      manager: sessionStorage.getItem('csw_pass_manager') || '',
+      report_admin: sessionStorage.getItem('csw_pass_report_admin') || ''
+    },
+    pendingAuthTarget: null, // { role, ward, district, label }
+    districts: DEFAULT_DISTRICTS.slice(),
     items: null,
     fiscalYears: [],
     role: '', // 'district' | 'manager' | 'report_admin'
@@ -1528,7 +1569,8 @@
     currentDistrict: '',
     loadedCases: [],
     wardCases: [],
-    activeWardCaseNo: ''
+    activeWardCaseNo: '',
+    optionsInitialized: false
   };
 
   let toastTimer = null;
@@ -1537,9 +1579,7 @@
     el.textContent = msg;
     el.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      el.classList.remove('show');
-    }, 1600);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
   }
 
   function normalizeYmClient(val) {
@@ -1665,7 +1705,6 @@
 
   setupLevelPicker('modalSupportLevelGroup', 'modalSupportLevelInput');
 
-  // マネージャー詳細モーダル内の支援度変更時に即時サーバー保存
   setupLevelPicker('wardModalSupportLevelGroup', 'wardModalSupportLevelInput', async (newLevel) => {
     const caseNo = appState.activeWardCaseNo;
     if (!caseNo) return;
@@ -1688,7 +1727,7 @@
         alert('エラー: ' + res.message);
       }
     } catch (e) {
-      alert('通信エラー: ' + e);
+      alert('通信エラー: ' + (e.message || e));
     } finally {
       setLoading(false);
     }
@@ -1748,11 +1787,6 @@
     return `${calYear}-${String(m).padStart(2, '0')}`;
   }
 
-  setDefaultDateTimes();
-  initFiscalYearOptions();
-  buildFiscalCreatedYmOptions();
-  buildFiscalCreatedYmOptionsForSelect('wardCreatedYmFilter', []);
-
   const syncNewTargetYm = (e) => {
     if (e.target.value && e.target.value.length >= 7) {
       document.getElementById('newTargetYm').value = e.target.value.slice(0, 7);
@@ -1762,8 +1796,11 @@
   document.getElementById('newRegDateTime').addEventListener('input', syncNewTargetYm);
 
   async function callGas(payload, timeoutMs = 45000) {
-    payload.passcode = appState.passcode;
-    payload.role = appState.role;
+    const role = payload.role || appState.role || 'district';
+    payload.role = role;
+    if (!payload.passcode) {
+      payload.passcode = appState.rolePasscodes[role] || '';
+    }
     const controller = new AbortController();
     const timerId = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -1789,62 +1826,157 @@
     document.getElementById('loading').classList.toggle('hidden', !show);
   }
 
-  async function verifyAndInit(pass) {
-    setLoading(true, '認証・マスタ読込中...');
+  function getRoleLabelText(role) {
+    if (role === 'manager') return '区マネージャー';
+    if (role === 'report_admin') return '月報担当者';
+    return '地区担当';
+  }
+
+  function requestRoleAccess(role, ward, district, label) {
+    const target = { role, ward, district, label };
+    const savedPass = appState.rolePasscodes[role];
+    if (savedPass) {
+      verifyAndOpenTarget(target, savedPass, true);
+    } else {
+      openAuthModalForTarget(target);
+    }
+  }
+
+  function openAuthModalForTarget(target) {
+    appState.pendingAuthTarget = target;
+    document.getElementById('authModalTitle').textContent = `${target.label} 認証`;
+    document.getElementById('authModalDesc').textContent = `${getRoleLabelText(target.role)}用のパスコードを入力してください（初期値：6275）。`;
+    document.getElementById('passcodeInput').value = '';
+    const errEl = document.getElementById('authError');
+    errEl.style.display = 'none';
+    errEl.textContent = '';
+    document.getElementById('authModal').classList.remove('hidden');
+    setTimeout(() => document.getElementById('passcodeInput').focus(), 80);
+  }
+
+  function closeAuthModal() {
+    appState.pendingAuthTarget = null;
+    document.getElementById('authModal').classList.add('hidden');
+  }
+
+  async function verifyAndOpenTarget(target, pass, isSilentRetry) {
+    setLoading(true, `${target.label} を認証中...`);
     try {
-      appState.passcode = pass;
-      const res = await callGas({ action: 'verify' });
+      const res = await callGas({ action: 'verify', role: target.role, passcode: pass });
       if (res.status === 'ok') {
-        sessionStorage.setItem('csw_passcode', pass);
-        appState.districts = res.districts;
-        appState.items = res.items;
+        appState.rolePasscodes[target.role] = pass;
+        sessionStorage.setItem(`csw_pass_${target.role}`, pass);
+
+        if (Array.isArray(res.districts)) appState.districts = res.districts;
+        if (res.items) {
+          appState.items = res.items;
+          if (!appState.optionsInitialized) {
+            initFormOptions();
+            appState.optionsInitialized = true;
+          }
+        }
         appState.fiscalYears = res.fiscalYears || [];
-        initFormOptions();
-        renderRolePortal();
         renderFiscalStatusTable();
+
+        if (target.role === 'report_admin' && res.passcodes) {
+          fillPasscodeInputs(res.passcodes);
+        }
+
         document.getElementById('authModal').classList.add('hidden');
         document.getElementById('openFeedbackBtn').classList.remove('hidden');
         document.getElementById('logoutBtn').classList.remove('hidden');
+        appState.pendingAuthTarget = null;
 
-        const hashVal = decodeURIComponent(location.hash.replace(/^#/, ''));
-        if (hashVal === '月報担当') {
+        if (target.role === 'district') {
+          openDistrictPage(target.ward, target.district);
+        } else if (target.role === 'manager') {
+          openManagerPage(target.ward);
+        } else if (target.role === 'report_admin') {
           openReportAdminPage();
-        } else if (['緑区マネージャー', '中央区マネージャー', '南区マネージャー'].includes(hashVal)) {
-          openManagerPage(hashVal.replace('マネージャー', ''));
-        } else {
-          const matched = appState.districts.find(d => d.name === hashVal);
-          if (matched) {
-            openDistrictPage(matched.ward, matched.name);
-          } else {
-            showRolePortal();
-          }
         }
       } else {
-        sessionStorage.removeItem('csw_passcode');
+        appState.rolePasscodes[target.role] = '';
+        sessionStorage.removeItem(`csw_pass_${target.role}`);
+        if (isSilentRetry) {
+          openAuthModalForTarget(target);
+        }
         const errEl = document.getElementById('authError');
         errEl.textContent = res.message || 'パスコードが違います';
         errEl.style.display = 'block';
       }
     } catch (e) {
-      alert('通信エラーが発生しました: ' + e);
+      alert('通信エラーが発生しました: ' + (e.message || e));
     } finally {
       setLoading(false);
     }
   }
 
-  if (appState.passcode) verifyAndInit(appState.passcode);
-
   document.getElementById('loginBtn').addEventListener('click', () => {
+    if (!appState.pendingAuthTarget) return;
     const val = document.getElementById('passcodeInput').value.trim();
-    if (val) verifyAndInit(val);
+    if (!val) return;
+    verifyAndOpenTarget(appState.pendingAuthTarget, val, false);
   });
   document.getElementById('passcodeInput').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') document.getElementById('loginBtn').click();
   });
+  document.getElementById('cancelAuthBtn').addEventListener('click', closeAuthModal);
+  document.getElementById('authModal').addEventListener('click', (e) => {
+    if (e.target.id === 'authModal') closeAuthModal();
+  });
+
   document.getElementById('logoutBtn').addEventListener('click', () => {
-    sessionStorage.removeItem('csw_passcode');
+    ['district', 'manager', 'report_admin'].forEach(r => {
+      appState.rolePasscodes[r] = '';
+      sessionStorage.removeItem(`csw_pass_${r}`);
+    });
     location.hash = '';
     location.reload();
+  });
+
+  function fillPasscodeInputs(p) {
+    document.getElementById('setPassDistrict').value = p.district || '';
+    document.getElementById('setPassManager').value = p.manager || '';
+    document.getElementById('setPassAdmin').value = p.report_admin || '';
+  }
+
+  document.getElementById('savePasscodesBtn').addEventListener('click', async () => {
+    const dPass = document.getElementById('setPassDistrict').value.trim();
+    const mPass = document.getElementById('setPassManager').value.trim();
+    const aPass = document.getElementById('setPassAdmin').value.trim();
+    if (!dPass || !mPass || !aPass) {
+      alert('3つすべてのパスコードを入力してください。');
+      return;
+    }
+    if (!confirm('役割別パスコードを更新しますか？\n更新後は変更後のパスコードでのみログインできます。')) return;
+    setLoading(true, 'パスコードを保存中...');
+    try {
+      const res = await callGas({
+        action: 'updatePasscodes',
+        passcodes: { district: dPass, manager: mPass, report_admin: aPass }
+      });
+      if (res.status === 'ok') {
+        appState.rolePasscodes.report_admin = res.passcodes.report_admin;
+        sessionStorage.setItem('csw_pass_report_admin', res.passcodes.report_admin);
+        // 地区・マネージャーのキャッシュを破棄して再認証を促す
+        if (appState.rolePasscodes.district !== res.passcodes.district) {
+          appState.rolePasscodes.district = '';
+          sessionStorage.removeItem('csw_pass_district');
+        }
+        if (appState.rolePasscodes.manager !== res.passcodes.manager) {
+          appState.rolePasscodes.manager = '';
+          sessionStorage.removeItem('csw_pass_manager');
+        }
+        fillPasscodeInputs(res.passcodes);
+        showToast('パスコードを保存しました');
+      } else {
+        alert('エラー: ' + res.message);
+      }
+    } catch (e) {
+      alert('通信エラー: ' + (e.message || e));
+    } finally {
+      setLoading(false);
+    }
   });
 
   function renderFiscalStatusTable() {
@@ -1915,17 +2047,20 @@
 
     container.querySelectorAll('.district-page-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        openDistrictPage(btn.dataset.ward, btn.dataset.district);
+        requestRoleAccess('district', btn.dataset.ward, btn.dataset.district, `${btn.dataset.ward} / ${btn.dataset.district}`);
       });
     });
   }
 
   document.querySelectorAll('.manager-page-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      openManagerPage(btn.dataset.managerWard);
+      const w = btn.dataset.managerWard;
+      requestRoleAccess('manager', w, '', `${w} マネージャー`);
     });
   });
-  document.getElementById('openReportAdminBtn').addEventListener('click', openReportAdminPage);
+  document.getElementById('openReportAdminBtn').addEventListener('click', () => {
+    requestRoleAccess('report_admin', '', '', '月報担当者ページ');
+  });
 
   function activateTab(tabId) {
     document.querySelectorAll('.tab-btn').forEach(b => {
@@ -1952,11 +2087,12 @@
       btn.classList.toggle('hidden', !show);
       if (btn.dataset.tab === 'reportTab') {
         btn.textContent = (role === 'report_admin')
-          ? '① 月報出力・年度切り替え管理'
+          ? '① 月報出力・年度管理・パスコード設定'
           : '③ 月報出力（A3横PDF）';
       }
     });
     document.getElementById('fiscalRolloverCard').classList.toggle('hidden', role !== 'report_admin');
+    document.getElementById('passcodeSettingsCard').classList.toggle('hidden', role !== 'report_admin');
     activateTab(defaultTabId);
   }
 
@@ -1971,7 +2107,6 @@
     document.getElementById('switchRoleBtn').classList.add('hidden');
   }
 
-  // ① 各地区担当ページを開く
   function openDistrictPage(ward, district) {
     appState.role = 'district';
     appState.currentWard = ward;
@@ -1993,7 +2128,6 @@
     loadDistrictCases();
   }
 
-  // ② 各区マネージャーページを開く（①管轄区全ケース一覧を初期表示）
   function openManagerPage(ward) {
     appState.role = 'manager';
     appState.currentWard = ward;
@@ -2021,7 +2155,6 @@
     configureTabsForRole('manager', 'wardCasesTab');
   }
 
-  // ③ 月報担当者ページを開く
   function openReportAdminPage() {
     appState.role = 'report_admin';
     appState.currentWard = '';
@@ -2094,9 +2227,7 @@
   }
 
   document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      activateTab(btn.dataset.tab);
-    });
+    btn.addEventListener('click', () => activateTab(btn.dataset.tab));
   });
 
   document.getElementById('newRouteSelect').addEventListener('change', e => {
@@ -2142,9 +2273,7 @@
     document.getElementById('unlockAttrBtn').classList.toggle('hidden', !locked);
   }
 
-  document.getElementById('unlockAttrBtn').addEventListener('click', () => {
-    setAttributesLocked(false);
-  });
+  document.getElementById('unlockAttrBtn').addEventListener('click', () => setAttributesLocked(false));
 
   async function loadDistrictCases() {
     if (!appState.currentWard || !appState.currentDistrict) return;
@@ -2318,7 +2447,6 @@
     });
   }
 
-  // ① 新規相談 送信
   document.getElementById('submitNewBtn').addEventListener('click', async () => {
     showInlineError('newErrorBanner', '');
     let regDateTime = document.getElementById('newRegDateTime').value;
@@ -2390,13 +2518,12 @@
         showInlineError('newErrorBanner', '登録エラー: ' + res.message);
       }
     } catch (e) {
-      showInlineError('newErrorBanner', '通信エラー: ' + e);
+      showInlineError('newErrorBanner', '通信エラー: ' + (e.message || e));
     } finally {
       setLoading(false);
     }
   });
 
-  // ② 継続・保留・終結 送信
   document.getElementById('submitContBtn').addEventListener('click', async () => {
     showInlineError('contErrorBanner', '');
     const regDateTime = getNowDateTimeClient();
@@ -2484,13 +2611,12 @@
         showInlineError('contErrorBanner', 'エラー: ' + res.message);
       }
     } catch (e) {
-      showInlineError('contErrorBanner', '通信エラー: ' + e);
+      showInlineError('contErrorBanner', '通信エラー: ' + (e.message || e));
     } finally {
       setLoading(false);
     }
   });
 
-  // ③ 簡易月報（各地区担当用）
   async function loadDistrictSimpleSummary() {
     if (!appState.currentDistrict) return;
     const targetYm = getSelectedSimpleYm();
@@ -2556,7 +2682,6 @@
   document.getElementById('simpleMonthSelect').addEventListener('change', loadDistrictSimpleSummary);
   document.getElementById('reloadSimpleReportBtn').addEventListener('click', loadDistrictSimpleSummary);
 
-  // ① 管轄区 全ケース一覧（区マネージャー専用）
   async function loadWardAllCases() {
     if (!appState.currentWard) return;
     const includeClosed = document.getElementById('wardIncludeClosedCheck').checked;
@@ -2605,22 +2730,10 @@
     const closeCnt = list.filter(c => c.status === '終結').length;
 
     summaryBar.innerHTML = `
-      <div class="kpi-box kpi-cont">
-        <div class="kpi-label">● 継続ケース</div>
-        <div class="kpi-main-num">${contCnt} 件</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-label">● 保留・見守り</div>
-        <div class="kpi-main-num">${holdCnt} 件</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-label">● 終結（表示中）</div>
-        <div class="kpi-main-num">${closeCnt} 件</div>
-      </div>
-      <div class="kpi-box kpi-total">
-        <div class="kpi-label">● 表示件数 合計</div>
-        <div class="kpi-main-num">${list.length} 件</div>
-      </div>
+      <div class="kpi-box kpi-cont"><div class="kpi-label">● 継続ケース</div><div class="kpi-main-num">${contCnt} 件</div></div>
+      <div class="kpi-box"><div class="kpi-label">● 保留・見守り</div><div class="kpi-main-num">${holdCnt} 件</div></div>
+      <div class="kpi-box"><div class="kpi-label">● 終結（表示中）</div><div class="kpi-main-num">${closeCnt} 件</div></div>
+      <div class="kpi-box kpi-total"><div class="kpi-label">● 表示件数 合計</div><div class="kpi-main-num">${list.length} 件</div></div>
     `;
 
     if (list.length === 0) {
@@ -2719,7 +2832,6 @@
     if (e.target.id === 'wardCaseDetailModal') closeWardCaseDetailModal();
   });
 
-  // ② 会議数（区マネージャー専用）
   async function loadMeetingsForMonth() {
     const targetYm = normalizeYmClient(document.getElementById('meetingYm').value) || getNowYmClient();
     document.getElementById('meetingListTitle').textContent = `${targetYm} の入力済み会議数`;
@@ -2766,9 +2878,7 @@
     try {
       const res = await callGas({ action: 'submitMeeting', data: { targetYm, ward, teamCount, gsvCount } });
       if (res.status === 'ok') {
-        if (Array.isArray(res.meetings)) {
-          renderMeetingsTable(res.meetings);
-        }
+        if (Array.isArray(res.meetings)) renderMeetingsTable(res.meetings);
         showToast('入力しました');
       } else {
         alert('エラー: ' + res.message);
@@ -2778,7 +2888,6 @@
     }
   });
 
-  // ③ 月報出力・年度管理（区マネージャー・月報担当者）
   document.getElementById('runReportBtn').addEventListener('click', async () => {
     const targetYm = getSelectedReportYm();
     setLoading(true, `${targetYm} の集計表・クロス集計を生成中...`);
@@ -2812,9 +2921,7 @@
         const byteChars = atob(res.file.base64);
         const byteNums = new Array(byteChars.length);
         for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
-        const blob = new Blob([new Uint8Array(byteNums)], {
-          type: 'application/pdf'
-        });
+        const blob = new Blob([new Uint8Array(byteNums)], { type: 'application/pdf' });
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
         link.download = res.file.filename;
@@ -2832,6 +2939,7 @@
       setLoading(false);
     }
   });
+
   document.getElementById('executeRolloverBtn').addEventListener('click', async () => {
     const closeFy = Number(document.getElementById('rolloverTargetFySelect').value);
     const lockCloseFy = document.getElementById('rolloverLockCheck').checked;
@@ -2865,7 +2973,6 @@
     }
   });
 
-  // 要望フォームモーダル制御
   document.getElementById('openFeedbackBtn').addEventListener('click', () => {
     document.getElementById('feedbackModal').classList.remove('hidden');
   });
@@ -2901,7 +3008,7 @@
         alert('送信エラー: ' + res.message);
       }
     } catch (e) {
-      alert('通信エラー: ' + e);
+      alert('通信エラー: ' + (e.message || e));
     } finally {
       setLoading(false);
     }
@@ -2910,6 +3017,30 @@
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
+
+  // 起動時の初期描画（認証モーダルを出さずにポータルを即時表示）
+  setDefaultDateTimes();
+  initFiscalYearOptions();
+  buildFiscalCreatedYmOptions();
+  buildFiscalCreatedYmOptionsForSelect('wardCreatedYmFilter', []);
+  renderRolePortal();
+
+  // URLハッシュ付きで直接開いた場合は該当役割の認証モーダルを表示
+  (function handleInitialHash() {
+    const hashVal = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (!hashVal) return;
+    if (hashVal === '月報担当') {
+      requestRoleAccess('report_admin', '', '', '月報担当者ページ');
+    } else if (['緑区マネージャー', '中央区マネージャー', '南区マネージャー'].includes(hashVal)) {
+      const w = hashVal.replace('マネージャー', '');
+      requestRoleAccess('manager', w, '', `${w} マネージャー`);
+    } else {
+      const matched = appState.districts.find(d => d.name === hashVal);
+      if (matched) {
+        requestRoleAccess('district', matched.ward, matched.name, `${matched.ward} / ${matched.name}`);
+      }
+    }
+  })();
 </script>
 </body>
 </html>
