@@ -1122,14 +1122,14 @@
 <!-- 画面B：役割別メイン画面 -->
 <div id="mainApp" class="container hidden">
   <div class="tabs">
-    <button type="button" class="tab-btn active" data-tab="newTab" data-roles="district">① 新規相談 入力</button>
-    <button type="button" class="tab-btn tab-cont" data-tab="contTab" data-roles="district">② 継続・保留・終結 入力</button>
+    <button type="button" class="tab-btn tab-cont active" data-tab="contTab" data-roles="district">① 継続・保留・終結 入力</button>
+    <button type="button" class="tab-btn" data-tab="newTab" data-roles="district">② 新規相談 入力</button>
     <button type="button" class="tab-btn" data-tab="simpleReportTab" data-roles="district">③ 簡易月報（自地区）</button>
     <button type="button" class="tab-btn tab-cont" data-tab="wardCasesTab" data-roles="manager">① 管轄区 全ケース一覧</button>
     <button type="button" class="tab-btn" data-tab="meetingTab" data-roles="manager">② 会議数 入力</button>
     <button type="button" class="tab-btn" data-tab="reportTab" data-roles="manager,report_admin">③ 月報出力（A3横PDF）</button>
   </div>
-
+  
   <!-- タブ1（地区担当）：新規相談 入力 -->
   <div id="newTab" class="hidden">
     <div class="card">
@@ -2582,7 +2582,7 @@
 
     appState.loadedCases = [];
     appState.casesLoaded = false;
-    configureTabsForRole('district', 'newTab');
+    configureTabsForRole('district', 'contTab');
     resetNewForm();
     resetContForm();
   }
