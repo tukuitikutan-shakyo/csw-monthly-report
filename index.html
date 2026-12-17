@@ -1601,7 +1601,7 @@
 
   <!-- タブ③（区マネージャー・月報担当者）：ダッシュボード ＆ 月報出力 ＆ 年度管理 ＆ パスコード設定 -->
   <div id="reportTab" class="hidden">
-    <!-- マネージャー専用：地区別ケース過多状況（上）＋ 簡易月報（下） -->
+    <!-- 区マネージャー専用：地区別ケース過多状況（上）＋ 簡易月報（下） -->
     <div id="managerDashboardCard" class="card hidden">
       <h2>
         <span id="managerDashHeading">地区別ケース状況・簡易月報</span>
@@ -2526,7 +2526,7 @@
       loadMeetingsForMonth();
     } else if (tabId === 'reportTab' && appState.role === 'manager') {
       loadManagerDashboard();
-    }    }
+    }
   }
 
   function configureTabsForRole(role, defaultTabId) {
@@ -3196,11 +3196,11 @@
   document.getElementById('simpleMonthSelect').addEventListener('change', loadDistrictSimpleSummary);
   document.getElementById('reloadSimpleReportBtn').addEventListener('click', loadDistrictSimpleSummary);
 
-  // マネージャー専用：地区別ケース過多状況（上段）＋ 管轄区簡易月報（下段）
+  // 区マネージャー専用：地区別ケース過多状況（上段）＋ 管轄区簡易月報（下段）
   async function loadManagerDashboard() {
     if (appState.role !== 'manager') return;
     const targetYm = getSelectedReportYm();
-    const ward = appState.role === 'manager' ? appState.currentWard : '';
+    const ward = appState.currentWard;
     const tbody = document.getElementById('managerDistrictStatsTbody');
     const kpiBox = document.getElementById('managerSimpleKpiContainer');
     if (!tbody || !kpiBox) return;
