@@ -2524,9 +2524,9 @@
       else renderWardCaseList();
     } else if (tabId === 'meetingTab') {
       loadMeetingsForMonth();
-    } else if (tabId === 'reportTab' && (appState.role === 'manager' || appState.role === 'report_admin')) {
+    } else if (tabId === 'reportTab' && appState.role === 'manager') {
       loadManagerDashboard();
-    }
+    }    }
   }
 
   function configureTabsForRole(role, defaultTabId) {
@@ -2540,7 +2540,7 @@
           : '③ 月報出力（A3横PDF）';
       }
     });
-    document.getElementById('managerDashboardCard').classList.toggle('hidden', role !== 'manager' && role !== 'report_admin');
+    document.getElementById('managerDashboardCard').classList.toggle('hidden', role !== 'manager');
     document.getElementById('fiscalRolloverCard').classList.toggle('hidden', role !== 'report_admin');
     document.getElementById('passcodeSettingsCard').classList.toggle('hidden', role !== 'report_admin');
     activateTab(defaultTabId);
@@ -3198,7 +3198,7 @@
 
   // マネージャー専用：地区別ケース過多状況（上段）＋ 管轄区簡易月報（下段）
   async function loadManagerDashboard() {
-    if (appState.role !== 'manager' && appState.role !== 'report_admin') return;
+    if (appState.role !== 'manager') return;
     const targetYm = getSelectedReportYm();
     const ward = appState.role === 'manager' ? appState.currentWard : '';
     const tbody = document.getElementById('managerDistrictStatsTbody');
