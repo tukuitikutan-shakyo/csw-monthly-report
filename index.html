@@ -561,6 +561,19 @@
     .due-ok { background: #E9F7EC; color: #19692C; border: 1px solid #A9DFB4; }
     .due-close { background: #F3EBFC; color: #5B2C8E; border: 1px solid #D0BFFF; }
 
+    /* ケース過多ステータスバッジ（マネージャー専用） */
+    .load-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .load-ok { background: #E9F7EC; color: #19692C; border: 1px solid #A9DFB4; }
+    .load-warn { background: #FFF3BF; color: #8A5300; border: 1px solid #FFD43B; }
+    .load-over { background: #D70015; color: #FFFFFF; }
+
     .badge-district {
       display: inline-flex;
       align-items: center;
@@ -1570,8 +1583,48 @@
     </div>
   </div>
 
-  <!-- タブ③（区マネージャー・月報担当者）：月報出力 ＆ 年度管理 ＆ パスコード設定 -->
+  <!-- タブ③（区マネージャー・月報担当者）：ダッシュボード ＆ 月報出力 ＆ 年度管理 ＆ パスコード設定 -->
   <div id="reportTab" class="hidden">
+    <!-- マネージャー専用：地区別ケース過多状況（上）＋ 簡易月報（下） -->
+    <div id="managerDashboardCard" class="card hidden">
+      <h2>
+        <span id="managerDashHeading">地区別ケース状況・簡易月報</span>
+        <button type="button" id="reloadManagerDashBtn" class="btn btn-outline btn-sm">最新状況を読込</button>
+      </h2>
+      <p class="notice" style="margin-bottom:12px;">
+        ※判定基準：支援度1=5pt / 2=4pt / 3=3pt / 4=2pt / 5=1pt / 6=0pt（<strong>0〜29pt：適正</strong> ／ <strong>30〜39pt：注意</strong> ／ <strong>40pt以上：ケース過多</strong>）
+      </p>
+
+      <!-- 上段：各地区の現状継続中ケース数・支援度内訳・過多ステータス -->
+      <h3 style="font-size:0.96rem; font-weight:600; margin:6px 0 8px; color:var(--label-secondary);">各地区の継続中ケース数・支援度・ケース過多ステータス</h3>
+      <div style="overflow-x:auto; margin-bottom:20px;">
+        <table class="fy-table" style="font-size:0.86rem;">
+          <thead>
+            <tr>
+              <th>地区</th>
+              <th style="text-align:right;">継続数</th>
+              <th style="text-align:center;">1</th>
+              <th style="text-align:center;">2</th>
+              <th style="text-align:center;">3</th>
+              <th style="text-align:center;">4</th>
+              <th style="text-align:center;">5</th>
+              <th style="text-align:center;">6</th>
+              <th style="text-align:center;">未設定</th>
+              <th style="text-align:right;">負荷pt</th>
+              <th style="text-align:center;">状態</th>
+            </tr>
+          </thead>
+          <tbody id="managerDistrictStatsTbody">
+            <tr><td colspan="11" style="color:var(--label-tertiary);">読込中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 下段：管轄区の簡易月報 -->
+      <h3 id="managerSimpleReportTitle" style="font-size:0.96rem; font-weight:600; margin:6px 0 8px; color:var(--label-secondary);">管轄区 簡易月報</h3>
+      <div id="managerSimpleKpiContainer" class="kpi-grid" style="margin-bottom:0;"></div>
+    </div>
+
     <div class="card">
       <h2>1. 年度・月を指定して月報・分析表を出力（A3横PDF）</h2>
       <p class="notice">出力したい「年度（4月〜翌3月）」と「月」を選択してください。集計更新を実行すると、区別・全体集計表と同時に「クロス集計_分析」「経年統計サマリー」も自動更新されます。</p>
@@ -1735,28 +1788,28 @@
   };
 
   const DEFAULT_DISTRICTS = [
-    { ward: '緑区', name: '橋本地区', short: '橋本', order: 1 },
-    { ward: '緑区', name: '大沢地区', short: '大沢', order: 2 },
-    { ward: '緑区', name: '城山地区', short: '城山', order: 3 },
-    { ward: '緑区', name: '津久井地区', short: '津久井', order: 4 },
-    { ward: '緑区', name: '相模湖地区', short: '相模湖', order: 5 },
-    { ward: '緑区', name: '藤野地区', short: '藤野', order: 6 },
-    { ward: '中央区', name: '小山地区', short: '小山', order: 7 },
-    { ward: '中央区', name: '清新地区', short: '清新', order: 8 },
-    { ward: '中央区', name: '横山地区', short: '横山', order: 9 },
-    { ward: '中央区', name: '中央地区', short: '中央', order: 10 },
-    { ward: '中央区', name: '星が丘地区', short: '星が丘', order: 11 },
-    { ward: '中央区', name: '光が丘地区', short: '光が丘', order: 12 },
-    { ward: '中央区', name: '大野北地区', short: '大野北', order: 13 },
-    { ward: '中央区', name: '田名地区', short: '田名', order: 14 },
-    { ward: '中央区', name: '上溝地区', short: '上溝', order: 15 },
-    { ward: '南区', name: '大野中地区', short: '大野中', order: 16 },
-    { ward: '南区', name: '大野南地区', short: '大野南', order: 17 },
-    { ward: '南区', name: '麻溝地区', short: '麻溝', order: 18 },
-    { ward: '南区', name: '新磯地区', short: '新磯', order: 19 },
-    { ward: '南区', name: '相模台地区', short: '相模台', order: 20 },
-    { ward: '南区', name: '相武台地区', short: '相武台', order: 21 },
-    { ward: '南区', name: '東林地区', short: '東林', order: 22 }
+    { ward: '緑区', name: '橋本地区', short: '橋', order: 1 },
+    { ward: '緑区', name: '大沢地区', short: '沢', order: 2 },
+    { ward: '緑区', name: '城山地区', short: '城', order: 3 },
+    { ward: '緑区', name: '津久井地区', short: '津', order: 4 },
+    { ward: '緑区', name: '相模湖地区', short: '湖', order: 5 },
+    { ward: '緑区', name: '藤野地区', short: '藤', order: 6 },
+    { ward: '中央区', name: '小山地区', short: '小', order: 7 },
+    { ward: '中央区', name: '清新地区', short: '清', order: 8 },
+    { ward: '中央区', name: '横山地区', short: '横', order: 9 },
+    { ward: '中央区', name: '中央地区', short: '央', order: 10 },
+    { ward: '中央区', name: '星が丘地区', short: '星', order: 11 },
+    { ward: '中央区', name: '光が丘地区', short: '光', order: 12 },
+    { ward: '中央区', name: '大野北地区', short: '北', order: 13 },
+    { ward: '中央区', name: '田名地区', short: '田', order: 14 },
+    { ward: '中央区', name: '上溝地区', short: '上', order: 15 },
+    { ward: '南区', name: '大野中地区', short: '中', order: 16 },
+    { ward: '南区', name: '大野南地区', short: '南', order: 17 },
+    { ward: '南区', name: '麻溝地区', short: '麻', order: 18 },
+    { ward: '南区', name: '新磯地区', short: '新', order: 19 },
+    { ward: '南区', name: '相模台地区', short: '模', order: 20 },
+    { ward: '南区', name: '相武台地区', short: '武', order: 21 },
+    { ward: '南区', name: '東林地区', short: '東', order: 22 }
   ];
 
   let appState = {
@@ -2451,6 +2504,8 @@
       loadWardAllCases();
     } else if (tabId === 'meetingTab') {
       loadMeetingsForMonth();
+    } else if (tabId === 'reportTab' && (appState.role === 'manager' || appState.role === 'report_admin')) {
+      loadManagerDashboard();
     }
   }
 
@@ -2465,6 +2520,7 @@
           : '③ 月報出力（A3横PDF）';
       }
     });
+    document.getElementById('managerDashboardCard').classList.toggle('hidden', role !== 'manager' && role !== 'report_admin');
     document.getElementById('fiscalRolloverCard').classList.toggle('hidden', role !== 'report_admin');
     document.getElementById('passcodeSettingsCard').classList.toggle('hidden', role !== 'report_admin');
     activateTab(defaultTabId);
@@ -3065,6 +3121,80 @@
   document.getElementById('simpleFiscalYear').addEventListener('change', loadDistrictSimpleSummary);
   document.getElementById('simpleMonthSelect').addEventListener('change', loadDistrictSimpleSummary);
   document.getElementById('reloadSimpleReportBtn').addEventListener('click', loadDistrictSimpleSummary);
+
+  // マネージャー専用：地区別ケース過多状況（上段）＋ 管轄区簡易月報（下段）
+  async function loadManagerDashboard() {
+    if (appState.role !== 'manager' && appState.role !== 'report_admin') return;
+    const targetYm = getSelectedReportYm();
+    const ward = appState.role === 'manager' ? appState.currentWard : '';
+    const tbody = document.getElementById('managerDistrictStatsTbody');
+    const kpiBox = document.getElementById('managerSimpleKpiContainer');
+    if (!tbody || !kpiBox) return;
+
+    tbody.innerHTML = '<tr><td colspan="11" style="color:var(--label-tertiary);">読込中...</td></tr>';
+    try {
+      const res = await callGas({ action: 'getWardDashboard', ward, targetYm });
+      if (res.status !== 'ok' || !res.dashboard) {
+        tbody.innerHTML = `<tr><td colspan="11" style="color:var(--sys-red);">取得エラー: ${escapeHtml(res.message || '')}</td></tr>`;
+        return;
+      }
+      const d = res.dashboard;
+      document.getElementById('managerDashHeading').textContent = `${d.ward} 地区別ケース状況・簡易月報`;
+      document.getElementById('managerSimpleReportTitle').textContent = `${d.ward} 簡易月報【${d.label}】`;
+
+      // 上段：地区別テーブル
+      tbody.innerHTML = d.districtStats.map(st => {
+        const badgeCls = st.statusKey === 'over' ? 'load-over' : (st.statusKey === 'warn' ? 'load-warn' : 'load-ok');
+        return `
+          <tr>
+            <td><strong>${escapeHtml(st.district)}</strong></td>
+            <td style="text-align:right;"><strong>${st.activeCount}</strong></td>
+            <td style="text-align:center;">${st.levels[1] || '-'}</td>
+            <td style="text-align:center;">${st.levels[2] || '-'}</td>
+            <td style="text-align:center;">${st.levels[3] || '-'}</td>
+            <td style="text-align:center;">${st.levels[4] || '-'}</td>
+            <td style="text-align:center;">${st.levels[5] || '-'}</td>
+            <td style="text-align:center;">${st.levels[6] || '-'}</td>
+            <td style="text-align:center; ${st.unsetCount > 0 ? 'color:var(--sys-orange); font-weight:600;' : ''}">${st.unsetCount || '-'}</td>
+            <td style="text-align:right;"><strong>${st.loadPoints}</strong> pt</td>
+            <td style="text-align:center;"><span class="load-badge ${badgeCls}">${st.statusLabel}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      // 下段：簡易月報KPI
+      const m = d.month;
+      const c = d.cumulative;
+      kpiBox.innerHTML = `
+        <div class="kpi-box kpi-new">
+          <div class="kpi-label">● 新規相談（当月）</div>
+          <div class="kpi-main-num">${m.newPeople}人 ／ ${m.newSupport}回</div>
+          <div class="kpi-sub-num">年度累計：${c.newPeople}人 ／ ${c.newSupport}回</div>
+        </div>
+        <div class="kpi-box kpi-cont">
+          <div class="kpi-label">● 継続相談（当月）</div>
+          <div class="kpi-main-num">${m.contPeople}人 ／ ${m.contSupport}回</div>
+          <div class="kpi-sub-num">年度累計：${c.contPeople}人 ／ ${c.contSupport}回</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">● 保留・見守り ／ 終結（当月）</div>
+          <div class="kpi-main-num">保留 ${m.holdCount}件 ／ 終結 ${m.closeCount}件</div>
+          <div class="kpi-sub-num">年度累計：保留 ${c.holdCount}件 ／ 終結 ${c.closeCount}件</div>
+        </div>
+        <div class="kpi-box kpi-total">
+          <div class="kpi-label">● 当月 個別相談総計</div>
+          <div class="kpi-main-num">実人数 ${m.totalPeople}人 ／ 総支援 ${m.totalSupport}回</div>
+          <div class="kpi-sub-num">年度累計：実人数 ${c.totalPeople}人 ／ 総支援 ${c.totalSupport}回</div>
+        </div>
+      `;
+    } catch (e) {
+      tbody.innerHTML = `<tr><td colspan="11" style="color:var(--sys-red);">通信エラー</td></tr>`;
+    }
+  }
+
+  document.getElementById('reloadManagerDashBtn').addEventListener('click', loadManagerDashboard);
+  document.getElementById('reportFiscalYear').addEventListener('change', loadManagerDashboard);
+  document.getElementById('reportMonthSelect').addEventListener('change', loadManagerDashboard);
 
   // 区マネージャー：支援度ワンタップフィルタ
   document.querySelectorAll('#wardLevelFilterPills .qf-pill').forEach(pill => {
