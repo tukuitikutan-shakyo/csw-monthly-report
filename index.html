@@ -1842,7 +1842,9 @@
     currentWard: '',
     currentDistrict: '',
     loadedCases: [],
+    casesLoaded: false,
     wardCases: [],
+    wardCasesLoaded: false,
     wardLevelFilter: 'all',
     activeWardCaseNo: '',
     clearContLevelFlag: false,
@@ -2513,11 +2515,13 @@
       document.getElementById(t).classList.toggle('hidden', t !== tabId);
     });
     if (tabId === 'contTab') {
-      loadDistrictCases();
+      if (!appState.casesLoaded) loadDistrictCases();
+      else renderCaseList();
     } else if (tabId === 'simpleReportTab') {
       loadDistrictSimpleSummary();
     } else if (tabId === 'wardCasesTab') {
-      loadWardAllCases();
+      if (!appState.wardCasesLoaded) loadWardAllCases();
+      else renderWardCaseList();
     } else if (tabId === 'meetingTab') {
       loadMeetingsForMonth();
     } else if (tabId === 'reportTab' && (appState.role === 'manager' || appState.role === 'report_admin')) {
@@ -2568,10 +2572,11 @@
     document.getElementById('rolePortal').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
 
+    appState.loadedCases = [];
+    appState.casesLoaded = false;
     configureTabsForRole('district', 'newTab');
     resetNewForm();
     resetContForm();
-    loadDistrictCases();
   }
 
   function openManagerPage(ward) {
@@ -2603,6 +2608,8 @@
       p.classList.toggle('active', p.dataset.lvfilter === 'all');
     });
 
+    appState.wardCases = [];
+    appState.wardCasesLoaded = false;
     configureTabsForRole('manager', 'wardCasesTab');
   }
 
@@ -2741,6 +2748,7 @@
       });
       if (res.status === 'ok') {
         appState.loadedCases = res.cases;
+        appState.casesLoaded = true;
         buildFiscalCreatedYmOptions();
         renderCaseList();
       }
@@ -2962,8 +2970,28 @@
     try {
       const res = await callGas(payload);
       if (res.status === 'ok') {
-        if (Array.isArray(res.result.cases)) {
-          appState.loadedCases = res.result.cases;
+        const r = res.result;
+        if (appState.casesLoaded && r && r.caseNo) {
+          const addedMonthCount = (r.lastYm === getNowYmClient()) ? Number(r.supportCount || 1) : 0;
+          appState.loadedCases.unshift({
+            caseNo: r.caseNo,
+            ward: r.ward,
+            district: r.district,
+            createdAt: r.createdAt,
+            createdYm: r.createdYm,
+            lastYm: r.lastYm,
+            status: r.status,
+            age: r.age,
+            targetIssues: r.targetIssues || [],
+            situations: r.situations || [],
+            route: r.route || '',
+            agency: r.agency || '',
+            memo: r.memo || '',
+            supportLevel: 0,
+            supportLevelUpdatedAt: '',
+            nextActionMemo: r.nextActionMemo || '',
+            monthSupportCount: addedMonthCount
+          });
           buildFiscalCreatedYmOptions();
         }
         resetNewForm();
@@ -3056,12 +3084,42 @@
     try {
       const res = await callGas(payload);
       if (res.status === 'ok') {
-        resetContForm();
-        if (Array.isArray(res.result.cases)) {
-          appState.loadedCases = res.result.cases;
-          buildFiscalCreatedYmOptions();
+        const r = res.result;
+        if (r && r.caseNo) {
+          const idx = appState.loadedCases.findIndex(c => c.caseNo === r.caseNo);
+          if (idx !== -1) {
+            if (!includeClosed && r.status === '終結') {
+              appState.loadedCases.splice(idx, 1);
+            } else {
+              const prev = appState.loadedCases[idx];
+              const nextLevel = payload.data.clearSupportLevel
+                ? 0
+                : (Number(payload.data.supportLevel || 0) || prev.supportLevel || 0);
+              const nextLevelDate = nextLevel === 0
+                ? ''
+                : ((nextLevel !== prev.supportLevel || !prev.supportLevelUpdatedAt) ? r.supportLevelUpdatedAt : prev.supportLevelUpdatedAt);
+              const addedCount = (r.lastYm === getNowYmClient()) ? Number(r.supportCount || 1) : 0;
+
+              appState.loadedCases[idx] = {
+                ...prev,
+                lastYm: r.lastYm,
+                status: r.status,
+                age: r.age,
+                targetIssues: r.targetIssues || [],
+                situations: r.situations || [],
+                route: r.route || '',
+                agency: r.agency || '',
+                memo: r.memo || '',
+                supportLevel: nextLevel,
+                supportLevelUpdatedAt: nextLevelDate,
+                nextActionMemo: r.nextActionMemo,
+                monthSupportCount: Number(prev.monthSupportCount || 0) + addedCount
+              };
+            }
+          }
           renderCaseList();
         }
+        resetContForm();
         showToast('入力しました');
       } else {
         showInlineError('contErrorBanner', 'エラー: ' + res.message);
@@ -3238,6 +3296,7 @@
       });
       if (res.status === 'ok') {
         appState.wardCases = res.cases || [];
+        appState.wardCasesLoaded = true;
         buildFiscalCreatedYmOptionsForSelect('wardCreatedYmFilter', appState.wardCases);
         renderWardCaseList();
       }
@@ -3481,6 +3540,7 @@
       setLoading(false);
     }
   });
+
   async function loadMeetingsForMonth() {
     const targetYm = normalizeYmClient(document.getElementById('meetingYm').value) || getNowYmClient();
     document.getElementById('meetingListTitle').textContent = `${targetYm} の入力済み会議数`;
