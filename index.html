@@ -374,6 +374,16 @@
     .btn-primary:hover { background: var(--sys-blue-hover); }
     .btn-accent { background: var(--sys-green); color: #fff; width: 100%; }
     .btn-accent:hover { background: var(--sys-green-dark); }
+    .btn-danger {
+      background: #FFFFFF;
+      border: 1px solid rgba(215, 0, 21, 0.45);
+      color: var(--sys-red);
+      width: 100%;
+    }
+    .btn-danger:hover {
+      background: var(--sys-red-tint);
+      border-color: var(--sys-red);
+    }
     .btn-outline {
       background: #FFFFFF;
       border: 1px solid var(--border-subtle);
@@ -1379,6 +1389,9 @@
           <button type="button" id="cancelContModalBtn" class="btn btn-outline" style="flex:1; min-height:52px;">キャンセル</button>
           <button type="button" id="submitContBtn" class="btn btn-accent" style="flex:2; min-height:52px; font-size:1.02rem;">この内容で継続・更新する</button>
         </div>
+        <div style="margin-top:12px;">
+          <button type="button" id="deleteContCaseBtn" class="btn btn-danger" style="min-height:46px;">このケースを削除する</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1525,6 +1538,9 @@
 
         <div class="card" id="wardModalCaseBody"></div>
         <button type="button" id="closeWardCaseModalBottomBtn" class="btn btn-primary" style="min-height:50px;">一覧へ戻る</button>
+        <div style="margin-top:12px;">
+          <button type="button" id="deleteWardCaseBtn" class="btn btn-danger" style="min-height:46px;">このケースを削除する</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3378,6 +3394,93 @@
     if (e.target.id === 'wardCaseDetailModal') closeWardCaseDetailModal();
   });
 
+  // ケース削除（地区担当モーダル）
+  document.getElementById('deleteContCaseBtn').addEventListener('click', async () => {
+    const caseNo = document.getElementById('selectedCaseNo').value;
+    if (!caseNo) return;
+    const ok = confirm(
+      `ケース番号「${caseNo}」を完全に削除しますか？\n`
+      + `※運用中年度の活動ログもあわせて削除されます。\n`
+      + `※この操作は取り消せません。`
+    );
+    if (!ok) return;
+
+    setLoading(true, 'ケースを削除中...');
+    try {
+      const res = await callGas({
+        action: 'deleteCase',
+        caseNo: caseNo,
+        ward: appState.currentWard,
+        district: appState.currentDistrict,
+        includeClosed: document.getElementById('includeClosedCheck').checked,
+        targetYm: getNowYmClient()
+      });
+      if (res.status === 'ok') {
+        resetContForm();
+        if (res.result && Array.isArray(res.result.cases)) {
+          appState.loadedCases = res.result.cases;
+          buildFiscalCreatedYmOptions();
+          renderCaseList();
+        }
+        const skipped = (res.result && res.result.skippedLockedYears) || [];
+        if (skipped.length > 0) {
+          alert(`ケースを削除しました。\n※締め済み年度（${skipped.join(', ')}年度）のログは保護のため残しています。`);
+        } else {
+          showToast('ケースを削除しました');
+        }
+      } else {
+        showInlineError('contErrorBanner', '削除エラー: ' + (res.message || '削除に失敗しました'));
+      }
+    } catch (e) {
+      showInlineError('contErrorBanner', '通信エラー: ' + (e.message || e));
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // ケース削除（区マネージャー詳細モーダル）
+  document.getElementById('deleteWardCaseBtn').addEventListener('click', async () => {
+    const caseNo = appState.activeWardCaseNo;
+    if (!caseNo) return;
+    const ok = confirm(
+      `ケース番号「${caseNo}」を完全に削除しますか？\n`
+      + `※運用中年度の活動ログもあわせて削除されます。\n`
+      + `※この操作は取り消せません。`
+    );
+    if (!ok) return;
+
+    setLoading(true, 'ケースを削除中...');
+    try {
+      const res = await callGas({
+        action: 'deleteCase',
+        caseNo: caseNo,
+        ward: appState.currentWard,
+        district: '',
+        includeClosed: document.getElementById('wardIncludeClosedCheck').checked,
+        targetYm: getNowYmClient()
+      });
+      if (res.status === 'ok') {
+        closeWardCaseDetailModal();
+        if (res.result && Array.isArray(res.result.cases)) {
+          appState.wardCases = res.result.cases;
+          buildFiscalCreatedYmOptionsForSelect('wardCreatedYmFilter', appState.wardCases);
+          renderWardCaseList();
+        }
+        const skipped = (res.result && res.result.skippedLockedYears) || [];
+        if (skipped.length > 0) {
+          alert(`ケースを削除しました。\n※締め済み年度（${skipped.join(', ')}年度）のログは保護のため残しています。`);
+        } else {
+          showToast('ケースを削除しました');
+        }
+      } else {
+        alert('削除エラー: ' + (res.message || '削除に失敗しました'));
+      }
+    } catch (e) {
+      alert('通信エラー: ' + (e.message || e));
+    } finally {
+      setLoading(false);
+    }
+  });
   async function loadMeetingsForMonth() {
     const targetYm = normalizeYmClient(document.getElementById('meetingYm').value) || getNowYmClient();
     document.getElementById('meetingListTitle').textContent = `${targetYm} の入力済み会議数`;
