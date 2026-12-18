@@ -1554,7 +1554,19 @@
         <div id="wardModalLevelGuide" class="level-guide-box hidden"></div>
 
         <div class="card" style="padding:14px 18px; margin-bottom:14px;">
-          <label class="field-label" style="color:#8A4D00; font-weight:600;">次回までにやることメモ（一覧のバルーンに表示）</label>
+          <label class="field-label" style="color:var(--sys-green-dark); font-weight:600;">処理区分（ステータス）の変更</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="wardStatusSelect" style="flex:1; min-width:180px;">
+              <option value="継続">継続</option>
+              <option value="保留・見守り">保留・見守り</option>
+              <option value="終結">終結</option>
+            </select>
+            <button type="button" id="saveWardStatusBtn" class="btn btn-primary btn-sm" style="min-height:44px; width:auto; white-space:nowrap;">区分を保存</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:14px 18px; margin-bottom:14px;">
+          <label class="field-label" style="color:#8A4D00; font-weight:600;">次回までにやることメモ</label>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <input type="text" id="wardNextActionInput" style="flex:1; min-width:220px;" placeholder="例：次回チーム検討会で終結を判断する など">
             <button type="button" id="saveWardNextActionBtn" class="btn btn-accent btn-sm" style="min-height:44px; width:auto; white-space:nowrap;">メモを保存</button>
@@ -2189,6 +2201,43 @@
           renderWardCaseList();
         }
         showToast('次回やることメモを保存しました');
+      } else {
+        alert('エラー: ' + res.message);
+      }
+    } catch (e) {
+      alert('通信エラー: ' + (e.message || e));
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // 処理区分（ステータス）単独保存（区マネージャー詳細モーダル）
+  document.getElementById('saveWardStatusBtn').addEventListener('click', async () => {
+    const caseNo = appState.activeWardCaseNo;
+    if (!caseNo) return;
+    const newStatus = document.getElementById('wardStatusSelect').value;
+    setLoading(true, '処理区分を更新中...');
+    try {
+      const res = await callGas({
+        action: 'updateCaseStatus',
+        caseNo: caseNo,
+        ward: appState.currentWard,
+        newStatus: newStatus
+      });
+      if (res.status === 'ok') {
+        const idx = appState.wardCases.findIndex(x => x.caseNo === caseNo);
+        const includeClosed = document.getElementById('wardIncludeClosedCheck').checked;
+        if (idx !== -1) {
+          appState.wardCases[idx].status = res.statusValue;
+          if (!includeClosed && res.statusValue === '終結') {
+            appState.wardCases.splice(idx, 1);
+            closeWardCaseDetailModal();
+          } else {
+            renderWardCaseDetailContent(appState.wardCases[idx]);
+          }
+          renderWardCaseList();
+        }
+        showToast(`処理区分を「${res.statusValue}」に更新しました`);
       } else {
         alert('エラー: ' + res.message);
       }
@@ -3415,8 +3464,9 @@
 
     setLevelPickerValue('wardModalSupportLevelGroup', 'wardModalSupportLevelInput', c.supportLevel || '');
     renderSupportLevelGuideBox('wardModalLevelGuide', c.supportLevel || 0, c.supportLevelUpdatedAt || '');
+    document.getElementById('wardStatusSelect').value = c.status || '継続';
     document.getElementById('wardNextActionInput').value = c.nextActionMemo || '';
-
+    
     const targetList = (c.targetIssues || []).length > 0 ? c.targetIssues.join('、') : '（未選択）';
     const sitList = (c.situations || []).length > 0 ? c.situations.join('、') : '（未選択）';
 
