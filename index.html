@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="相模原市CSW月報">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  
+
   <title>相模原市 CSW個別支援 月報入力システム</title>
   <style>
     :root {
@@ -1113,7 +1113,7 @@
 <div id="rolePortal" class="container">
   <div class="card">
     <h2>1. 各地区担当者ページ（全22地区）</h2>
-    <p class="notice">担当地区を選択してパスコードを入力すると、新規相談・継続更新・自地区の簡易月報ページが開きます。Safariの「ホーム画面に追加」やブックマークで直接その地区を開けます。</p>
+    <p class="notice">担当地区を選択してパスコードを入力すると、継続更新・新規相談・自地区の簡易月報ページが開きます。Safariの「ホーム画面に追加」やブックマークで直接その地区を開けます。</p>
     <div id="portalGridContainer"></div>
   </div>
 
@@ -1146,8 +1146,8 @@
     <button type="button" class="tab-btn" data-tab="meetingTab" data-roles="manager">② 会議数 入力</button>
     <button type="button" class="tab-btn" data-tab="reportTab" data-roles="manager,report_admin">③ 月報出力（A3横PDF）</button>
   </div>
-  
-  <!-- タブ1（地区担当）：新規相談 入力 -->
+
+  <!-- タブ②（地区担当）：新規相談 入力 -->
   <div id="newTab" class="hidden">
     <div class="card">
       <h2>1. 新規相談 登録日時・当月支援回数</h2>
@@ -1232,7 +1232,7 @@
     <button type="button" id="submitNewBtn" class="btn btn-primary" style="min-height:52px; font-size:1.02rem;">新規相談を登録する</button>
   </div>
 
-  <!-- タブ2（地区担当）：継続・保留・終結 入力 -->
+  <!-- タブ①（地区担当）：継続・保留・終結 入力 -->
   <div id="contTab" class="hidden">
     <div class="card">
       <h2>1. 継続ケース一覧（優先度順：1緊急 → 6終結判断）</h2>
@@ -1421,7 +1421,7 @@
     </div>
   </div>
 
-  <!-- タブ3（地区担当）：簡易月報 -->
+  <!-- タブ③（地区担当）：簡易月報 -->
   <div id="simpleReportTab" class="hidden">
     <div class="card">
       <h2>
@@ -1667,8 +1667,11 @@
     </div>
 
     <div class="card">
-      <h2>1. 年度・月を指定して月報・分析表を出力（A3横PDF）</h2>
-      <p class="notice">出力したい「年度（4月〜翌3月）」と「月」を選択してください。集計更新を実行すると、区別・全体集計表と同時に「クロス集計_分析」「経年統計サマリー」も自動更新されます。</p>
+      <h2>1. 年度・月を指定して月報を出力（A3横PDF・3ページ構成）</h2>
+      <p class="notice">
+        出力したい「年度（4月〜翌3月）」と「月」を選択し、各区または全体のボタンを押すと、該当シートの集計を更新してそのまま A3横 PDF をダウンロードします。<br>
+        ※「クロス集計_分析」は年度切り替え実行時に自動更新されます。「経年統計サマリー」は「全体：更新してPDF出力」時に自動更新されます。
+      </p>
 
       <div class="grid-2">
         <div class="form-group">
@@ -1694,21 +1697,11 @@
         </div>
       </div>
 
-      <div class="form-group">
-        <label class="field-label">PDF出力対象シート（A3横・添付帳票と同一形式）</label>
-        <select id="exportSheetSelect">
-          <option value="ALL">全集計シート一括 PDF（緑区・中央区・南区・全体／全4ページ）</option>
-          <option value="集計_緑区">緑区 集計表のみ（A3横 1ページ）</option>
-          <option value="集計_中央区">中央区 集計表のみ（A3横 1ページ）</option>
-          <option value="集計_南区">南区 集計表のみ（A3横 1ページ）</option>
-          <option value="集計_全体">相模原市全体 集計表のみ（A3横 1ページ）</option>
-          <option value="クロス集計_分析">支援傾向 クロス集計表のみ（A3横 1ページ）</option>
-        </select>
-      </div>
-
-      <div class="btn-row">
-        <button type="button" id="runReportBtn" class="btn btn-outline">集計表・クロス集計・経年サマリーを更新</button>
-        <button type="button" id="downloadPdfBtn" class="btn btn-accent">A3横 PDFをダウンロード</button>
+      <div class="btn-row" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+        <button type="button" class="btn btn-accent run-pdf-btn" data-sheet="集計_緑区" data-label="緑区">緑区：更新してPDF出力</button>
+        <button type="button" class="btn btn-accent run-pdf-btn" data-sheet="集計_中央区" data-label="中央区">中央区：更新してPDF出力</button>
+        <button type="button" class="btn btn-accent run-pdf-btn" data-sheet="集計_南区" data-label="南区">南区：更新してPDF出力</button>
+        <button type="button" class="btn btn-primary run-pdf-btn" data-sheet="集計_全体" data-label="全体">全体：更新してPDF出力</button>
       </div>
     </div>
 
@@ -1716,7 +1709,7 @@
     <div id="fiscalRolloverCard" class="card hidden">
       <h2>2. 年度切り替え・次年度準備（月報担当者専用）</h2>
       <p class="notice">
-        毎年3月分の集計完了後に実行します。次年度用のログシート（<code>月次活動ログ_YYYY</code>）を自動準備し、<strong>継続・保留中のケースは次年度へそのまま引き継ぎ</strong>、<strong>終結済みケースはアーカイブへ退避</strong>して一覧を軽く保ちます。
+        毎年3月分の集計完了後に実行します。次年度用のログシート（<code>月次活動ログ_YYYY</code>）を自動準備し、<strong>クロス集計_分析を自動更新</strong>、<strong>継続・保留中のケースは次年度へそのまま引き継ぎ</strong>、<strong>終結済みケースはアーカイブへ退避</strong>して一覧を軽く保ちます。
       </p>
 
       <div class="form-group">
@@ -2286,7 +2279,7 @@
       return await res.json();
     } catch (err) {
       if (err && err.name === 'AbortError') {
-        throw new Error(`処理がタイムアウトしました（${Math.round(timeoutMs / 1000)}秒経過）。対象シートを「1シートのみ」に変更してお試しください。`);
+        throw new Error(`処理がタイムアウトしました（${Math.round(timeoutMs / 1000)}秒経過）。しばらく待ってから再度お試しください。`);
       }
       throw err;
     } finally {
@@ -2620,7 +2613,6 @@
     document.getElementById('mainApp').classList.remove('hidden');
 
     document.getElementById('meetingWard').value = ward;
-    document.getElementById('exportSheetSelect').value = `集計_${ward}`;
 
     const wardDists = appState.districts.filter(d => d.ward === ward);
     const distSel = document.getElementById('wardDistrictFilter');
@@ -2653,7 +2645,6 @@
     document.getElementById('rolePortal').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
 
-    document.getElementById('exportSheetSelect').value = 'ALL';
     renderFiscalStatusTable();
     configureTabsForRole('report_admin', 'reportTab');
   }
@@ -3114,12 +3105,8 @@
               appState.loadedCases.splice(idx, 1);
             } else {
               const prev = appState.loadedCases[idx];
-              const nextLevel = payload.data.clearSupportLevel
-                ? 0
-                : (Number(payload.data.supportLevel || 0) || prev.supportLevel || 0);
-              const nextLevelDate = nextLevel === 0
-                ? ''
-                : ((nextLevel !== prev.supportLevel || !prev.supportLevelUpdatedAt) ? r.supportLevelUpdatedAt : prev.supportLevelUpdatedAt);
+              const nextLevel = Number(r.supportLevel || 0);
+              const nextLevelDate = r.supportLevelUpdatedAt || '';
               const addedCount = (r.lastYm === getNowYmClient()) ? Number(r.supportCount || 1) : 0;
 
               appState.loadedCases[idx] = {
@@ -3371,6 +3358,7 @@
       <div class="kpi-box"><div class="kpi-label">● 終結判断待ち（6）</div><div class="kpi-main-num">${closeWaitCnt} 件</div></div>
       <div class="kpi-box kpi-total"><div class="kpi-label">● 表示件数 合計</div><div class="kpi-main-num">${list.length} 件</div></div>
     `;
+
     if (list.length === 0) {
       container.innerHTML = `<div style="color:var(--label-tertiary); font-size:0.94rem; padding:14px;">該当するケースがありません。</div>`;
       return;
@@ -3617,56 +3605,43 @@
     }
   });
 
-  document.getElementById('runReportBtn').addEventListener('click', async () => {
-    const targetYm = getSelectedReportYm();
-    setLoading(true, `${targetYm} の集計表・クロス集計を生成中...`);
-    try {
-      const res = await callGas({ action: 'runReport', targetYm }, 50000);
-      if (res.status === 'ok') {
-        showToast(`${targetYm} の集計表を更新しました`);
-      } else {
-        alert('集計エラー: ' + res.message);
-      }
-    } catch (e) {
-      alert('集計通信エラー: ' + (e.message || e));
-    } finally {
-      setLoading(false);
-    }
-  });
+  // 各区・全体の個別集計更新＆PDF出力ボタン
+  document.querySelectorAll('.run-pdf-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const targetYm = getSelectedReportYm();
+      const sheetName = btn.dataset.sheet;
+      const label = btn.dataset.label;
+      let elapsed = 0;
+      setLoading(true, `${targetYm} の「${label}」を集計してPDF作成中...（0秒）`);
+      const secTimer = setInterval(() => {
+        elapsed += 1;
+        document.getElementById('loadingText').textContent = `${targetYm} の「${label}」を集計してPDF作成中...（${elapsed}秒 / 最大55秒）`;
+      }, 1000);
 
-  document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
-    const targetYm = getSelectedReportYm();
-    const sheetFilter = document.getElementById('exportSheetSelect').value;
-    let elapsed = 0;
-    setLoading(true, `${targetYm} のA3横PDFを作成中...（0秒）`);
-    const secTimer = setInterval(() => {
-      elapsed += 1;
-      document.getElementById('loadingText').textContent = `${targetYm} のA3横PDFを作成中...（${elapsed}秒 / 最大45秒）`;
-    }, 1000);
-
-    try {
-      const res = await callGas({ action: 'exportPdf', targetYm, sheetFilter }, 45000);
-      if (res.status === 'ok' && res.file) {
-        const byteChars = atob(res.file.base64);
-        const byteNums = new Array(byteChars.length);
-        for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
-        const blob = new Blob([new Uint8Array(byteNums)], { type: 'application/pdf' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = res.file.filename;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        showToast('PDFをダウンロードしました');
-      } else {
-        alert('PDF出力エラー: ' + (res.message || '出力に失敗しました'));
+      try {
+        const res = await callGas({ action: 'runAndExportReport', targetYm, sheetName }, 55000);
+        if (res.status === 'ok' && res.file) {
+          const byteChars = atob(res.file.base64);
+          const byteNums = new Array(byteChars.length);
+          for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
+          const blob = new Blob([new Uint8Array(byteNums)], { type: 'application/pdf' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = res.file.filename;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          showToast(`${label}のPDFをダウンロードしました`);
+        } else {
+          alert('エラー: ' + (res.message || '更新・出力に失敗しました'));
+        }
+      } catch (e) {
+        alert(e.message || ('通信エラー: ' + e));
+      } finally {
+        clearInterval(secTimer);
+        setLoading(false);
       }
-    } catch (e) {
-      alert(e.message || ('ダウンロードエラー: ' + e));
-    } finally {
-      clearInterval(secTimer);
-      setLoading(false);
-    }
+    });
   });
 
   document.getElementById('executeRolloverBtn').addEventListener('click', async () => {
@@ -3677,12 +3652,13 @@
 
     const msg = `令和${reiwa}年度（${closeFy}年度）の年度切り替えを実行しますか？\n`
       + `・次年度（令和${reiwa + 1}年度）ログシートを自動準備\n`
+      + `・令和${reiwa}年度の「クロス集計_分析」を更新\n`
       + (lockCloseFy ? `・令和${reiwa}年度を「締め済み（ロック）」に変更\n` : '')
       + (archiveClosedCases ? `・終結済みケースをアーカイブシートへ退避（継続中は引き継ぎ）` : '');
 
     if (!confirm(msg)) return;
 
-    setLoading(true, '年度切り替え・アーカイブ処理を実行中...');
+    setLoading(true, '年度切り替え・クロス集計更新・アーカイブ処理を実行中...');
     try {
       const res = await callGas({
         action: 'rolloverFiscalYear',
