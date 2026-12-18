@@ -3342,9 +3342,11 @@
       })
       .sort(sortCasesByPriority);
 
-    const urgentCnt = list.filter(c => c.status !== '終結' && (c.supportLevel === 1 || c.supportLevel === 2)).length;
-    const watchCnt = list.filter(c => c.status !== '終結' && c.supportLevel === 5).length;
-    const closeWaitCnt = list.filter(c => c.status !== '終結' && c.supportLevel === 6).length;
+    // 上部KPIの3項目は「地区での絞り込み」のみ反映（支援度ボタン・検索・登録月では変動しない）
+    const baseList = appState.wardCases.filter(c => !distFilter || c.district === distFilter);
+    const urgentCnt = baseList.filter(c => c.status !== '終結' && (c.supportLevel === 1 || c.supportLevel === 2)).length;
+    const watchCnt = baseList.filter(c => c.status !== '終結' && c.supportLevel === 5).length;
+    const closeWaitCnt = baseList.filter(c => c.status !== '終結' && c.supportLevel === 6).length;
 
     summaryBar.innerHTML = `
       <div class="kpi-box kpi-new"><div class="kpi-label">● 緊急・要注意（1・2）</div><div class="kpi-main-num">${urgentCnt} 件</div></div>
@@ -3352,7 +3354,6 @@
       <div class="kpi-box"><div class="kpi-label">● 終結判断待ち（6）</div><div class="kpi-main-num">${closeWaitCnt} 件</div></div>
       <div class="kpi-box kpi-total"><div class="kpi-label">● 表示件数 合計</div><div class="kpi-main-num">${list.length} 件</div></div>
     `;
-
     if (list.length === 0) {
       container.innerHTML = `<div style="color:var(--label-tertiary); font-size:0.94rem; padding:14px;">該当するケースがありません。</div>`;
       return;
