@@ -2407,7 +2407,7 @@
   function openAuthModalForTarget(target) {
     appState.pendingAuthTarget = target;
     document.getElementById('authModalTitle').textContent = `${target.label} 認証`;
-    document.getElementById('authModalDesc').textContent = `${getRoleLabelText(target.role)}用のパスコードを入力してください（初期値：6275）。`;
+    document.getElementById('authModalDesc').textContent = `${getRoleLabelText(target.role)}用のパスコードを入力してください。`;
     document.getElementById('passcodeInput').value = '';
     const errEl = document.getElementById('authError');
     errEl.style.display = 'none';
