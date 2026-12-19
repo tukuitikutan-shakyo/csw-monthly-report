@@ -413,7 +413,7 @@
     }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* 支援度クイックフィルタピル（区マネージャー用） */
+    /* 支援度クイックフィルタピル */
     .quick-filter-pills {
       display: flex;
       flex-wrap: wrap;
@@ -521,7 +521,7 @@
       margin-top: 3px;
     }
 
-    /* 次回やることメモのバルーン（吹き出し）表示 */
+    /* 次回やることメモのバルーン表示 */
     .next-action-balloon {
       position: relative;
       display: inline-flex;
@@ -579,7 +579,7 @@
     .due-ok { background: #E9F7EC; color: #19692C; border: 1px solid #A9DFB4; }
     .due-close { background: #F3EBFC; color: #5B2C8E; border: 1px solid #D0BFFF; }
 
-    /* ケース過多ステータスバッジ（マネージャー専用） */
+    /* ケース過多ステータスバッジ */
     .load-badge {
       display: inline-block;
       padding: 3px 10px;
@@ -604,7 +604,7 @@
       border: 1px solid rgba(0, 122, 255, 0.25);
     }
 
-    /* 支援度バッジ（1=緊急 〜 6=終結判断） */
+    /* 支援度バッジ */
     .badge-level {
       display: inline-flex;
       align-items: center;
@@ -623,7 +623,7 @@
     .badge-level-6 { background: #F3EBFC; color: #5B2C8E; border: 1px solid #D0BFFF; }
     .badge-level-none { background: #F8F9FA; color: #868E96; border: 1px dashed #CED4DA; font-weight: 400; }
 
-    /* 支援度ガイドボックス（モーダル内自動表示） */
+    /* 支援度ガイドボックス */
     .level-guide-box {
       background: var(--bg-secondary);
       border: 1px solid var(--border-subtle);
@@ -1058,6 +1058,18 @@
 
 <div id="toastHud" class="toast-hud">入力しました</div>
 
+<!-- 共通通知・確認モーダル -->
+<div id="sysDialogModal" class="modal-backdrop hidden" style="z-index: 2100;">
+  <div class="modal" style="max-width: 440px;">
+    <h2 id="sysDialogTitle" style="margin-top:0; font-size:1.1rem; border-bottom:none; padding-bottom:0;">お知らせ</h2>
+    <p id="sysDialogMessage" style="font-size:0.94rem; color:var(--label-secondary); white-space:pre-line; margin:10px 0 18px; line-height:1.65;"></p>
+    <div style="display:flex; gap:10px;">
+      <button type="button" id="sysDialogCancelBtn" class="btn btn-outline hidden" style="flex:1;">キャンセル</button>
+      <button type="button" id="sysDialogOkBtn" class="btn btn-primary" style="flex:2;">OK</button>
+    </div>
+  </div>
+</div>
+
 <!-- 要望・改善フォームモーダル -->
 <div id="feedbackModal" class="modal-backdrop hidden">
   <div class="modal" style="max-width: 500px;">
@@ -1077,7 +1089,7 @@
       <textarea id="fbContentInput" rows="4" placeholder="例：iPadで入力しづらい箇所がある／〇〇の操作時にエラーが出た など"></textarea>
     </div>
     <div class="form-group">
-      <label class="field-label">記載者名（任意）</label>
+      <label class="field-label">記載者名</label>
       <input type="text" id="fbAuthorInput" placeholder="例：津久井 担当（空欄でも送信できます）">
     </div>
     <div style="display:flex; gap:10px; margin-top:16px;">
@@ -1112,14 +1124,14 @@
 <!-- 画面A：起動時の初期表示ポータル -->
 <div id="rolePortal" class="container">
   <div class="card">
-    <h2>1. 各地区担当者ページ（全22地区）</h2>
+    <h2>1. 各地区担当者ページ</h2>
     <p class="notice">担当地区を選択してパスコードを入力すると、継続更新・新規相談・自地区の簡易月報ページが開きます。Safariの「ホーム画面に追加」やブックマークで直接その地区を開けます。</p>
     <div id="portalGridContainer"></div>
   </div>
 
   <div class="card">
-    <h2>2. 各区マネージャーページ（管轄区ケース一覧・会議数入力・月報PDF出力）</h2>
-    <p class="notice">各区のマネージャー専用画面です。マネージャー用パスコードでログインできます。</p>
+    <h2>2. 各区マネージャーページ</h2>
+    <p class="notice">各区のマネージャー専用画面です。管轄区ケース一覧・会議数入力・月報PDF出力を利用できます。</p>
     <div class="role-btn-grid">
       <button type="button" class="district-page-btn manager-page-btn" data-manager-ward="緑区">緑区 マネージャー</button>
       <button type="button" class="district-page-btn manager-page-btn" data-manager-ward="中央区">中央区 マネージャー</button>
@@ -1128,7 +1140,7 @@
   </div>
 
   <div class="card">
-    <h2>3. 月報担当者ページ（全体月報出力・年度管理・パスコード設定）</h2>
+    <h2>3. 月報担当者ページ</h2>
     <p class="notice">全体の月報出力、年度切り替え、および各役割のパスコード設定を行う専用ページです。</p>
     <div class="role-btn-grid">
       <button type="button" id="openReportAdminBtn" class="district-page-btn admin-page-btn">月報担当者ページを開く</button>
@@ -1141,10 +1153,10 @@
   <div class="tabs">
     <button type="button" class="tab-btn tab-cont active" data-tab="contTab" data-roles="district">① 継続・保留・終結 入力</button>
     <button type="button" class="tab-btn" data-tab="newTab" data-roles="district">② 新規相談 入力</button>
-    <button type="button" class="tab-btn" data-tab="simpleReportTab" data-roles="district">③ 簡易月報（自地区）</button>
+    <button type="button" class="tab-btn" data-tab="simpleReportTab" data-roles="district">③ 簡易月報</button>
     <button type="button" class="tab-btn tab-cont" data-tab="wardCasesTab" data-roles="manager">① 管轄区 全ケース一覧</button>
     <button type="button" class="tab-btn" data-tab="meetingTab" data-roles="manager">② 会議数 入力</button>
-    <button type="button" class="tab-btn" data-tab="reportTab" data-roles="manager,report_admin">③ 月報出力（A3横PDF）</button>
+    <button type="button" class="tab-btn" data-tab="reportTab" data-roles="manager,report_admin">③ 月報出力</button>
   </div>
 
   <!-- タブ②（地区担当）：新規相談 入力 -->
@@ -1153,7 +1165,7 @@
       <h2>1. 新規相談 登録日時・当月支援回数</h2>
       <div class="grid-2">
         <div class="form-group">
-          <label class="field-label">登録日時（日付・時間）<span class="req">*</span></label>
+          <label class="field-label">登録日時<span class="req">*</span></label>
           <input type="datetime-local" id="newRegDateTime">
           <div style="font-size:0.8rem; color:var(--label-tertiary); margin-top:4px;">※この日時からケース番号が自動発行されます</div>
         </div>
@@ -1165,7 +1177,7 @@
       </div>
 
       <div class="support-count-box">
-        <label class="field-label" style="color:var(--sys-blue); font-weight:600;">当月の支援回数（新規）<span class="req">*</span></label>
+        <label class="field-label" style="color:var(--sys-blue); font-weight:600;">当月の支援回数<span class="req">*</span></label>
         <div class="support-count-row">
           <input type="number" id="newSupportCount" min="1" max="99" value="1">
           <span style="font-weight:600;">回</span>
@@ -1177,7 +1189,7 @@
     </div>
 
     <div class="card">
-      <h2>2. 基本属性（相談経路・関係機関・年齢・識別メモ）</h2>
+      <h2>2. 基本属性</h2>
       <div class="grid-2">
         <div class="form-group">
           <label class="field-label">相談経路<span class="req">*</span></label>
@@ -1200,18 +1212,18 @@
           <select id="newAgeSelect"></select>
         </div>
         <div class="form-group">
-          <label class="field-label">職員用 識別メモ（個人情報NG）</label>
-          <input type="text" id="newMemoInput" placeholder="例：KRさん ごみ屋敷">
+          <label class="field-label">職員用 識別メモ</label>
+          <input type="text" id="newMemoInput" placeholder="例：KRさん ごみ屋敷 ※氏名・電話番号など個人情報は入力不可">
         </div>
       </div>
       <div class="form-group" style="margin-bottom:0;">
-        <label class="field-label">次回までにやることメモ（一覧のバルーンに表示）</label>
+        <label class="field-label">次回までにやることメモ</label>
         <input type="text" id="newNextActionInput" placeholder="例：来週、民生委員へ安否確認の連絡をする">
       </div>
     </div>
 
     <div class="card">
-      <h2>3. 対象者分類（複数選択可）</h2>
+      <h2>3. 対象者分類</h2>
       <div id="newTargetIssuesGrid" class="check-grid"></div>
       <div id="newTargetOtherBox" class="other-box">
         <label class="field-label">対象者分類「16.その他」内訳<span class="req">*</span></label>
@@ -1220,7 +1232,7 @@
     </div>
 
     <div class="card">
-      <h2>4. 課題分類・支援内容（複数選択可）</h2>
+      <h2>4. 課題分類・支援内容</h2>
       <div id="newSituationsGrid" class="check-grid"></div>
       <div id="newSituationOtherBox" class="other-box">
         <label class="field-label">課題分類「39.その他」内訳<span class="req">*</span></label>
@@ -1235,18 +1247,18 @@
   <!-- タブ①（地区担当）：継続・保留・終結 入力 -->
   <div id="contTab" class="hidden">
     <div class="card">
-      <h2>1. 継続ケース一覧（優先度順：1緊急 → 6終結判断）</h2>
+      <h2>1. 継続ケース一覧</h2>
       <div class="notice">
         支援度 <strong>1（緊急）→ 6（終結判断）→ 未設定</strong> の順に表示しています。ケースをタップすると入力画面が開きます。
       </div>
 
       <div class="filter-bar">
         <div>
-          <label class="field-label">キーワード検索（ケース番号・メモ・次回やること）</label>
+          <label class="field-label">キーワード検索</label>
           <input type="text" id="caseFilterInput" placeholder="ケース番号やメモで絞り込み...">
         </div>
         <div>
-          <label class="field-label">初回登録月（4月〜翌3月）</label>
+          <label class="field-label">初回登録月</label>
           <select id="caseCreatedYmFilter" style="min-width:200px;"></select>
         </div>
         <div>
@@ -1293,9 +1305,9 @@
         <!-- 支援度 1〜6 の目安ガイド自動表示 -->
         <div id="contSupportLevelGuide" class="level-guide-box hidden"></div>
 
-        <!-- 次回までにやることメモ（単独保存ボタン付き） -->
+        <!-- 次回までにやることメモ -->
         <div class="card" style="padding:14px 18px; margin-bottom:14px;">
-          <label class="field-label" style="color:#8A4D00; font-weight:600;">次回までにやることメモ（一覧のバルーンに表示）</label>
+          <label class="field-label" style="color:#8A4D00; font-weight:600;">次回までにやることメモ</label>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <input type="text" id="contNextActionInput" style="flex:1; min-width:220px;" placeholder="例：〇〇さんへ訪問連絡、包括へ状況確認 など">
             <button type="button" id="saveContNextActionBtn" class="btn btn-outline btn-sm" style="min-height:44px; white-space:nowrap;">メモだけ保存</button>
@@ -1321,9 +1333,9 @@
         </div>
 
         <div id="holdSection" class="card hidden" style="border: 1.5px solid var(--sys-orange);">
-          <h2 style="color:var(--sys-orange);">保留・見守り の理由（必須）</h2>
+          <h2 style="color:var(--sys-orange);">保留・見守り の理由</h2>
           <div class="form-group">
-            <label class="field-label">該当理由（1つ選択）<span class="req">*</span></label>
+            <label class="field-label">該当理由<span class="req">*</span></label>
             <select id="holdReasonSelect"></select>
             <div id="holdOtherBox" class="other-box">
               <label class="field-label">その他内訳<span class="req">*</span></label>
@@ -1333,7 +1345,7 @@
         </div>
 
         <div id="closeSection" class="card hidden" style="border: 1.5px solid var(--sys-red);">
-          <h2 style="color:var(--sys-red);">終結 の理由・繋ぎ先（必須）</h2>
+          <h2 style="color:var(--sys-red);">終結 の理由・繋ぎ先</h2>
           <div class="notice" style="background:var(--sys-red-tint); color:#9E0010;">
             ※「終結」で更新すると、このケースは通常の一覧から非表示になります（上の「終結済みケースも表示する」にチェックを入れると再表示できます）。
           </div>
@@ -1346,7 +1358,7 @@
             </div>
           </div>
           <div id="closeDestGroup" class="form-group hidden">
-            <label class="field-label">繋ぎ先（終結理由2・3の場合必須）<span class="req">*</span></label>
+            <label class="field-label">繋ぎ先<span class="req">*</span></label>
             <select id="closeDestSelect"></select>
             <div id="closeDestOtherBox" class="other-box">
               <label class="field-label">繋ぎ先 その他内訳<span class="req">*</span></label>
@@ -1430,7 +1442,7 @@
       </h2>
       <div class="grid-2" style="margin-bottom:14px;">
         <div class="form-group" style="margin-bottom:0;">
-          <label class="field-label">対象年度（4月〜翌3月）</label>
+          <label class="field-label">対象年度</label>
           <select id="simpleFiscalYear"></select>
         </div>
         <div class="form-group" style="margin-bottom:0;">
@@ -1456,7 +1468,7 @@
 
       <div class="grid-2">
         <div>
-          <h3 style="font-size:0.96rem; font-weight:600; margin:10px 0 8px; color:var(--label-secondary);">当月の対象者分類 内訳（支援回数）</h3>
+          <h3 style="font-size:0.96rem; font-weight:600; margin:10px 0 8px; color:var(--label-secondary);">当月の対象者分類 内訳</h3>
           <table class="fy-table">
             <thead>
               <tr>
@@ -1468,7 +1480,7 @@
           </table>
         </div>
         <div>
-          <h3 style="font-size:0.96rem; font-weight:600; margin:10px 0 8px; color:var(--label-secondary);">当月の課題分類 内訳（支援回数）</h3>
+          <h3 style="font-size:0.96rem; font-weight:600; margin:10px 0 8px; color:var(--label-secondary);">当月の課題分類 内訳</h3>
           <table class="fy-table">
             <thead>
               <tr>
@@ -1488,7 +1500,7 @@
     <div class="card">
       <h2 id="wardCasesHeading">管轄区 全ケース一覧</h2>
       <div class="notice">
-        担当区内の<strong>すべての地区のケース</strong>を優先度順（1:緊急 → 6:終結判断）で表示しています。ケースをタップすると詳細確認・<strong>支援度（1〜6）変更</strong>・<strong>次回やることメモの編集</strong>ができます。
+        担当区内の<strong>すべての地区のケース</strong>を優先度順で表示しています。ケースをタップすると詳細確認・<strong>支援度変更</strong>・<strong>処理区分変更</strong>・<strong>次回やることメモの編集</strong>ができます。
       </div>
 
       <div id="wardCasesSummaryBar" class="kpi-grid" style="margin-bottom:14px;"></div>
@@ -1509,11 +1521,11 @@
           <select id="wardDistrictFilter" style="min-width:185px;"></select>
         </div>
         <div>
-          <label class="field-label">キーワード検索（ケース番号・メモ・分類）</label>
+          <label class="field-label">キーワード検索</label>
           <input type="text" id="wardCaseFilterInput" placeholder="ケース番号やメモで絞り込み...">
         </div>
         <div>
-          <label class="field-label">初回登録月（4月〜翌3月）</label>
+          <label class="field-label">初回登録月</label>
           <select id="wardCreatedYmFilter" style="min-width:200px;"></select>
         </div>
         <div>
@@ -1529,7 +1541,7 @@
       <div id="wardCaseListContainer" class="case-list"></div>
     </div>
 
-    <!-- 区マネージャー向け ケース詳細＆支援度変更＆次回やることメモモーダル -->
+    <!-- 区マネージャー向け ケース詳細モーダル -->
     <div id="wardCaseDetailModal" class="modal-backdrop hidden">
       <div class="modal modal-sheet">
         <div class="modal-sheet-header">
@@ -1554,7 +1566,7 @@
         <div id="wardModalLevelGuide" class="level-guide-box hidden"></div>
 
         <div class="card" style="padding:14px 18px; margin-bottom:14px;">
-          <label class="field-label" style="color:var(--sys-green-dark); font-weight:600;">処理区分（ステータス）の変更</label>
+          <label class="field-label" style="color:var(--sys-green-dark); font-weight:600;">処理区分の変更</label>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <select id="wardStatusSelect" style="flex:1; min-width:180px;">
               <option value="継続">継続</option>
@@ -1585,7 +1597,7 @@
   <!-- タブ②（区マネージャー専用）：会議数入力 -->
   <div id="meetingTab" class="hidden">
     <div class="card">
-      <h2>会議開催数の登録（チーム検討会・GSV）</h2>
+      <h2>会議開催数の登録</h2>
       <div class="grid-2">
         <div class="form-group">
           <label class="field-label">対象年月<span class="req">*</span></label>
@@ -1638,7 +1650,7 @@
 
   <!-- タブ③（区マネージャー・月報担当者）：ダッシュボード ＆ 月報出力 ＆ 年度管理 ＆ パスコード設定 -->
   <div id="reportTab" class="hidden">
-    <!-- 区マネージャー専用：地区別ケース過多状況（上）＋ 簡易月報（下） -->
+    <!-- 区マネージャー専用：地区別ケース過多状況 ＋ 簡易月報 -->
     <div id="managerDashboardCard" class="card hidden">
       <h2>
         <span id="managerDashHeading">地区別ケース状況・簡易月報</span>
@@ -1648,7 +1660,6 @@
         ※判定基準：支援度1=5pt / 2=4pt / 3=3pt / 4=2pt / 5=1pt / 6=0pt（<strong>0〜29pt：適正</strong> ／ <strong>30〜39pt：注意</strong> ／ <strong>40pt以上：ケース過多</strong>）
       </p>
 
-      <!-- 上段：各地区の現状継続中ケース数・支援度内訳・過多ステータス -->
       <h3 style="font-size:0.96rem; font-weight:600; margin:6px 0 8px; color:var(--label-secondary);">各地区の継続中ケース数・支援度・ケース過多ステータス</h3>
       <div style="overflow-x:auto; margin-bottom:20px;">
         <table class="fy-table" style="font-size:0.86rem;">
@@ -1673,15 +1684,14 @@
         </table>
       </div>
 
-      <!-- 下段：管轄区の簡易月報 -->
       <h3 id="managerSimpleReportTitle" style="font-size:0.96rem; font-weight:600; margin:6px 0 8px; color:var(--label-secondary);">管轄区 簡易月報</h3>
       <div id="managerSimpleKpiContainer" class="kpi-grid" style="margin-bottom:0;"></div>
     </div>
 
     <div class="card">
-      <h2>1. 年度・月を指定して月報を出力（A3横PDF・3ページ構成）</h2>
+      <h2>1. 年度・月を指定して月報を出力</h2>
       <p class="notice">
-        出力したい「年度（4月〜翌3月）」と「月」を選択し、各区または全体のボタンを押すと、該当シートの集計を更新してそのまま A3横 PDF をダウンロードします。<br>
+        出力したい年度と月を選択し、各区または全体のボタンを押すと、該当シートの集計を更新してそのまま A3横 PDF をダウンロードします。<br>
         ※「クロス集計_分析」は年度切り替え実行時に自動更新されます。「経年統計サマリー」は「全体：更新してPDF出力」時に自動更新されます。
       </p>
 
@@ -1717,9 +1727,9 @@
       </div>
     </div>
 
-    <!-- 年度切り替え・年度締め管理カード（※月報担当者専用） -->
+    <!-- 年度切り替え・年度締め管理カード -->
     <div id="fiscalRolloverCard" class="card hidden">
-      <h2>2. 年度切り替え・次年度準備（月報担当者専用）</h2>
+      <h2>2. 年度切り替え・次年度準備</h2>
       <p class="notice">
         毎年3月分の集計完了後に実行します。次年度用のログシート（<code>月次活動ログ_YYYY</code>）を自動準備し、<strong>クロス集計_分析を自動更新</strong>、<strong>継続・保留中のケースは次年度へそのまま引き継ぎ</strong>、<strong>終結済みケースはアーカイブへ退避</strong>して一覧を軽く保ちます。
       </p>
@@ -1732,17 +1742,17 @@
       <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:16px;">
         <label class="revive-toggle" style="margin-top:0;">
           <input type="checkbox" id="rolloverLockCheck" checked>
-          <span>対象年度を「締め済み（ロック）」にして誤登録・上書きを防止する</span>
+          <span>対象年度を「締め済み」にして誤登録・上書きを防止する</span>
         </label>
         <label class="revive-toggle" style="margin-top:0;">
           <input type="checkbox" id="rolloverArchiveCheck" checked>
-          <span>現在「終結」ステータスのケースをアーカイブへ移動する（継続中は引き継ぎ）</span>
+          <span>現在「終結」ステータスのケースをアーカイブへ移動する</span>
         </label>
       </div>
 
       <button type="button" id="executeRolloverBtn" class="btn btn-primary">年度切り替え・次年度準備を実行する</button>
 
-      <h3 style="font-size:0.96rem; font-weight:600; margin:20px 0 8px; color:var(--label-secondary);">年度別ステータス一覧（締めロック管理）</h3>
+      <h3 style="font-size:0.96rem; font-weight:600; margin:20px 0 8px; color:var(--label-secondary);">年度別ステータス一覧</h3>
       <div style="overflow-x:auto;">
         <table class="fy-table">
           <thead>
@@ -1759,9 +1769,9 @@
       </div>
     </div>
 
-    <!-- パスコード設定カード（※月報担当者専用） -->
+    <!-- パスコード設定カード -->
     <div id="passcodeSettingsCard" class="card hidden">
-      <h2>3. 役割別パスコード設定（月報担当者専用）</h2>
+      <h2>3. 役割別パスコード設定</h2>
       <p class="notice">
         地区担当・区マネージャー・月報担当者のパスコードを個別に変更できます（初期値はいずれも <code>6275</code>）。保存後すぐに全端末へ反映されます。
       </p>
@@ -1787,7 +1797,6 @@
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbzWcHT8XFklIp4GMoKmR2SapXyMMpJJq-zUQUWHrgzboq3NM7P33nswdWFtd3j1UYmU6w/exec';
 
-  // CSW個別ケースにおけるケース管理の目安（素案）に基づく定義
   const SUPPORT_LEVEL_GUIDES = {
     1: {
       short: '緊急',
@@ -1890,6 +1899,50 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
   }
 
+  function showSysAlert(message, title = 'お知らせ') {
+    return new Promise((resolve) => {
+      const modal = document.getElementById('sysDialogModal');
+      document.getElementById('sysDialogTitle').textContent = title;
+      document.getElementById('sysDialogMessage').textContent = message;
+      const cancelBtn = document.getElementById('sysDialogCancelBtn');
+      const okBtn = document.getElementById('sysDialogOkBtn');
+
+      cancelBtn.classList.add('hidden');
+      okBtn.textContent = 'OK';
+      okBtn.className = 'btn btn-primary';
+      modal.classList.remove('hidden');
+
+      okBtn.onclick = () => {
+        modal.classList.add('hidden');
+        resolve();
+      };
+    });
+  }
+
+  function showSysConfirm(message, title = '確認', okText = '実行する', isDanger = false) {
+    return new Promise((resolve) => {
+      const modal = document.getElementById('sysDialogModal');
+      document.getElementById('sysDialogTitle').textContent = title;
+      document.getElementById('sysDialogMessage').textContent = message;
+      const cancelBtn = document.getElementById('sysDialogCancelBtn');
+      const okBtn = document.getElementById('sysDialogOkBtn');
+
+      cancelBtn.classList.remove('hidden');
+      okBtn.textContent = okText;
+      okBtn.className = isDanger ? 'btn btn-danger' : 'btn btn-primary';
+      modal.classList.remove('hidden');
+
+      cancelBtn.onclick = () => {
+        modal.classList.add('hidden');
+        resolve(false);
+      };
+      okBtn.onclick = () => {
+        modal.classList.add('hidden');
+        resolve(true);
+      };
+    });
+  }
+
   function normalizeYmClient(val) {
     if (!val) return '';
     const s = String(val).trim().replace(/\//g, '-');
@@ -1970,12 +2023,11 @@
     `;
   }
 
-  // 支援度変更日（N列）基準の期限アラート計算
   function computeDueBadgeHtml(c) {
     if (c.status === '終結') return '';
     const lv = Number(c.supportLevel || 0);
     if (lv === 1) {
-      return `<span class="due-badge due-urgent">緊急対応（即時）</span>`;
+      return `<span class="due-badge due-urgent">緊急対応</span>`;
     }
     if (lv === 6) {
       return `<span class="due-badge due-close">チーム打合せで終結判断</span>`;
@@ -2055,15 +2107,15 @@
     const sortedFys = Array.from(fySet).sort((a, b) => b - a);
     const fiscalMonthOrder = [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3];
 
-    let html = '<option value="">すべて（全期間）</option>';
+    let html = '<option value="">すべて</option>';
     sortedFys.forEach(fy => {
       const reiwa = fy - 2018;
-      html += `<optgroup label="令和${reiwa}年度（${fy}年4月〜${fy + 1}年3月）">`;
+      html += `<optgroup label="令和${reiwa}年度">`;
       fiscalMonthOrder.forEach(m => {
         const calYear = m >= 4 ? fy : fy + 1;
         const ymVal = `${calYear}-${String(m).padStart(2, '0')}`;
         const reiwaCal = calYear - 2018;
-        html += `<option value="${ymVal}">令和${reiwaCal}年 ${m}月（${ymVal}）</option>`;
+        html += `<option value="${ymVal}">令和${reiwaCal}年 ${m}月</option>`;
       });
       html += '</optgroup>';
     });
@@ -2111,7 +2163,6 @@
     });
   }
 
-  // 地区担当：継続モーダル内の支援度選択（ガイド即時更新）
   setupLevelPicker('modalSupportLevelGroup', 'modalSupportLevelInput', (lv) => {
     appState.clearContLevelFlag = (lv === 0);
     const target = appState.loadedCases.find(x => x.caseNo === document.getElementById('selectedCaseNo').value);
@@ -2119,7 +2170,6 @@
     renderSupportLevelGuideBox('contSupportLevelGuide', lv, dStr);
   });
 
-  // 区マネージャー：詳細モーダル内の支援度選択（即時保存＋N列自動記録）
   setupLevelPicker('wardModalSupportLevelGroup', 'wardModalSupportLevelInput', async (newLevel) => {
     const caseNo = appState.activeWardCaseNo;
     if (!caseNo) return;
@@ -2143,16 +2193,15 @@
         }
         showToast(res.supportLevel ? `支援度 ${res.supportLevel} に更新しました` : '支援度を未設定に戻しました');
       } else {
-        alert('エラー: ' + res.message);
+        await showSysAlert('エラー: ' + res.message, '更新エラー');
       }
     } catch (e) {
-      alert('通信エラー: ' + (e.message || e));
+      await showSysAlert('通信エラー: ' + (e.message || e), '通信エラー');
     } finally {
       setLoading(false);
     }
   });
 
-  // 次回やることメモ単独保存（地区担当モーダル）
   document.getElementById('saveContNextActionBtn').addEventListener('click', async () => {
     const caseNo = document.getElementById('selectedCaseNo').value;
     if (!caseNo) return;
@@ -2172,16 +2221,15 @@
         }
         showToast('次回やることメモを保存しました');
       } else {
-        alert('エラー: ' + res.message);
+        await showSysAlert('エラー: ' + res.message, '保存エラー');
       }
     } catch (e) {
-      alert('通信エラー: ' + (e.message || e));
+      await showSysAlert('通信エラー: ' + (e.message || e), '通信エラー');
     } finally {
       setLoading(false);
     }
   });
 
-  // 次回やることメモ単独保存（区マネージャー詳細モーダル）
   document.getElementById('saveWardNextActionBtn').addEventListener('click', async () => {
     const caseNo = appState.activeWardCaseNo;
     if (!caseNo) return;
@@ -2202,16 +2250,15 @@
         }
         showToast('次回やることメモを保存しました');
       } else {
-        alert('エラー: ' + res.message);
+        await showSysAlert('エラー: ' + res.message, '保存エラー');
       }
     } catch (e) {
-      alert('通信エラー: ' + (e.message || e));
+      await showSysAlert('通信エラー: ' + (e.message || e), '通信エラー');
     } finally {
       setLoading(false);
     }
   });
 
-  // 処理区分（ステータス）単独保存（区マネージャー詳細モーダル）
   document.getElementById('saveWardStatusBtn').addEventListener('click', async () => {
     const caseNo = appState.activeWardCaseNo;
     if (!caseNo) return;
@@ -2239,10 +2286,10 @@
         }
         showToast(`処理区分を「${res.statusValue}」に更新しました`);
       } else {
-        alert('エラー: ' + res.message);
+        await showSysAlert('エラー: ' + res.message, '更新エラー');
       }
     } catch (e) {
-      alert('通信エラー: ' + (e.message || e));
+      await showSysAlert('通信エラー: ' + (e.message || e), '通信エラー');
     } finally {
       setLoading(false);
     }
@@ -2265,7 +2312,7 @@
       const reiwa = fy - 2018;
       const opt1 = document.createElement('option');
       opt1.value = String(fy);
-      opt1.textContent = `令和${reiwa}年度（${fy}年度）`;
+      opt1.textContent = `令和${reiwa}年度`;
       if (fy === curFy) opt1.selected = true;
       fySel.appendChild(opt1);
 
@@ -2276,7 +2323,7 @@
       if (fy <= curFy + 1) {
         const opt2 = document.createElement('option');
         opt2.value = String(fy);
-        opt2.textContent = `令和${reiwa}年度（${fy}年度） → 令和${reiwa + 1}年度へ`;
+        opt2.textContent = `令和${reiwa}年度 → 令和${reiwa + 1}年度`;
         if (fy === curFy) opt2.selected = true;
         rollSel.appendChild(opt2);
       }
@@ -2418,7 +2465,7 @@
         errEl.style.display = 'block';
       }
     } catch (e) {
-      alert('通信エラーが発生しました: ' + (e.message || e));
+      await showSysAlert('通信エラーが発生しました: ' + (e.message || e), '通信エラー');
     } finally {
       setLoading(false);
     }
@@ -2458,10 +2505,15 @@
     const mPass = document.getElementById('setPassManager').value.trim();
     const aPass = document.getElementById('setPassAdmin').value.trim();
     if (!dPass || !mPass || !aPass) {
-      alert('3つすべてのパスコードを入力してください。');
+      await showSysAlert('3つすべてのパスコードを入力してください。', '入力確認');
       return;
     }
-    if (!confirm('役割別パスコードを更新しますか？\n更新後は変更後のパスコードでのみログインできます。')) return;
+    const ok = await showSysConfirm(
+      '役割別パスコードを更新しますか？\n更新後は変更後のパスコードでのみログインできます。',
+      'パスコード更新の確認',
+      '更新する'
+    );
+    if (!ok) return;
     setLoading(true, 'パスコードを保存中...');
     try {
       const res = await callGas({
@@ -2482,10 +2534,10 @@
         fillPasscodeInputs(res.passcodes);
         showToast('パスコードを保存しました');
       } else {
-        alert('エラー: ' + res.message);
+        await showSysAlert('エラー: ' + res.message, '保存エラー');
       }
     } catch (e) {
-      alert('通信エラー: ' + (e.message || e));
+      await showSysAlert('通信エラー: ' + (e.message || e), '通信エラー');
     } finally {
       setLoading(false);
     }
@@ -2504,7 +2556,7 @@
       const btnText = isLocked ? 'ロック解除' : '締めロック';
       return `
         <tr>
-          <td><strong>${row.label}</strong>（${row.fy}）</td>
+          <td><strong>${row.label}</strong></td>
           <td><span class="badge ${isLocked ? 'badge-closed' : 'badge-month-active'}">${row.status}</span></td>
           <td>${row.closedAt || '-'}</td>
           <td>${row.archivedCount}件</td>
@@ -2521,7 +2573,12 @@
       btn.addEventListener('click', async () => {
         const fy = Number(btn.dataset.fy);
         const nextStatus = btn.dataset.next;
-        if (!confirm(`令和${fy - 2018}年度を「${nextStatus}」に変更しますか？`)) return;
+        const ok = await showSysConfirm(
+          `令和${fy - 2018}年度を「${nextStatus}」に変更しますか？`,
+          '年度ステータス変更の確認',
+          '変更する'
+        );
+        if (!ok) return;
         setLoading(true, '年度ステータスを更新中...');
         try {
           const res = await callGas({ action: 'toggleFiscalLock', fy, newStatus: nextStatus });
@@ -2529,7 +2586,7 @@
             appState.fiscalYears = res.fiscalYears || [];
             renderFiscalStatusTable();
           } else {
-            alert('エラー: ' + res.message);
+            await showSysAlert('エラー: ' + res.message, '更新エラー');
           }
         } finally {
           setLoading(false);
@@ -2545,7 +2602,7 @@
       const list = appState.districts.filter(d => d.ward === w);
       return `
         <div class="ward-group">
-          <div class="ward-title">${w}（${list.length}地区）</div>
+          <div class="ward-title">${w}</div>
           <div class="district-btn-grid">
             ${list.map(d => `
               <button type="button" class="district-page-btn" data-ward="${d.ward}" data-district="${d.name}">
@@ -2604,7 +2661,7 @@
       if (btn.dataset.tab === 'reportTab') {
         btn.textContent = (role === 'report_admin')
           ? '① 月報出力・年度管理・パスコード設定'
-          : '③ 月報出力（A3横PDF）';
+          : '③ 月報出力';
       }
     });
     document.getElementById('managerDashboardCard').classList.toggle('hidden', role !== 'manager');
@@ -2665,9 +2722,9 @@
 
     const wardDists = appState.districts.filter(d => d.ward === ward);
     const distSel = document.getElementById('wardDistrictFilter');
-    distSel.innerHTML = `<option value="">すべての地区（${ward}全域・${wardDists.length}地区）</option>` +
+    distSel.innerHTML = `<option value="">すべての地区</option>` +
       wardDists.map(d => `<option value="${d.name}">${d.name}</option>`).join('');
-    document.getElementById('wardCasesHeading').textContent = `${ward} 全ケース一覧（全${wardDists.length}地区）`;
+    document.getElementById('wardCasesHeading').textContent = `${ward} 全ケース一覧`;
 
     appState.wardLevelFilter = 'all';
     document.querySelectorAll('#wardLevelFilterPills .qf-pill').forEach(p => {
@@ -2686,7 +2743,7 @@
     location.hash = encodeURIComponent('月報担当');
 
     const badge = document.getElementById('currentRoleBadge');
-    badge.textContent = '月報担当者（全体管理）';
+    badge.textContent = '月報担当者';
     badge.className = 'header-district-pill pill-admin';
     badge.classList.remove('hidden');
 
@@ -3057,7 +3114,7 @@
           buildFiscalCreatedYmOptions();
         }
         resetNewForm();
-        showToast('入力しました');
+        await showSysAlert('新規相談を登録しました。\n\n「ここる」への登録も忘れずにお願いします。', '登録完了');
       } else {
         showInlineError('newErrorBanner', '登録エラー: ' + res.message);
       }
@@ -3178,7 +3235,7 @@
           renderCaseList();
         }
         resetContForm();
-        alert('継続ケースを更新しました。\n\n「ここる」の編集も忘れずにお願いします。');
+        await showSysAlert('継続ケースを更新しました。\n\n「ここる」の編集も忘れずにお願いします。', '更新完了');
       } else {
         showInlineError('contErrorBanner', 'エラー: ' + res.message);
       }
@@ -3192,7 +3249,7 @@
   async function loadDistrictSimpleSummary() {
     if (!appState.currentDistrict) return;
     const targetYm = getSelectedSimpleYm();
-    document.getElementById('simpleReportHeading').textContent = `${appState.currentDistrict} の簡易月報（${targetYm}）`;
+    document.getElementById('simpleReportHeading').textContent = `${appState.currentDistrict} の簡易月報`;
     setLoading(true, `${appState.currentDistrict} の簡易月報を集計中...`);
     try {
       const res = await callGas({
@@ -3204,7 +3261,7 @@
       if (res.status === 'ok' && res.summary) {
         renderSimpleSummary(res.summary);
       } else {
-        alert('集計エラー: ' + (res.message || '取得できませんでした'));
+        await showSysAlert('集計エラー: ' + (res.message || '取得できませんでした'), '集計エラー');
       }
     } finally {
       setLoading(false);
@@ -3218,17 +3275,17 @@
 
     document.getElementById('simpleKpiContainer').innerHTML = `
       <div class="kpi-box kpi-new">
-        <div class="kpi-label">● 新規相談（当月）</div>
+        <div class="kpi-label">● 新規相談</div>
         <div class="kpi-main-num">${m.newPeople}人 ／ ${m.newSupport}回</div>
         <div class="kpi-sub-num">年度累計：${c.newPeople}人 ／ ${c.newSupport}回</div>
       </div>
       <div class="kpi-box kpi-cont">
-        <div class="kpi-label">● 継続相談（当月）</div>
+        <div class="kpi-label">● 継続相談</div>
         <div class="kpi-main-num">${m.contPeople}人 ／ ${m.contSupport}回</div>
         <div class="kpi-sub-num">年度累計：${c.contPeople}人 ／ ${c.contSupport}回</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-label">● 保留・見守り ／ 終結（当月）</div>
+        <div class="kpi-label">● 保留・見守り ／ 終結</div>
         <div class="kpi-main-num">保留 ${m.holdCount}件 ／ 終結 ${m.closeCount}件</div>
         <div class="kpi-sub-num">年度累計：保留 ${c.holdCount}件 ／ 終結 ${c.closeCount}件</div>
       </div>
@@ -3254,7 +3311,6 @@
   document.getElementById('simpleMonthSelect').addEventListener('change', loadDistrictSimpleSummary);
   document.getElementById('reloadSimpleReportBtn').addEventListener('click', loadDistrictSimpleSummary);
 
-  // 区マネージャー専用：地区別ケース過多状況（上段）＋ 管轄区簡易月報（下段）
   async function loadManagerDashboard() {
     if (appState.role !== 'manager') return;
     const targetYm = getSelectedReportYm();
@@ -3274,7 +3330,6 @@
       document.getElementById('managerDashHeading').textContent = `${d.ward} 地区別ケース状況・簡易月報`;
       document.getElementById('managerSimpleReportTitle').textContent = `${d.ward} 簡易月報【${d.label}】`;
 
-      // 上段：地区別テーブル
       tbody.innerHTML = d.districtStats.map(st => {
         const badgeCls = st.statusKey === 'over' ? 'load-over' : (st.statusKey === 'warn' ? 'load-warn' : 'load-ok');
         return `
@@ -3294,22 +3349,21 @@
         `;
       }).join('');
 
-      // 下段：簡易月報KPI
       const m = d.month;
       const c = d.cumulative;
       kpiBox.innerHTML = `
         <div class="kpi-box kpi-new">
-          <div class="kpi-label">● 新規相談（当月）</div>
+          <div class="kpi-label">● 新規相談</div>
           <div class="kpi-main-num">${m.newPeople}人 ／ ${m.newSupport}回</div>
           <div class="kpi-sub-num">年度累計：${c.newPeople}人 ／ ${c.newSupport}回</div>
         </div>
         <div class="kpi-box kpi-cont">
-          <div class="kpi-label">● 継続相談（当月）</div>
+          <div class="kpi-label">● 継続相談</div>
           <div class="kpi-main-num">${m.contPeople}人 ／ ${m.contSupport}回</div>
           <div class="kpi-sub-num">年度累計：${c.contPeople}人 ／ ${c.contSupport}回</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">● 保留・見守り ／ 終結（当月）</div>
+          <div class="kpi-label">● 保留・見守り ／ 終結</div>
           <div class="kpi-main-num">保留 ${m.holdCount}件 ／ 終結 ${m.closeCount}件</div>
           <div class="kpi-sub-num">年度累計：保留 ${c.holdCount}件 ／ 終結 ${c.closeCount}件</div>
         </div>
@@ -3328,7 +3382,6 @@
   document.getElementById('reportFiscalYear').addEventListener('change', loadManagerDashboard);
   document.getElementById('reportMonthSelect').addEventListener('change', loadManagerDashboard);
 
-  // 区マネージャー：支援度ワンタップフィルタ
   document.querySelectorAll('#wardLevelFilterPills .qf-pill').forEach(pill => {
     pill.addEventListener('click', () => {
       appState.wardLevelFilter = pill.dataset.lvfilter;
@@ -3395,7 +3448,6 @@
       })
       .sort(sortCasesByPriority);
 
-    // 上部KPIの3項目は「地区での絞り込み」のみ反映（支援度ボタン・検索・登録月では変動しない）
     const baseList = appState.wardCases.filter(c => !distFilter || c.district === distFilter);
     const urgentCnt = baseList.filter(c => c.status !== '終結' && (c.supportLevel === 1 || c.supportLevel === 2)).length;
     const watchCnt = baseList.filter(c => c.status !== '終結' && c.supportLevel === 5).length;
@@ -3466,9 +3518,9 @@
     renderSupportLevelGuideBox('wardModalLevelGuide', c.supportLevel || 0, c.supportLevelUpdatedAt || '');
     document.getElementById('wardStatusSelect').value = c.status || '継続';
     document.getElementById('wardNextActionInput').value = c.nextActionMemo || '';
-    
-    const targetList = (c.targetIssues || []).length > 0 ? c.targetIssues.join('、') : '（未選択）';
-    const sitList = (c.situations || []).length > 0 ? c.situations.join('、') : '（未選択）';
+
+    const targetList = (c.targetIssues || []).length > 0 ? c.targetIssues.join('、') : '未選択';
+    const sitList = (c.situations || []).length > 0 ? c.situations.join('、') : '未選択';
 
     document.getElementById('wardModalCaseBody').innerHTML = `
       <table class="detail-kv-table">
@@ -3476,15 +3528,15 @@
         <tr><th>ケース番号</th><td><strong style="font-weight:600;">${escapeHtml(c.caseNo)}</strong></td></tr>
         <tr><th>現在のステータス</th><td><strong style="font-weight:600;">${escapeHtml(c.status)}</strong>（今月支援済：${Number(c.monthSupportCount || 0)}回）</td></tr>
         <tr><th>現在の支援度</th><td>${renderSupportLevelBadge(c.supportLevel)} ${computeDueBadgeHtml(c)}</td></tr>
-        <tr><th>支援度変更日</th><td>${escapeHtml(normalizeDateYmdClient(c.supportLevelUpdatedAt) || '（未記録）')}</td></tr>
+        <tr><th>支援度変更日</th><td>${escapeHtml(normalizeDateYmdClient(c.supportLevelUpdatedAt) || '未記録')}</td></tr>
         <tr><th>初回登録日時</th><td>${escapeHtml(c.createdAt || '-')}</td></tr>
         <tr><th>最終更新年月</th><td>${escapeHtml(normalizeYmClient(c.lastYm) || '-')}</td></tr>
         <tr><th>年齢区分</th><td>${escapeHtml(c.age || '不明')}</td></tr>
-        <tr><th>相談経路</th><td>${escapeHtml(c.route || '（未設定）')}</td></tr>
-        <tr><th>関係機関</th><td>${escapeHtml(c.agency || '（なし）')}</td></tr>
+        <tr><th>相談経路</th><td>${escapeHtml(c.route || '未設定')}</td></tr>
+        <tr><th>関係機関</th><td>${escapeHtml(c.agency || 'なし')}</td></tr>
         <tr><th>対象者分類</th><td>${escapeHtml(targetList)}</td></tr>
         <tr><th>課題分類・支援内容</th><td>${escapeHtml(sitList)}</td></tr>
-        <tr><th>職員用 識別メモ</th><td><strong style="font-weight:600;">${escapeHtml(c.memo || '（記載なし）')}</strong></td></tr>
+        <tr><th>職員用 識別メモ</th><td><strong style="font-weight:600;">${escapeHtml(c.memo || '記載なし')}</strong></td></tr>
       </table>
     `;
   }
@@ -3511,14 +3563,14 @@
   document.getElementById('closeWardCaseModalBtn').addEventListener('click', closeWardCaseDetailModal);
   document.getElementById('closeWardCaseModalBottomBtn').addEventListener('click', closeWardCaseDetailModal);
 
-  // ケース削除（地区担当モーダル）
   document.getElementById('deleteContCaseBtn').addEventListener('click', async () => {
     const caseNo = document.getElementById('selectedCaseNo').value;
     if (!caseNo) return;
-    const ok = confirm(
-      `ケース番号「${caseNo}」を完全に削除しますか？\n`
-      + `※運用中年度の活動ログもあわせて削除されます。\n`
-      + `※この操作は取り消せません。`
+    const ok = await showSysConfirm(
+      `ケース番号「${caseNo}」を完全に削除しますか？\n※運用中年度の活動ログもあわせて削除されます。\n※この操作は取り消せません。`,
+      'ケース削除の確認',
+      '削除する',
+      true
     );
     if (!ok) return;
 
@@ -3541,7 +3593,7 @@
         }
         const skipped = (res.result && res.result.skippedLockedYears) || [];
         if (skipped.length > 0) {
-          alert(`ケースを削除しました。\n※締め済み年度（${skipped.join(', ')}年度）のログは保護のため残しています。`);
+          await showSysAlert(`ケースを削除しました。\n※締め済み年度（${skipped.join(', ')}年度）のログは保護のため残しています。`, '削除完了');
         } else {
           showToast('ケースを削除しました');
         }
@@ -3555,14 +3607,14 @@
     }
   });
 
-  // ケース削除（区マネージャー詳細モーダル）
   document.getElementById('deleteWardCaseBtn').addEventListener('click', async () => {
     const caseNo = appState.activeWardCaseNo;
     if (!caseNo) return;
-    const ok = confirm(
-      `ケース番号「${caseNo}」を完全に削除しますか？\n`
-      + `※運用中年度の活動ログもあわせて削除されます。\n`
-      + `※この操作は取り消せません。`
+    const ok = await showSysConfirm(
+      `ケース番号「${caseNo}」を完全に削除しますか？\n※運用中年度の活動ログもあわせて削除されます。\n※この操作は取り消せません。`,
+      'ケース削除の確認',
+      '削除する',
+      true
     );
     if (!ok) return;
 
@@ -3585,15 +3637,15 @@
         }
         const skipped = (res.result && res.result.skippedLockedYears) || [];
         if (skipped.length > 0) {
-          alert(`ケースを削除しました。\n※締め済み年度（${skipped.join(', ')}年度）のログは保護のため残しています。`);
+          await showSysAlert(`ケースを削除しました。\n※締め済み年度（${skipped.join(', ')}年度）のログは保護のため残しています。`, '削除完了');
         } else {
           showToast('ケースを削除しました');
         }
       } else {
-        alert('削除エラー: ' + (res.message || '削除に失敗しました'));
+        await showSysAlert('削除エラー: ' + (res.message || '削除に失敗しました'), '削除エラー');
       }
     } catch (e) {
-      alert('通信エラー: ' + (e.message || e));
+      await showSysAlert('通信エラー: ' + (e.message || e), '通信エラー');
     } finally {
       setLoading(false);
     }
@@ -3639,7 +3691,10 @@
     const ward = document.getElementById('meetingWard').value;
     const teamCount = document.getElementById('teamCountInput').value;
     const gsvCount = document.getElementById('gsvCountInput').value;
-    if (!targetYm) return alert('対象年月を選択してください。');
+    if (!targetYm) {
+      await showSysAlert('対象年月を選択してください。', '入力確認');
+      return;
+    }
 
     setLoading(true, '会議数を登録中...');
     try {
@@ -3648,14 +3703,13 @@
         if (Array.isArray(res.meetings)) renderMeetingsTable(res.meetings);
         showToast('入力しました');
       } else {
-        alert('エラー: ' + res.message);
+        await showSysAlert('エラー: ' + res.message, '登録エラー');
       }
     } finally {
       setLoading(false);
     }
   });
 
-  // 各区・全体の個別集計更新＆PDF出力ボタン
   document.querySelectorAll('.run-pdf-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
       const targetYm = getSelectedReportYm();
@@ -3683,10 +3737,10 @@
           link.remove();
           showToast(`${label}のPDFをダウンロードしました`);
         } else {
-          alert('エラー: ' + (res.message || '更新・出力に失敗しました'));
+          await showSysAlert('エラー: ' + (res.message || '更新・出力に失敗しました'), 'PDF出力エラー');
         }
       } catch (e) {
-        alert(e.message || ('通信エラー: ' + e));
+        await showSysAlert(e.message || ('通信エラー: ' + e), '通信エラー');
       } finally {
         clearInterval(secTimer);
         setLoading(false);
@@ -3700,13 +3754,14 @@
     const archiveClosedCases = document.getElementById('rolloverArchiveCheck').checked;
     const reiwa = closeFy - 2018;
 
-    const msg = `令和${reiwa}年度（${closeFy}年度）の年度切り替えを実行しますか？\n`
+    const msg = `令和${reiwa}年度の年度切り替えを実行しますか？\n`
       + `・次年度（令和${reiwa + 1}年度）ログシートを自動準備\n`
       + `・令和${reiwa}年度の「クロス集計_分析」を更新\n`
-      + (lockCloseFy ? `・令和${reiwa}年度を「締め済み（ロック）」に変更\n` : '')
-      + (archiveClosedCases ? `・終結済みケースをアーカイブシートへ退避（継続中は引き継ぎ）` : '');
+      + (lockCloseFy ? `・令和${reiwa}年度を「締め済み」に変更\n` : '')
+      + (archiveClosedCases ? `・終結済みケースをアーカイブシートへ退避` : '');
 
-    if (!confirm(msg)) return;
+    const ok = await showSysConfirm(msg, '年度切り替えの確認', '実行する');
+    if (!ok) return;
 
     setLoading(true, '年度切り替え・クロス集計更新・アーカイブ処理を実行中...');
     try {
@@ -3719,9 +3774,12 @@
       if (res.status === 'ok') {
         appState.fiscalYears = res.fiscalYears || [];
         renderFiscalStatusTable();
-        alert(`年度切り替えが完了しました。\n・新設準備年度：令和${res.result.nextFy - 2018}年度\n・アーカイブ退避件数：${res.result.archivedCount}件`);
+        await showSysAlert(
+          `年度切り替えが完了しました。\n・新設準備年度：令和${res.result.nextFy - 2018}年度\n・アーカイブ退避件数：${res.result.archivedCount}件`,
+          '年度切り替え完了'
+        );
       } else {
-        alert('エラー: ' + res.message);
+        await showSysAlert('エラー: ' + res.message, 'エラー');
       }
     } finally {
       setLoading(false);
@@ -3740,7 +3798,7 @@
     const author = document.getElementById('fbAuthorInput').value.trim();
 
     if (!content) {
-      alert('「要望・報告内容」を入力してください。');
+      await showSysAlert('「要望・報告内容」を入力してください。', '入力確認');
       return;
     }
 
@@ -3760,10 +3818,10 @@
         document.getElementById('feedbackModal').classList.add('hidden');
         showToast('入力しました');
       } else {
-        alert('送信エラー: ' + res.message);
+        await showSysAlert('送信エラー: ' + res.message, '送信エラー');
       }
     } catch (e) {
-      alert('通信エラー: ' + (e.message || e));
+      await showSysAlert('通信エラー: ' + (e.message || e), '通信エラー');
     } finally {
       setLoading(false);
     }
