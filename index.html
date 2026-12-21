@@ -1189,7 +1189,7 @@
 
   <div class="card">
     <h2>2. 各区マネージャーページ</h2>
-    <p class="notice">各区のマネージャー専用画面です。管轄区ケース一覧・会議数入力・月報PDF出力・Excel取込を利用できます。</p>
+    <p class="notice">各区のマネージャー専用画面です。管轄区ケース一覧・会議数入力・月報PDF出力・Excel/CSV取込を利用できます。</p>
     <div class="role-btn-grid">
       <button type="button" class="district-page-btn manager-page-btn" data-manager-ward="緑区">緑区 マネージャー</button>
       <button type="button" class="district-page-btn manager-page-btn" data-manager-ward="中央区">中央区 マネージャー</button>
@@ -1199,7 +1199,7 @@
 
   <div class="card">
     <h2>3. 月報担当者ページ</h2>
-    <p class="notice">全体の月報出力、年度切り替え、パスコード設定、地区担当名簿の管理を行う専用ページです。</p>
+    <p class="notice">全体の月報出力、年度切り替え、パスコード設定、年度別の地区担当名簿管理を行う専用ページです。</p>
     <div class="role-btn-grid">
       <button type="button" id="openReportAdminBtn" class="district-page-btn admin-page-btn">月報担当者ページを開く</button>
     </div>
@@ -1215,7 +1215,7 @@
     <button type="button" class="tab-btn tab-cont" data-tab="wardCasesTab" data-roles="manager">① 管轄区 全ケース一覧</button>
     <button type="button" class="tab-btn" data-tab="meetingTab" data-roles="manager">② 会議数 入力</button>
     <button type="button" class="tab-btn" data-tab="reportTab" data-roles="manager,report_admin">③ 月報出力</button>
-    <button type="button" class="tab-btn" data-tab="excelImportTab" data-roles="manager">④ Excel取込</button>
+    <button type="button" class="tab-btn" data-tab="excelImportTab" data-roles="manager">④ Excel・CSV取込</button>
   </div>
 
   <!-- タブ②（地区担当）：新規相談 入力 -->
@@ -1712,16 +1712,16 @@
     </div>
   </div>
 
-  <!-- タブ④（区マネージャー専用）：Excel一括取込 -->
+  <!-- タブ④（区マネージャー専用）：Excel・CSV一括取込 -->
   <div id="excelImportTab" class="hidden">
     <div class="card">
-      <h2>1. Excelファイル取込</h2>
+      <h2>1. Excel・CSVファイル取込</h2>
       <p class="notice">
-        元のExcelファイル・相談者名・対象者実名・相談内容・対応内容・備考は<strong>端末内のみで破棄</strong>され、サーバーへは送信されません。<br>
-        「区分」が<strong>初回</strong>の行のみ抽出し、<strong>地区担当名簿</strong>の対応者名から地区を自動判定します。
+        元のファイル・相談者名・対象者実名・相談内容・対応内容・備考は<strong>端末内のみで破棄</strong>され、サーバーへは送信されません。<br>
+        「区分」が<strong>初回</strong>の行のみ抽出し、各行の<strong>相談日から年度を自動判定</strong>して、該当年度の<strong>地区担当名簿</strong>で地区を決定します。
       </p>
       <div class="form-group" style="margin-bottom:0;">
-        <label class="field-label">Excelファイルを選択</label>
+        <label class="field-label">ファイルを選択（.xlsx / .xls / .csv）</label>
         <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv">
       </div>
     </div>
@@ -1766,6 +1766,7 @@
           <thead>
             <tr>
               <th>取込</th>
+              <th>年度</th>
               <th>相談日時</th>
               <th>地区</th>
               <th>イニシャル</th>
@@ -1924,23 +1925,34 @@
       <button type="button" id="savePasscodesBtn" class="btn btn-primary">パスコードを保存する</button>
     </div>
 
-    <!-- 地区担当名簿設定カード -->
+    <!-- 年度別 地区担当名簿設定カード -->
     <div id="staffRosterCard" class="card hidden">
       <h2>4. 地区担当名簿の設定</h2>
       <p class="notice">
-        Excel取込時の「対応者」と照合して担当地区を自動判定するための名簿です（1人1地区）。姓と名の間のスペース有無は自動で吸収されます。
+        年度ごとに地区担当者を登録できます（1人1地区）。Excel・CSV取込時は、各行の相談日から年度を自動判定して該当年度の名簿と照合します。
       </p>
+
+      <div class="grid-2" style="align-items:end; margin-bottom:14px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="field-label">表示・編集する年度</label>
+          <select id="rosterFiscalYearSelect"></select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <button type="button" id="copyPrevRosterBtn" class="btn btn-outline" style="min-height:44px; width:100%;">前年度の名簿をコピー</button>
+        </div>
+      </div>
+
       <div class="grid-3" style="align-items:end;">
         <div class="form-group">
           <label class="field-label">対応者名</label>
-          <input type="text" id="rosterNameInput" placeholder="例：三枝 真澄">
+          <input type="text" id="rosterNameInput" placeholder="例：相模　太郎">
         </div>
         <div class="form-group">
           <label class="field-label">担当地区</label>
           <select id="rosterDistrictSelect"></select>
         </div>
         <div class="form-group">
-          <button type="button" id="saveRosterBtn" class="btn btn-primary" style="min-height:44px;">名簿に追加・更新</button>
+          <button type="button" id="saveRosterBtn" class="btn btn-primary" style="min-height:44px;">選択年度に追加・更新</button>
         </div>
       </div>
       <div style="overflow-x:auto; margin-top:10px;">
@@ -2124,6 +2136,16 @@
     const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
     if (m) return `${m[1]}-${('0' + m[2]).slice(-2)}-${('0' + m[3]).slice(-2)}`;
     return '';
+  }
+
+  function getFiscalYearFromYmClient(ym) {
+    const norm = normalizeYmClient(ym);
+    if (!norm || norm.length < 7) {
+      const now = new Date();
+      return (now.getMonth() + 1) >= 4 ? now.getFullYear() : now.getFullYear() - 1;
+    }
+    const [y, m] = norm.split('-').map(Number);
+    return m >= 4 ? y : y - 1;
   }
 
   function showInlineError(elId, msg) {
@@ -2471,33 +2493,46 @@
     const fySel = document.getElementById('reportFiscalYear');
     const simpleFySel = document.getElementById('simpleFiscalYear');
     const rollSel = document.getElementById('rolloverTargetFySelect');
+    const rosterFySel = document.getElementById('rosterFiscalYearSelect');
     fySel.innerHTML = '';
     simpleFySel.innerHTML = '';
     rollSel.innerHTML = '';
+    if (rosterFySel) rosterFySel.innerHTML = '';
 
-    for (let fy = curFy - 2; fy <= curFy + 10; fy++) {
+    for (let fy = curFy - 4; fy <= curFy + 10; fy++) {
       const reiwa = fy - 2018;
-      const opt1 = document.createElement('option');
-      opt1.value = String(fy);
-      opt1.textContent = `令和${reiwa}年度`;
-      if (fy === curFy) opt1.selected = true;
-      fySel.appendChild(opt1);
+      if (rosterFySel && fy <= curFy + 2) {
+        const optR = document.createElement('option');
+        optR.value = String(fy);
+        optR.textContent = `令和${reiwa}年度（${fy}年度）`;
+        if (fy === curFy) optR.selected = true;
+        rosterFySel.appendChild(optR);
+      }
 
-      const optSimple = opt1.cloneNode(true);
-      if (fy === curFy) optSimple.selected = true;
-      simpleFySel.appendChild(optSimple);
+      if (fy >= curFy - 2) {
+        const opt1 = document.createElement('option');
+        opt1.value = String(fy);
+        opt1.textContent = `令和${reiwa}年度`;
+        if (fy === curFy) opt1.selected = true;
+        fySel.appendChild(opt1);
 
-      if (fy <= curFy + 1) {
-        const opt2 = document.createElement('option');
-        opt2.value = String(fy);
-        opt2.textContent = `令和${reiwa}年度 → 令和${reiwa + 1}年度`;
-        if (fy === curFy) opt2.selected = true;
-        rollSel.appendChild(opt2);
+        const optSimple = opt1.cloneNode(true);
+        if (fy === curFy) optSimple.selected = true;
+        simpleFySel.appendChild(optSimple);
+
+        if (fy <= curFy + 1) {
+          const opt2 = document.createElement('option');
+          opt2.value = String(fy);
+          opt2.textContent = `令和${reiwa}年度 → 令和${reiwa + 1}年度`;
+          if (fy === curFy) opt2.selected = true;
+          rollSel.appendChild(opt2);
+        }
       }
     }
     fySel.value = String(curFy);
     simpleFySel.value = String(curFy);
     rollSel.value = String(curFy);
+    if (rosterFySel) rosterFySel.value = String(curFy);
     document.getElementById('reportMonthSelect').value = String(curMonth);
     document.getElementById('simpleMonthSelect').value = String(curMonth);
   }
@@ -4028,7 +4063,7 @@
     }
   });
 
-  // ---- 地区担当名簿 CRUD ----
+  // ---- 年度別 地区担当名簿 CRUD ----
   function initRosterDistrictSelect() {
     const sel = document.getElementById('rosterDistrictSelect');
     if (!sel) return;
@@ -4036,9 +4071,15 @@
       .map(d => `<option value="${d.ward}|${d.name}">${d.ward} / ${d.name}</option>`).join('');
   }
 
+  function getSelectedRosterFy() {
+    const sel = document.getElementById('rosterFiscalYearSelect');
+    return sel ? Number(sel.value) : getFiscalYearFromYmClient(getNowYmClient());
+  }
+
   async function loadStaffRoster() {
     initRosterDistrictSelect();
     try {
+      // 全年度分をまとめて取得（Excel/CSV取込時に相談日から自動照合するため）
       const res = await callGas({ action: 'getStaffRoster' });
       if (res.status === 'ok') {
         appState.staffRoster = res.roster || [];
@@ -4050,33 +4091,82 @@
   function renderStaffRosterTable() {
     const tbody = document.getElementById('staffRosterTbody');
     if (!tbody) return;
-    if (appState.staffRoster.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="4" style="color:var(--label-tertiary);">まだ登録されていません</td></tr>';
+    const targetFy = getSelectedRosterFy();
+    const filtered = appState.staffRoster.filter(r => Number(r.fy) === targetFy);
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" style="color:var(--label-tertiary);">令和${targetFy - 2018}年度の名簿はまだ登録されていません</td></tr>`;
       return;
     }
-    tbody.innerHTML = appState.staffRoster.map(r => `
+    tbody.innerHTML = filtered.map(r => `
       <tr>
         <td><strong>${escapeHtml(r.name)}</strong></td>
         <td>${escapeHtml(r.ward)}</td>
         <td>${escapeHtml(r.district)}</td>
-        <td><button type="button" class="btn btn-outline btn-sm roster-del-btn" data-name="${escapeHtml(r.name)}">削除</button></td>
+        <td><button type="button" class="btn btn-outline btn-sm roster-del-btn" data-fy="${r.fy}" data-name="${escapeHtml(r.name)}">削除</button></td>
       </tr>
     `).join('');
     tbody.querySelectorAll('.roster-del-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
-        const ok = await showSysConfirm(`「${btn.dataset.name}」を名簿から削除しますか？`, '削除確認', '削除する', true);
+        const fy = Number(btn.dataset.fy);
+        const ok = await showSysConfirm(
+          `令和${fy - 2018}年度の名簿から「${btn.dataset.name}」を削除しますか？`,
+          '削除確認',
+          '削除する',
+          true
+        );
         if (!ok) return;
-        const res = await callGas({ action: 'deleteStaffRoster', name: btn.dataset.name });
-        if (res.status === 'ok') {
-          appState.staffRoster = res.roster || [];
-          renderStaffRosterTable();
-          showToast('削除しました');
+        setLoading(true, '削除中...');
+        try {
+          const res = await callGas({ action: 'deleteStaffRoster', fiscalYear: fy, name: btn.dataset.name });
+          if (res.status === 'ok') {
+            appState.staffRoster = res.roster || [];
+            renderStaffRosterTable();
+            showToast('削除しました');
+          } else {
+            await showSysAlert('エラー: ' + res.message, '削除エラー');
+          }
+        } finally {
+          setLoading(false);
         }
       });
     });
   }
 
+  document.getElementById('rosterFiscalYearSelect').addEventListener('change', renderStaffRosterTable);
+
+  document.getElementById('copyPrevRosterBtn').addEventListener('click', async () => {
+    const toFy = getSelectedRosterFy();
+    const fromFy = toFy - 1;
+    const ok = await showSysConfirm(
+      `令和${fromFy - 2018}年度（${fromFy}年度）の名簿を、令和${toFy - 2018}年度（${toFy}年度）へコピーしますか？\n※すでに登録済みの対応者は上書きせずスキップします。`,
+      '前年度名簿のコピー確認',
+      'コピーする'
+    );
+    if (!ok) return;
+
+    setLoading(true, '前年度の名簿をコピー中...');
+    try {
+      const res = await callGas({ action: 'copyStaffRoster', fromFy, toFy });
+      if (res.status === 'ok') {
+        appState.staffRoster = res.roster || [];
+        renderStaffRosterTable();
+        await showSysAlert(
+          `コピーが完了しました。\n・追加：${res.copiedCount} 件\n・既登録スキップ：${res.skippedCount} 件`,
+          'コピー完了'
+        );
+      } else {
+        await showSysAlert('エラー: ' + res.message, 'コピーエラー');
+      }
+    } catch (e) {
+      await showSysAlert('通信エラー: ' + (e.message || e), '通信エラー');
+    } finally {
+      setLoading(false);
+    }
+  });
+
   document.getElementById('saveRosterBtn').addEventListener('click', async () => {
+    const fiscalYear = getSelectedRosterFy();
     const name = document.getElementById('rosterNameInput').value.trim();
     const [ward, district] = document.getElementById('rosterDistrictSelect').value.split('|');
     if (!name) {
@@ -4085,12 +4175,12 @@
     }
     setLoading(true, '名簿を保存中...');
     try {
-      const res = await callGas({ action: 'saveStaffRoster', name, ward, district });
+      const res = await callGas({ action: 'saveStaffRoster', fiscalYear, name, ward, district });
       if (res.status === 'ok') {
         appState.staffRoster = res.roster || [];
         document.getElementById('rosterNameInput').value = '';
         renderStaffRosterTable();
-        showToast('名簿を更新しました');
+        showToast(`令和${fiscalYear - 2018}年度の名簿を更新しました`);
       } else {
         await showSysAlert('エラー: ' + res.message, '保存エラー');
       }
@@ -4099,7 +4189,7 @@
     }
   });
 
-  // ---- Excel取込・カナ自動イニシャル化・個人情報除外 ----
+  // ---- Excel/CSV取込・カナ自動イニシャル化・年度別自動照合・個人情報除外 ----
   const KANA_MAP = {
     'ア':'A','イ':'I','ウ':'U','エ':'E','オ':'O','カ':'K','キ':'K','ク':'K','ケ':'K','コ':'K',
     'ガ':'G','ギ':'G','グ':'G','ゲ':'G','ゴ':'G','サ':'S','シ':'S','ス':'S','セ':'S','ソ':'S',
@@ -4143,9 +4233,9 @@
     if (!appState.wardCasesLoaded) await loadWardAllCases();
 
     const steps = [
-      '端末内でExcelを展開中...',
+      '端末内でファイルを展開中...',
       '個人情報（相談者名・実名・相談内容・対応内容・備考）を除外・破棄中...',
-      '地区担当名簿と照合し、イニシャル変換中...'
+      '相談日の年度を判定し、地区担当名簿と照合中...'
     ];
     for (const msg of steps) {
       setLoading(true, msg);
@@ -4195,9 +4285,10 @@
       if (!ymd) return;
       const regDateTime = `${ymd}T${hm}`;
       const targetYm = ymd.slice(0, 7);
+      const rowFy = getFiscalYearFromYmClient(targetYm);
 
       const staffNorm = String(r['対応者'] || '').replace(/[\s\u3000]+/g, '').trim();
-      const rosterHit = appState.staffRoster.find(s => s.normName === staffNorm);
+      const rosterHit = appState.staffRoster.find(s => Number(s.fy) === rowFy && s.normName === staffNorm);
       const ward = rosterHit ? rosterHit.ward : '';
       const district = rosterHit ? rosterHit.district : '';
       if (!rosterHit) unmatched++;
@@ -4217,6 +4308,7 @@
         selected: Boolean(rosterHit && !isDup),
         isDup,
         unmatched: !rosterHit,
+        rowFy,
         regDateTime,
         targetYm,
         ward,
@@ -4235,7 +4327,7 @@
     document.getElementById('impSummaryCount').textContent = `${readyCnt} 件`;
     document.getElementById('impSkipDetail').textContent = `重複:${skipDup} / 非初回:${skipNonFirst} / 名簿未登録:${unmatched}`;
     document.getElementById('payloadPreviewJson').textContent = JSON.stringify(
-      excelParsedRows.filter(x => x.selected).map(({ selected, isDup, unmatched, rawCat, ...clean }) => clean),
+      excelParsedRows.filter(x => x.selected).map(({ selected, isDup, unmatched, rowFy, rawCat, ...clean }) => clean),
       null, 2
     );
     document.getElementById('privacyReportBox').classList.remove('hidden');
@@ -4245,6 +4337,7 @@
     tbody.innerHTML = excelParsedRows.map((x, idx) => `
       <tr>
         <td><input type="checkbox" class="imp-row-chk" data-idx="${idx}" ${x.selected ? 'checked' : ''} ${x.isDup ? 'disabled' : ''}></td>
+        <td><span class="badge">R${x.rowFy - 2018}</span></td>
         <td>${escapeHtml(x.regDateTime.replace('T', ' '))}</td>
         <td>${x.unmatched ? '<span class="badge badge-warn">名簿未登録</span>' : escapeHtml(`${x.ward} / ${x.district}`)}</td>
         <td><input type="text" class="imp-memo-input" data-idx="${idx}" value="${escapeHtml(x.memo)}" placeholder="漢字は手動入力" style="min-height:36px; width:130px;"></td>
