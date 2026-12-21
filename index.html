@@ -1959,9 +1959,10 @@
         <table class="fy-table">
           <thead>
             <tr>
+              <th style="width:52px; text-align:center;">番号</th>
+              <th>担当地区</th>
               <th>対応者名</th>
               <th>行政区</th>
-              <th>担当地区</th>
               <th style="width:90px;">操作</th>
             </tr>
           </thead>
@@ -4103,14 +4104,15 @@
         return a.name.localeCompare(b.name, 'ja');
       });
     if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="4" style="color:var(--label-tertiary);">令和${targetFy - 2018}年度の名簿はまだ登録されていません</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" style="color:var(--label-tertiary);">令和${targetFy - 2018}年度の名簿はまだ登録されていません</td></tr>`;
       return;
     }
-    tbody.innerHTML = filtered.map(r => `
+    tbody.innerHTML = filtered.map((r, idx) => `
       <tr>
-        <td><strong>${escapeHtml(r.name)}</strong></td>
+        <td style="text-align:center; color:var(--label-tertiary); font-weight:600;">${idx + 1}</td>
+        <td><strong>${escapeHtml(r.district)}</strong></td>
+        <td>${escapeHtml(r.name)}</td>
         <td>${escapeHtml(r.ward)}</td>
-        <td>${escapeHtml(r.district)}</td>
         <td><button type="button" class="btn btn-outline btn-sm roster-del-btn" data-fy="${r.fy}" data-name="${escapeHtml(r.name)}">削除</button></td>
       </tr>
     `).join('');
