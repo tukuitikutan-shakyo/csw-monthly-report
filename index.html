@@ -1108,7 +1108,6 @@
   <div class="header-actions">
     <button id="openFeedbackBtn" type="button" class="btn btn-sm btn-feedback-pill hidden">要望フォーム</button>
     <button id="switchRoleBtn" type="button" class="btn btn-outline btn-sm hidden">メニューへ戻る</button>
-    <button id="logoutBtn" type="button" class="btn btn-outline btn-sm hidden">ログアウト</button>
   </div>
 </header>
 
@@ -2502,9 +2501,8 @@
 
         document.getElementById('authModal').classList.add('hidden');
         document.getElementById('openFeedbackBtn').classList.remove('hidden');
-        document.getElementById('logoutBtn').classList.remove('hidden');
         appState.pendingAuthTarget = null;
-
+        
         if (target.role === 'district') {
           openDistrictPage(target.ward, target.district);
         } else if (target.role === 'manager') {
@@ -2541,15 +2539,7 @@
     if (e.target.id === 'authModal') closeAuthModal();
   });
 
-  document.getElementById('logoutBtn').addEventListener('click', () => {
-    ['district', 'manager', 'report_admin'].forEach(r => {
-      appState.rolePasscodes[r] = '';
-      sessionStorage.removeItem(`csw_pass_${r}`);
-    });
-    location.hash = '';
-    location.reload();
-  });
-
+  
   function fillPasscodeInputs(p) {
     document.getElementById('setPassDistrict').value = p.district || '';
     document.getElementById('setPassManager').value = p.manager || '';
