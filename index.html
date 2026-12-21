@@ -4092,8 +4092,16 @@
     const tbody = document.getElementById('staffRosterTbody');
     if (!tbody) return;
     const targetFy = getSelectedRosterFy();
-    const filtered = appState.staffRoster.filter(r => Number(r.fy) === targetFy);
-
+    const filtered = appState.staffRoster
+      .filter(r => Number(r.fy) === targetFy)
+      .sort((a, b) => {
+        const distA = appState.districts.find(d => d.name === a.district);
+        const distB = appState.districts.find(d => d.name === b.district);
+        const orderA = distA ? distA.order : 999;
+        const orderB = distB ? distB.order : 999;
+        if (orderA !== orderB) return orderA - orderB;
+        return a.name.localeCompare(b.name, 'ja');
+      });
     if (filtered.length === 0) {
       tbody.innerHTML = `<tr><td colspan="4" style="color:var(--label-tertiary);">令和${targetFy - 2018}年度の名簿はまだ登録されていません</td></tr>`;
       return;
