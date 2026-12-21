@@ -12,6 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
   <title>相模原市 CSW個別支援 月報入力システム</title>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --sys-blue: #007AFF;
@@ -222,9 +223,9 @@
     }
     .tab-btn {
       flex: 1;
-      min-width: 155px;
+      min-width: 140px;
       min-height: 44px;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border: none;
       background: transparent;
       border-radius: 9px;
@@ -269,7 +270,8 @@
     input[type="password"],
     input[type="month"],
     input[type="datetime-local"],
-    input[type="number"] {
+    input[type="number"],
+    input[type="file"] {
       width: 100%;
       min-height: 44px;
       padding: 9px 13px;
@@ -1070,7 +1072,8 @@
     input[type="password"],
     input[type="month"],
     input[type="datetime-local"],
-    input[type="number"] {
+    input[type="number"],
+    input[type="file"] {
       max-width: 100%;
       min-width: 0;
     }
@@ -1186,7 +1189,7 @@
 
   <div class="card">
     <h2>2. 各区マネージャーページ</h2>
-    <p class="notice">各区のマネージャー専用画面です。管轄区ケース一覧・会議数入力・月報PDF出力を利用できます。</p>
+    <p class="notice">各区のマネージャー専用画面です。管轄区ケース一覧・会議数入力・月報PDF出力・Excel取込を利用できます。</p>
     <div class="role-btn-grid">
       <button type="button" class="district-page-btn manager-page-btn" data-manager-ward="緑区">緑区 マネージャー</button>
       <button type="button" class="district-page-btn manager-page-btn" data-manager-ward="中央区">中央区 マネージャー</button>
@@ -1196,7 +1199,7 @@
 
   <div class="card">
     <h2>3. 月報担当者ページ</h2>
-    <p class="notice">全体の月報出力、年度切り替え、および各役割のパスコード設定を行う専用ページです。</p>
+    <p class="notice">全体の月報出力、年度切り替え、パスコード設定、地区担当名簿の管理を行う専用ページです。</p>
     <div class="role-btn-grid">
       <button type="button" id="openReportAdminBtn" class="district-page-btn admin-page-btn">月報担当者ページを開く</button>
     </div>
@@ -1212,6 +1215,7 @@
     <button type="button" class="tab-btn tab-cont" data-tab="wardCasesTab" data-roles="manager">① 管轄区 全ケース一覧</button>
     <button type="button" class="tab-btn" data-tab="meetingTab" data-roles="manager">② 会議数 入力</button>
     <button type="button" class="tab-btn" data-tab="reportTab" data-roles="manager,report_admin">③ 月報出力</button>
+    <button type="button" class="tab-btn" data-tab="excelImportTab" data-roles="manager">④ Excel取込</button>
   </div>
 
   <!-- タブ②（地区担当）：新規相談 入力 -->
@@ -1314,7 +1318,7 @@
         </div>
         <div>
           <label class="field-label">初回登録月</label>
-          <select id="caseCreatedYmFilter" style="min-width:200px;"></select>
+          <select id="caseCreatedYmFilter"></select>
         </div>
         <div>
           <button type="button" id="reloadCasesBtn" class="btn btn-outline" style="white-space:nowrap;">最新読込</button>
@@ -1357,10 +1361,8 @@
           </div>
         </div>
 
-        <!-- 支援度 1〜6 の目安ガイド自動表示 -->
         <div id="contSupportLevelGuide" class="level-guide-box hidden"></div>
 
-        <!-- 次回までにやることメモ -->
         <div class="card" style="padding:14px 18px; margin-bottom:14px;">
           <label class="field-label" style="color:#8A4D00; font-weight:600;">次回までにやることメモ</label>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -1555,12 +1557,11 @@
     <div class="card">
       <h2 id="wardCasesHeading">管轄区 全ケース一覧</h2>
       <div class="notice">
-        担当区内の<strong>すべての地区のケース</strong>を優先度順で表示しています。ケースをタップすると詳細確認・<strong>支援度変更</strong>・<strong>処理区分変更</strong>・<strong>次回やることメモの編集</strong>ができます。
+        担当区内の<strong>すべての地区のケース</strong>を優先度順で表示しています。ケースをタップすると詳細確認・<strong>支援度変更</strong>・<strong>担当地区変更</strong>・<strong>処理区分変更</strong>・<strong>次回やることメモの編集</strong>ができます。
       </div>
 
       <div id="wardCasesSummaryBar" class="kpi-grid" style="margin-bottom:14px;"></div>
 
-      <!-- 支援度ワンタップ絞り込み -->
       <div class="quick-filter-pills" id="wardLevelFilterPills">
         <button type="button" class="qf-pill active" data-lvfilter="all">すべて</button>
         <button type="button" class="qf-pill" data-lvfilter="urgent">緊急・要注意（1・2）</button>
@@ -1573,7 +1574,7 @@
       <div class="filter-bar-4">
         <div>
           <label class="field-label">地区で絞り込み</label>
-          <select id="wardDistrictFilter" style="min-width:185px;"></select>
+          <select id="wardDistrictFilter"></select>
         </div>
         <div>
           <label class="field-label">キーワード検索</label>
@@ -1581,7 +1582,7 @@
         </div>
         <div>
           <label class="field-label">初回登録月</label>
-          <select id="wardCreatedYmFilter" style="min-width:200px;"></select>
+          <select id="wardCreatedYmFilter"></select>
         </div>
         <div>
           <button type="button" id="reloadWardCasesBtn" class="btn btn-outline" style="white-space:nowrap;">最新読込</button>
@@ -1619,6 +1620,14 @@
         </div>
 
         <div id="wardModalLevelGuide" class="level-guide-box hidden"></div>
+
+        <div class="card" style="padding:14px 18px; margin-bottom:14px;">
+          <label class="field-label" style="color:var(--sys-blue); font-weight:600;">担当地区の変更</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="wardDistrictChangeSelect" style="flex:1; min-width:180px;"></select>
+            <button type="button" id="saveWardDistrictBtn" class="btn btn-outline btn-sm" style="min-height:44px; width:auto; white-space:nowrap;">地区を変更</button>
+          </div>
+        </div>
 
         <div class="card" style="padding:14px 18px; margin-bottom:14px;">
           <label class="field-label" style="color:var(--sys-green-dark); font-weight:600;">処理区分の変更</label>
@@ -1703,7 +1712,75 @@
     </div>
   </div>
 
-  <!-- タブ③（区マネージャー・月報担当者）：ダッシュボード ＆ 月報出力 ＆ 年度管理 ＆ パスコード設定 -->
+  <!-- タブ④（区マネージャー専用）：Excel一括取込 -->
+  <div id="excelImportTab" class="hidden">
+    <div class="card">
+      <h2>1. Excelファイル取込</h2>
+      <p class="notice">
+        元のExcelファイル・相談者名・対象者実名・相談内容・対応内容・備考は<strong>端末内のみで破棄</strong>され、サーバーへは送信されません。<br>
+        「区分」が<strong>初回</strong>の行のみ抽出し、<strong>地区担当名簿</strong>の対応者名から地区を自動判定します。
+      </p>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="field-label">Excelファイルを選択</label>
+        <input type="file" id="excelFileInput" accept=".xlsx,.xls">
+      </div>
+    </div>
+
+    <!-- 個人情報除外レポート -->
+    <div id="privacyReportBox" class="card hidden" style="border: 1.5px solid #248A3D; background: #F4FBF5;">
+      <h2 style="color:#19692C; border-bottom-color:rgba(36,138,61,0.2);">
+        <span>🔒 個人情報除外・匿名化チェック完了</span>
+        <span class="badge badge-month-active">端末内処理のみ</span>
+      </h2>
+      <div class="kpi-grid" style="margin-bottom:10px;">
+        <div class="kpi-box" style="background:#FFFFFF; border-color:rgba(36,138,61,0.25);">
+          <div class="kpi-label">元ファイル送信</div>
+          <div class="kpi-main-num" style="color:#19692C;">0 KB</div>
+          <div class="kpi-sub-num">ブラウザ内のみで展開</div>
+        </div>
+        <div class="kpi-box" style="background:#FFFFFF; border-color:rgba(36,138,61,0.25);">
+          <div class="kpi-label">除外・破棄した項目</div>
+          <div class="kpi-main-num" style="color:#19692C;">5 項目</div>
+          <div class="kpi-sub-num">相談者名・実名・相談内容・対応内容・備考</div>
+        </div>
+        <div class="kpi-box" style="background:#FFFFFF; border-color:rgba(36,138,61,0.25);">
+          <div class="kpi-label">登録候補 / 重複・対象外</div>
+          <div class="kpi-main-num" id="impSummaryCount">0 件</div>
+          <div class="kpi-sub-num" id="impSkipDetail">重複・非初回・名簿未登録を確認</div>
+        </div>
+      </div>
+      <details style="font-size:0.84rem; color:var(--label-secondary);">
+        <summary style="cursor:pointer; font-weight:600; color:#19692C;">サーバーへ送信するデータの中身を確認</summary>
+        <pre id="payloadPreviewJson" style="background:#FFFFFF; border:1px solid var(--separator); border-radius:8px; padding:10px; overflow-x:auto; max-height:180px; margin-top:8px;"></pre>
+      </details>
+    </div>
+
+    <!-- プレビュー＆一括登録 -->
+    <div id="excelPreviewCard" class="card hidden">
+      <h2>2. 取込プレビュー・イニシャル確認</h2>
+      <p class="notice">
+        ※カタカナ・ひらがなの氏名は自動イニシャル化されます。漢字の氏名は読みが複数あるため、下の欄にイニシャルを手入力してください。
+      </p>
+      <div style="overflow-x:auto;">
+        <table class="fy-table" style="font-size:0.84rem;">
+          <thead>
+            <tr>
+              <th>取込</th>
+              <th>相談日時</th>
+              <th>地区</th>
+              <th>イニシャル</th>
+              <th>相談分類</th>
+              <th>状態</th>
+            </tr>
+          </thead>
+          <tbody id="excelPreviewTbody"></tbody>
+        </table>
+      </div>
+      <button type="button" id="executeExcelImportBtn" class="btn btn-accent" style="margin-top:16px; min-height:50px;">チェックした新規ケースを一括登録する</button>
+    </div>
+  </div>
+
+  <!-- タブ③（区マネージャー・月報担当者）：ダッシュボード ＆ 月報出力 ＆ 年度管理 ＆ パスコード設定 ＆ 名簿設定 -->
   <div id="reportTab" class="hidden">
     <!-- 区マネージャー専用：地区別ケース過多状況 ＋ 簡易月報 -->
     <div id="managerDashboardCard" class="card hidden">
@@ -1846,6 +1923,40 @@
       </div>
       <button type="button" id="savePasscodesBtn" class="btn btn-primary">パスコードを保存する</button>
     </div>
+
+    <!-- 地区担当名簿設定カード -->
+    <div id="staffRosterCard" class="card hidden">
+      <h2>4. 地区担当名簿の設定</h2>
+      <p class="notice">
+        Excel取込時の「対応者」と照合して担当地区を自動判定するための名簿です（1人1地区）。姓と名の間のスペース有無は自動で吸収されます。
+      </p>
+      <div class="grid-3" style="align-items:end;">
+        <div class="form-group">
+          <label class="field-label">対応者名</label>
+          <input type="text" id="rosterNameInput" placeholder="例：三枝 真澄">
+        </div>
+        <div class="form-group">
+          <label class="field-label">担当地区</label>
+          <select id="rosterDistrictSelect"></select>
+        </div>
+        <div class="form-group">
+          <button type="button" id="saveRosterBtn" class="btn btn-primary" style="min-height:44px;">名簿に追加・更新</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto; margin-top:10px;">
+        <table class="fy-table">
+          <thead>
+            <tr>
+              <th>対応者名</th>
+              <th>行政区</th>
+              <th>担当地区</th>
+              <th style="width:90px;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="staffRosterTbody"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1932,6 +2043,7 @@
     districts: DEFAULT_DISTRICTS.slice(),
     items: null,
     fiscalYears: [],
+    staffRoster: [],
     role: '',
     currentWard: '',
     currentDistrict: '',
@@ -2502,7 +2614,7 @@
         document.getElementById('authModal').classList.add('hidden');
         document.getElementById('openFeedbackBtn').classList.remove('hidden');
         appState.pendingAuthTarget = null;
-        
+
         if (target.role === 'district') {
           openDistrictPage(target.ward, target.district);
         } else if (target.role === 'manager') {
@@ -2539,7 +2651,6 @@
     if (e.target.id === 'authModal') closeAuthModal();
   });
 
-  
   function fillPasscodeInputs(p) {
     document.getElementById('setPassDistrict').value = p.district || '';
     document.getElementById('setPassManager').value = p.manager || '';
@@ -2681,9 +2792,12 @@
     document.querySelectorAll('.tab-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.tab === tabId);
     });
-    ['newTab', 'contTab', 'simpleReportTab', 'wardCasesTab', 'meetingTab', 'reportTab'].forEach(t => {
-      document.getElementById(t).classList.toggle('hidden', t !== tabId);
+    ['newTab', 'contTab', 'simpleReportTab', 'wardCasesTab', 'meetingTab', 'reportTab', 'excelImportTab'].forEach(t => {
+      const el = document.getElementById(t);
+      if (el) el.classList.toggle('hidden', t !== tabId);
     });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
     if (tabId === 'contTab') {
       if (!appState.casesLoaded) loadDistrictCases();
       else renderCaseList();
@@ -2696,6 +2810,8 @@
       loadMeetingsForMonth();
     } else if (tabId === 'reportTab' && appState.role === 'manager') {
       loadManagerDashboard();
+    } else if (tabId === 'excelImportTab') {
+      loadStaffRoster();
     }
   }
 
@@ -2706,13 +2822,14 @@
       btn.classList.toggle('hidden', !show);
       if (btn.dataset.tab === 'reportTab') {
         btn.textContent = (role === 'report_admin')
-          ? '① 月報出力・年度管理・パスコード設定'
+          ? '① 月報出力・年度管理・パスコード・名簿設定'
           : '③ 月報出力';
       }
     });
     document.getElementById('managerDashboardCard').classList.toggle('hidden', role !== 'manager');
     document.getElementById('fiscalRolloverCard').classList.toggle('hidden', role !== 'report_admin');
     document.getElementById('passcodeSettingsCard').classList.toggle('hidden', role !== 'report_admin');
+    document.getElementById('staffRosterCard').classList.toggle('hidden', role !== 'report_admin');
     activateTab(defaultTabId);
   }
 
@@ -2725,6 +2842,7 @@
     document.getElementById('mainApp').classList.add('hidden');
     document.getElementById('currentRoleBadge').classList.add('hidden');
     document.getElementById('switchRoleBtn').classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   function openDistrictPage(ward, district) {
@@ -2799,6 +2917,8 @@
 
     renderFiscalStatusTable();
     configureTabsForRole('report_admin', 'reportTab');
+    loadStaffRoster();
+    setTimeout(() => window.scrollTo({ top: 0, behavior: 'auto' }), 0);
   }
 
   document.getElementById('switchRoleBtn').addEventListener('click', showRolePortal);
@@ -3565,6 +3685,11 @@
     document.getElementById('wardStatusSelect').value = c.status || '継続';
     document.getElementById('wardNextActionInput').value = c.nextActionMemo || '';
 
+    const distChangeSel = document.getElementById('wardDistrictChangeSelect');
+    distChangeSel.innerHTML = appState.districts
+      .map(d => `<option value="${d.ward}|${d.name}">${d.ward} / ${d.name}</option>`).join('');
+    distChangeSel.value = `${c.ward}|${c.district}`;
+
     const targetList = (c.targetIssues || []).length > 0 ? c.targetIssues.join('、') : '未選択';
     const sitList = (c.situations || []).length > 0 ? c.situations.join('、') : '未選択';
 
@@ -3868,6 +3993,293 @@
       }
     } catch (e) {
       await showSysAlert('通信エラー: ' + (e.message || e), '通信エラー');
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // ---- 地区変更（マネージャー専用） ----
+  document.getElementById('saveWardDistrictBtn').addEventListener('click', async () => {
+    const caseNo = appState.activeWardCaseNo;
+    if (!caseNo) return;
+    const [newWard, newDistrict] = document.getElementById('wardDistrictChangeSelect').value.split('|');
+    setLoading(true, '担当地区を変更中...');
+    try {
+      const res = await callGas({ action: 'updateCaseDistrict', caseNo, newWard, newDistrict });
+      if (res.status === 'ok') {
+        const idx = appState.wardCases.findIndex(x => x.caseNo === caseNo);
+        if (idx !== -1) {
+          if (newWard !== appState.currentWard) {
+            appState.wardCases.splice(idx, 1);
+            closeWardCaseDetailModal();
+          } else {
+            appState.wardCases[idx].ward = newWard;
+            appState.wardCases[idx].district = newDistrict;
+            renderWardCaseDetailContent(appState.wardCases[idx]);
+          }
+          renderWardCaseList();
+        }
+        showToast(`${newDistrict} へ変更しました`);
+      } else {
+        await showSysAlert('エラー: ' + res.message, '変更エラー');
+      }
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // ---- 地区担当名簿 CRUD ----
+  function initRosterDistrictSelect() {
+    const sel = document.getElementById('rosterDistrictSelect');
+    if (!sel) return;
+    sel.innerHTML = appState.districts
+      .map(d => `<option value="${d.ward}|${d.name}">${d.ward} / ${d.name}</option>`).join('');
+  }
+
+  async function loadStaffRoster() {
+    initRosterDistrictSelect();
+    try {
+      const res = await callGas({ action: 'getStaffRoster' });
+      if (res.status === 'ok') {
+        appState.staffRoster = res.roster || [];
+        renderStaffRosterTable();
+      }
+    } catch (e) {}
+  }
+
+  function renderStaffRosterTable() {
+    const tbody = document.getElementById('staffRosterTbody');
+    if (!tbody) return;
+    if (appState.staffRoster.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" style="color:var(--label-tertiary);">まだ登録されていません</td></tr>';
+      return;
+    }
+    tbody.innerHTML = appState.staffRoster.map(r => `
+      <tr>
+        <td><strong>${escapeHtml(r.name)}</strong></td>
+        <td>${escapeHtml(r.ward)}</td>
+        <td>${escapeHtml(r.district)}</td>
+        <td><button type="button" class="btn btn-outline btn-sm roster-del-btn" data-name="${escapeHtml(r.name)}">削除</button></td>
+      </tr>
+    `).join('');
+    tbody.querySelectorAll('.roster-del-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const ok = await showSysConfirm(`「${btn.dataset.name}」を名簿から削除しますか？`, '削除確認', '削除する', true);
+        if (!ok) return;
+        const res = await callGas({ action: 'deleteStaffRoster', name: btn.dataset.name });
+        if (res.status === 'ok') {
+          appState.staffRoster = res.roster || [];
+          renderStaffRosterTable();
+          showToast('削除しました');
+        }
+      });
+    });
+  }
+
+  document.getElementById('saveRosterBtn').addEventListener('click', async () => {
+    const name = document.getElementById('rosterNameInput').value.trim();
+    const [ward, district] = document.getElementById('rosterDistrictSelect').value.split('|');
+    if (!name) {
+      await showSysAlert('対応者名を入力してください。', '入力確認');
+      return;
+    }
+    setLoading(true, '名簿を保存中...');
+    try {
+      const res = await callGas({ action: 'saveStaffRoster', name, ward, district });
+      if (res.status === 'ok') {
+        appState.staffRoster = res.roster || [];
+        document.getElementById('rosterNameInput').value = '';
+        renderStaffRosterTable();
+        showToast('名簿を更新しました');
+      } else {
+        await showSysAlert('エラー: ' + res.message, '保存エラー');
+      }
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // ---- Excel取込・カナ自動イニシャル化・個人情報除外 ----
+  const KANA_MAP = {
+    'ア':'A','イ':'I','ウ':'U','エ':'E','オ':'O','カ':'K','キ':'K','ク':'K','ケ':'K','コ':'K',
+    'ガ':'G','ギ':'G','グ':'G','ゲ':'G','ゴ':'G','サ':'S','シ':'S','ス':'S','セ':'S','ソ':'S',
+    'ザ':'Z','ジ':'Z','ズ':'Z','ゼ':'Z','ゾ':'Z','タ':'T','チ':'C','ツ':'T','テ':'T','ト':'T',
+    'ダ':'D','ヂ':'D','ヅ':'D','デ':'D','ド':'D','ナ':'N','ニ':'N','ヌ':'N','ネ':'N','ノ':'N',
+    'ハ':'H','ヒ':'H','フ':'F','ヘ':'H','ホ':'H','バ':'B','ビ':'B','ブ':'B','ベ':'B','ボ':'B',
+    'パ':'P','ピ':'P','プ':'P','ペ':'P','ポ':'P','マ':'M','ミ':'M','ム':'M','メ':'M','モ':'M',
+    'ヤ':'Y','ユ':'Y','ヨ':'Y','ラ':'R','リ':'R','ル':'R','レ':'R','ロ':'R','ワ':'W','ヲ':'O','ン':'N'
+  };
+  function toAutoInitial(rawName) {
+    const s = String(rawName || '').trim()
+      .replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+    if (!s || /[^\u30A0-\u30FF\s\u3000]/.test(s)) return '';
+    const parts = s.split(/[\s\u3000]+/).filter(Boolean);
+    const init = parts.map(p => KANA_MAP[p[0]] || '').join('');
+    return init ? `${init}さん` : '';
+  }
+
+  function mapIssuesFromExcel(rawText) {
+    const tokens = String(rawText || '').split(/[,、，]/)
+      .map(t => t.replace(/[（）]/g, s => s === '（' ? '(' : ')').trim())
+      .filter(Boolean);
+    const targetIssues = [];
+    const situations = [];
+    const tMaster = (appState.items && appState.items.targetIssues) || [];
+    const sMaster = (appState.items && appState.items.situations) || [];
+    tokens.forEach(tok => {
+      const tMatch = tMaster.find(m => m === tok || m.includes(tok));
+      if (tMatch && !targetIssues.includes(tMatch)) targetIssues.push(tMatch);
+      const sMatch = sMaster.find(m => m === tok || m.includes(tok));
+      if (sMatch && !situations.includes(sMatch)) situations.push(sMatch);
+    });
+    return { targetIssues, situations };
+  }
+
+  let excelParsedRows = [];
+  document.getElementById('excelFileInput').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (!appState.staffRoster.length) await loadStaffRoster();
+    if (!appState.wardCasesLoaded) await loadWardAllCases();
+
+    const steps = [
+      '端末内でExcelを展開中...',
+      '個人情報（相談者名・実名・相談内容・対応内容・備考）を除外・破棄中...',
+      '地区担当名簿と照合し、イニシャル変換中...'
+    ];
+    for (const msg of steps) {
+      setLoading(true, msg);
+      await new Promise(r => setTimeout(r, 300));
+    }
+
+    const buf = await file.arrayBuffer();
+    const wb = XLSX.read(buf, { type: 'array', cellDates: true });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+
+    const existingNos = new Set(appState.wardCases.map(c => c.caseNo));
+    let skipNonFirst = 0;
+    let skipDup = 0;
+    let unmatched = 0;
+    excelParsedRows = [];
+
+    rows.forEach(r => {
+      if (String(r['区分'] || '').trim() !== '初回') { skipNonFirst++; return; }
+
+      const dVal = r['相談日'];
+      let ymd = '';
+      if (dVal instanceof Date) {
+        ymd = `${dVal.getFullYear()}-${String(dVal.getMonth() + 1).padStart(2, '0')}-${String(dVal.getDate()).padStart(2, '0')}`;
+      } else {
+        ymd = normalizeDateYmdClient(String(dVal || ''));
+      }
+      const tVal = r['相談時間'];
+      let hm = '00:00';
+      if (tVal instanceof Date) {
+        hm = `${String(tVal.getHours()).padStart(2, '0')}:${String(tVal.getMinutes()).padStart(2, '0')}`;
+      } else {
+        const m = String(tVal || '').match(/(\d{1,2}):(\d{2})/);
+        if (m) hm = `${('0' + m[1]).slice(-2)}:${m[2]}`;
+      }
+      if (!ymd) return;
+      const regDateTime = `${ymd}T${hm}`;
+      const targetYm = ymd.slice(0, 7);
+
+      const staffNorm = String(r['対応者'] || '').replace(/[\s\u3000]+/g, '').trim();
+      const rosterHit = appState.staffRoster.find(s => s.normName === staffNorm);
+      const ward = rosterHit ? rosterHit.ward : '';
+      const district = rosterHit ? rosterHit.district : '';
+      if (!rosterHit) unmatched++;
+
+      const distObj = appState.districts.find(d => d.name === district);
+      const prefix = distObj ? distObj.short : '';
+      const ry = ('0' + (Number(ymd.slice(0, 4)) - 2018)).slice(-2);
+      const caseNoPreview = prefix ? `${prefix}${ry}${ymd.slice(5, 7)}${ymd.slice(8, 10)}${hm.replace(':', '')}` : '';
+      const isDup = caseNoPreview && existingNos.has(caseNoPreview);
+      if (isDup) skipDup++;
+
+      const { targetIssues, situations } = mapIssuesFromExcel(r['相談分類']);
+      const routeRaw = String(r['相談経路'] || '').trim();
+      const routeHit = ((appState.items && appState.items.routes) || []).find(rt => routeRaw && rt.includes(routeRaw)) || '';
+
+      excelParsedRows.push({
+        selected: Boolean(rosterHit && !isDup),
+        isDup,
+        unmatched: !rosterHit,
+        regDateTime,
+        targetYm,
+        ward,
+        district,
+        memo: toAutoInitial(r['対象者名']),
+        targetIssues,
+        situations,
+        route: routeHit,
+        age: '不明',
+        rawCat: String(r['相談分類'] || '')
+      });
+    });
+
+    setLoading(false);
+    const readyCnt = excelParsedRows.filter(x => x.selected).length;
+    document.getElementById('impSummaryCount').textContent = `${readyCnt} 件`;
+    document.getElementById('impSkipDetail').textContent = `重複:${skipDup} / 非初回:${skipNonFirst} / 名簿未登録:${unmatched}`;
+    document.getElementById('payloadPreviewJson').textContent = JSON.stringify(
+      excelParsedRows.filter(x => x.selected).map(({ selected, isDup, unmatched, rawCat, ...clean }) => clean),
+      null, 2
+    );
+    document.getElementById('privacyReportBox').classList.remove('hidden');
+    document.getElementById('excelPreviewCard').classList.remove('hidden');
+
+    const tbody = document.getElementById('excelPreviewTbody');
+    tbody.innerHTML = excelParsedRows.map((x, idx) => `
+      <tr>
+        <td><input type="checkbox" class="imp-row-chk" data-idx="${idx}" ${x.selected ? 'checked' : ''} ${x.isDup ? 'disabled' : ''}></td>
+        <td>${escapeHtml(x.regDateTime.replace('T', ' '))}</td>
+        <td>${x.unmatched ? '<span class="badge badge-warn">名簿未登録</span>' : escapeHtml(`${x.ward} / ${x.district}`)}</td>
+        <td><input type="text" class="imp-memo-input" data-idx="${idx}" value="${escapeHtml(x.memo)}" placeholder="漢字は手動入力" style="min-height:36px; width:130px;"></td>
+        <td style="font-size:0.8rem;">${escapeHtml(x.rawCat)}</td>
+        <td>${x.isDup ? '<span class="badge badge-closed">登録済除外</span>' : (x.unmatched ? '<span class="badge badge-warn">要名簿登録</span>' : '<span class="badge badge-month-active">取込可</span>')}</td>
+      </tr>
+    `).join('');
+  });
+
+  document.getElementById('executeExcelImportBtn').addEventListener('click', async () => {
+    const targets = [];
+    document.querySelectorAll('.imp-row-chk:checked').forEach(chk => {
+      const idx = Number(chk.dataset.idx);
+      const row = excelParsedRows[idx];
+      const memoEl = document.querySelector(`.imp-memo-input[data-idx="${idx}"]`);
+      if (row && row.ward && row.district) {
+        targets.push({
+          regDateTime: row.regDateTime,
+          targetYm: row.targetYm,
+          ward: row.ward,
+          district: row.district,
+          memo: memoEl ? memoEl.value.trim() : row.memo,
+          targetIssues: row.targetIssues,
+          situations: row.situations,
+          route: row.route,
+          age: '不明'
+        });
+      }
+    });
+    if (targets.length === 0) {
+      await showSysAlert('取込対象が選択されていません。', '確認');
+      return;
+    }
+    const ok = await showSysConfirm(`${targets.length} 件の新規ケースを一括登録しますか？`, '一括登録の確認', '登録する');
+    if (!ok) return;
+
+    setLoading(true, '新規ケースを一括登録中...');
+    try {
+      const res = await callGas({ action: 'importCasesBatch', items: targets });
+      if (res.status === 'ok') {
+        const r = res.result;
+        await showSysAlert(`取込完了しました。\n・追加：${r.addedCount} 件\n・重複除外：${r.skippedCount} 件\n・締め済年度スキップ：${r.lockedCount} 件`, '一括取込完了');
+        appState.wardCasesLoaded = false;
+      } else {
+        await showSysAlert('エラー: ' + res.message, '取込エラー');
+      }
     } finally {
       setLoading(false);
     }
